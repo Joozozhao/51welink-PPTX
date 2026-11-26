@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互联网平台 · 短信需求分析</title>
+<!--
+@page-id: sms-internet-analysis
+@title: 互联网平台 · 短信需求分析
+@category: industry
+@tags: 短信, 行业分析, 互联网, App, 登录, 验证码, 账号安全
+@source: 短信行业研究/互联网平台 01
+@industry: 互联网平台
+@updated: 2026-11-26
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="互联网平台 · 短信需求分析">
+  <header class="industry-head">
+    <p class="kicker">互联网平台 / 行业分析</p>
+    <h1 class="slide-title">平台短信主要承担账号验证与安全通知</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">平台注册、换绑和账号找回可通过手机号码完成相应环节的验证。</p>
+  </header>
+  <div class="industry-analysis">
+    <article class="industry-metric">
+      <p class="metric-period">截至 2025 年 12 月</p>
+      <p class="metric-value">11.21 <span class="metric-unit">亿人</span></p>
+      <h2 class="metric-name">中国手机网民规模</h2>
+      <p class="metric-caption">手机网民规模反映服务覆盖面。发量需结合平台的账号活跃度、验证策略和用户重试行为。</p>
+    </article>
+    <div class="industry-drivers">
+      <article class="industry-driver">
+        <h2>注册与登录</h2>
+        <p>新用户注册、短信登录和绑定手机号触发即时验证。关注发送与输入验证码的完成率。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>账号恢复</h2>
+        <p>忘记口令、换绑手机或新设备操作触发安全检查。根据风险策略选择合适的核验方式。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>峰值并发</h2>
+        <p>拉新活动或业务集中开通时，短时间内可能出现大量请求。结合限频与去重控制重试。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>接入重点</h2>
+    <p>按注册、登录和找回入口分别统计请求量。用峰值每秒请求数、超时率和有效核验率校准配置。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://cnnic.cn/NMediaFile/2026/0304/MAIN1772588317069TUXN3827X8.pdf" target="_blank" rel="noopener noreferrer">CNNIC 第 57 次《中国互联网络发展状况统计报告》</a>
+    <a href="https://cloud.tencent.com/document/product/382/43070" target="_blank" rel="noopener noreferrer">腾讯云短信验证码使用场景</a>
+  </footer>
+  <span class="pageno">01 / 02</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

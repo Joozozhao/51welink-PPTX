@@ -30,21 +30,77 @@ function indexCatalog(catalog) {
   return byId;
 }
 
-export function validateDeck(deck, catalog) {
+export function readDeck(deck) {
   if (!deck || typeof deck !== 'object' || Array.isArray(deck)) throw new Error('deck 必须是 JSON 对象');
   if (deck.schemaVersion !== 1) throw new Error('deck.schemaVersion 必须为 1');
   if (!Array.isArray(deck.pages)) throw new Error('deck.pages 必须是页面 id 数组');
   if (deck.pages.length < 1 || deck.pages.length > 100) {
     throw new Error('deck.pages 长度必须在 1-100 之间，当前 ' + deck.pages.length);
   }
-  if (deck.title !== undefined && (typeof deck.title !== 'string' || deck.title.length > 160)) throw new Error('方案名称必须是不超过160字的文字');
+  if (deck.pages.some(id => typeof id !== 'string' || !id.trim() || id.length > 160)) {
+    throw new Error('方案包含无效的页面 id');
+  }
+  if (deck.title !== undefined && (typeof deck.title !== 'string' || deck.title.length > 160)) {
+    throw new Error('方案名称必须是不超过 160 字的文字');
+  }
+  const fields = {};
+  if (deck.fields !== undefined) {
+    if (!deck.fields || typeof deck.fields !== 'object' || Array.isArray(deck.fields)) {
+      throw new Error('封面信息必须是 JSON 对象');
+    }
+    for (const key of ['customer', 'project', 'date']) {
+      if (deck.fields[key] === undefined) continue;
+      const value = deck.fields[key];
+      if (typeof value !== 'string' || value.length > 60) throw new Error('封面信息必须是不超过 60 字的文字');
+      if (key === 'date' && value && !/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error('汇报日期需为 YYYY-MM-DD');
+      if (value.trim()) fields[key] = value.trim();
+    }
+  }
+  return {title: deck.title || '', pages: deck.pages.slice(), fields};
+}
+
+export function validateDeck(deck, catalog) {
+  const {pages} = readDeck(deck);
   const byId = indexCatalog(catalog);
-  for (const id of deck.pages) {
-    if (typeof id !== 'string' || !byId.has(id)) throw new Error('未知页面 id: ' + String(id));
+  for (const id of pages) {
+    if (!byId.has(id)) throw new Error('未知页面 id: ' + id);
   }
   return byId;
 }
 
+export function resolveDeckPages(deck, catalog, {baseUrl = new URL('.', import.meta.url).href, allowMissing = false} = {}) {
+  const {pages, fields} = readDeck(deck);
+  const byId = indexCatalog(catalog);
+  const allowed = new URL('../shared/pages/', baseUrl).href;
+  let chapter = 0;
+  return pages.map((id, index) => {
+    const number = index + 1;
+    const page = byId.get(id);
+    if (!page) {
+      if (!allowMissing) throw new Error('未知页面 id: ' + id);
+      return {id, number, title: id, url: null};
+    }
+    const src = new URL(page.file, baseUrl);
+    if (!src.href.startsWith(allowed) || !['file:', 'http:', 'https:'].includes(src.protocol)) {
+      throw new Error('页面路径不在公共库内：' + id);
+    }
+    src.searchParams.set('page', String(number));
+    src.searchParams.set('total', String(pages.length));
+    let title = page.title || id;
+    if (page.category === 'section') {
+      src.searchParams.set('chapter', String(++chapter));
+      title = title.replace(/^PART \d+/i, 'PART ' + String(chapter).padStart(2, '0'));
+    }
+    if (page.fields?.length) {
+      const fragment = new URLSearchParams();
+      for (const key of page.fields) {
+        if (fields[key]) fragment.set(key, fields[key]);
+      }
+      src.hash = fragment.toString();
+    }
+    return {id, number, title, url: src.href};
+  });
+}
 
 function readyForDeck() {
   var frames = Array.from(document.querySelectorAll('.frame iframe'));
@@ -93,17 +149,10 @@ function readyForDeck() {
 }
 
 export function buildDeckDocument(deck, catalog, {baseUrl} = {}) {
-  const base = baseUrl || new URL('.', import.meta.url).href;
-  const byId = validateDeck(deck, catalog);
+  const pages = resolveDeckPages(deck, catalog, {baseUrl});
   const title = (deck.title || '未命名方案').trim() || '未命名方案';
-  const allowed = new URL('../shared/pages/', base).href;
-  const frames = deck.pages.map((id, index) => {
-    const page = byId.get(id);
-    const src = new URL(page.file, base);
-    if (!src.href.startsWith(allowed) || !['file:', 'http:', 'https:'].includes(src.protocol)) throw new Error('页面路径不在公共库内：' + id);
-    src.searchParams.set('page', String(index + 1));
-    src.searchParams.set('total', String(deck.pages.length));
-    return '<div class="frame" data-page-id="' + escapeAttr(id) + '" data-index="' + (index + 1) + '"><iframe src="' + escapeAttr(src.href) + '" title="第 ' + (index + 1) + ' 页 · ' + escapeAttr(page.title || id) + '"></iframe></div>';
+  const frames = pages.map(({id, number, title, url}) => {
+    return '<div class="frame" data-page-id="' + escapeAttr(id) + '" data-index="' + number + '"><iframe src="' + escapeAttr(url) + '" title="第 ' + number + ' 页 · ' + escapeAttr(title) + '"></iframe></div>';
   }).join('\n');
   return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title><style>
 *{box-sizing:border-box;margin:0;padding:0}html,body{background:#2e3446;font-family:"PingFang SC",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}.deck-ui{color:#e8ecf4;padding:28px 4vw 0}.deck-ui h1{font-size:22px}.deck-ui p{font-size:14px;margin-top:8px}.frame{width:min(1200px,92vw);aspect-ratio:16/9;margin:28px auto 44px;background:white;overflow:hidden;box-shadow:0 18px 48px #0006}.frame iframe{width:100%;height:100%;border:0;display:block}

@@ -15,6 +15,10 @@ window.PAGES_CATALOG = {
       "label": "内容"
     },
     {
+      "id": "industry",
+      "label": "行业场景"
+    },
+    {
       "id": "data",
       "label": "数据"
     },
@@ -61,6 +65,29 @@ window.PAGES_CATALOG = {
       },
       "file": "../shared/pages/cover/corp-cover.html",
       "thumbnail": "../shared/pages/cover/corp-cover.png"
+    },
+    {
+      "id": "studio-client-cover",
+      "title": "客户汇报 · 可填写封面",
+      "category": "cover",
+      "source": {
+        "deck": "UMC",
+        "slideId": "s1"
+      },
+      "tags": [
+        "封面",
+        "客户汇报",
+        "项目名称"
+      ],
+      "industry": "通用",
+      "updatedAt": "2026-11-26",
+      "fields": [
+        "customer",
+        "project",
+        "date"
+      ],
+      "file": "../shared/pages/cover/studio-client-cover.html",
+      "thumbnail": "../shared/pages/cover/studio-client-cover.png"
     },
     {
       "id": "umc-sec-about",
@@ -383,6 +410,245 @@ window.PAGES_CATALOG = {
       "thumbnail": "../shared/pages/content/push-biz-push.png"
     },
     {
+      "id": "gmp-hospital-patient",
+      "title": "医院患者服务 · 全流程就医提醒",
+      "category": "content",
+      "source": {
+        "deck": "GMP_Hospital",
+        "slideId": "s5"
+      },
+      "tags": [
+        "GMP",
+        "医院",
+        "患者服务",
+        "就医提醒"
+      ],
+      "industry": "医疗",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/content/gmp-hospital-patient.html",
+      "thumbnail": "../shared/pages/content/gmp-hospital-patient.png"
+    },
+    {
+      "id": "sms-finance-analysis",
+      "title": "银行金融 · 短信需求分析",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "银行金融 01"
+      },
+      "tags": [
+        "短信",
+        "行业分析",
+        "金融",
+        "银行",
+        "支付",
+        "账户安全",
+        "交易提醒"
+      ],
+      "industry": "银行金融",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-finance-analysis.html",
+      "thumbnail": "../shared/pages/industry/sms-finance-analysis.png"
+    },
+    {
+      "id": "sms-finance-scenes",
+      "title": "银行金融 · 典型短信场景",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "银行金融 02"
+      },
+      "tags": [
+        "短信",
+        "行业场景",
+        "金融",
+        "银行",
+        "支付",
+        "账户安全",
+        "交易提醒"
+      ],
+      "industry": "银行金融",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-finance-scenes.html",
+      "thumbnail": "../shared/pages/industry/sms-finance-scenes.png"
+    },
+    {
+      "id": "sms-retail-analysis",
+      "title": "电商零售 · 短信需求分析",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "电商零售 01"
+      },
+      "tags": [
+        "短信",
+        "行业分析",
+        "电商",
+        "零售",
+        "订单",
+        "发货",
+        "退款"
+      ],
+      "industry": "电商零售",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-retail-analysis.html",
+      "thumbnail": "../shared/pages/industry/sms-retail-analysis.png"
+    },
+    {
+      "id": "sms-retail-scenes",
+      "title": "电商零售 · 典型短信场景",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "电商零售 02"
+      },
+      "tags": [
+        "短信",
+        "行业场景",
+        "电商",
+        "零售",
+        "订单",
+        "发货",
+        "退款"
+      ],
+      "industry": "电商零售",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-retail-scenes.html",
+      "thumbnail": "../shared/pages/industry/sms-retail-scenes.png"
+    },
+    {
+      "id": "sms-logistics-analysis",
+      "title": "快递物流 · 短信需求分析",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "快递物流 01"
+      },
+      "tags": [
+        "短信",
+        "行业分析",
+        "快递",
+        "物流",
+        "派送",
+        "取件码",
+        "异常件"
+      ],
+      "industry": "快递物流",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-logistics-analysis.html",
+      "thumbnail": "../shared/pages/industry/sms-logistics-analysis.png"
+    },
+    {
+      "id": "sms-logistics-scenes",
+      "title": "快递物流 · 典型短信场景",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "快递物流 02"
+      },
+      "tags": [
+        "短信",
+        "行业场景",
+        "快递",
+        "物流",
+        "派送",
+        "取件码",
+        "异常件"
+      ],
+      "industry": "快递物流",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-logistics-scenes.html",
+      "thumbnail": "../shared/pages/industry/sms-logistics-scenes.png"
+    },
+    {
+      "id": "sms-internet-analysis",
+      "title": "互联网平台 · 短信需求分析",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "互联网平台 01"
+      },
+      "tags": [
+        "短信",
+        "行业分析",
+        "互联网",
+        "App",
+        "登录",
+        "验证码",
+        "账号安全"
+      ],
+      "industry": "互联网平台",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-internet-analysis.html",
+      "thumbnail": "../shared/pages/industry/sms-internet-analysis.png"
+    },
+    {
+      "id": "sms-internet-scenes",
+      "title": "互联网平台 · 典型短信场景",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "互联网平台 02"
+      },
+      "tags": [
+        "短信",
+        "行业场景",
+        "互联网",
+        "App",
+        "登录",
+        "验证码",
+        "账号安全"
+      ],
+      "industry": "互联网平台",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-internet-scenes.html",
+      "thumbnail": "../shared/pages/industry/sms-internet-scenes.png"
+    },
+    {
+      "id": "sms-healthcare-analysis",
+      "title": "医疗健康 · 短信需求分析",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "医疗健康 01"
+      },
+      "tags": [
+        "短信",
+        "行业分析",
+        "医疗",
+        "医院",
+        "预约",
+        "就诊提醒",
+        "报告查询"
+      ],
+      "industry": "医疗健康",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-healthcare-analysis.html",
+      "thumbnail": "../shared/pages/industry/sms-healthcare-analysis.png"
+    },
+    {
+      "id": "sms-healthcare-scenes",
+      "title": "医疗健康 · 典型短信场景",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业研究",
+        "slideId": "医疗健康 02"
+      },
+      "tags": [
+        "短信",
+        "行业场景",
+        "医疗",
+        "医院",
+        "预约",
+        "就诊提醒",
+        "报告查询"
+      ],
+      "industry": "医疗健康",
+      "updatedAt": "2026-11-26",
+      "file": "../shared/pages/industry/sms-healthcare-scenes.html",
+      "thumbnail": "../shared/pages/industry/sms-healthcare-scenes.png"
+    },
+    {
       "id": "umc-data-history",
       "title": "发展历程 · 开拓进取砥砺前行",
       "category": "data",
@@ -637,6 +903,165 @@ window.PAGES_CATALOG = {
       },
       "file": "../shared/pages/end/push-end-thanks.html",
       "thumbnail": "../shared/pages/end/push-end-thanks.png"
+    }
+  ],
+  "templates": [
+    {
+      "id": "sms-client-brief",
+      "title": "企业短信客户汇报",
+      "shortTitle": "通用短信",
+      "summary": "公司介绍、企业短信、接入能力与客户案例。",
+      "pages": [
+        "studio-client-cover",
+        "umc-sec-about",
+        "umc-about-profile",
+        "umc-sec-business",
+        "umc-biz-sms",
+        "umc-biz-umc",
+        "umc-sec-cases",
+        "umc-case-clients",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    },
+    {
+      "id": "gmp-hospital",
+      "title": "GMP 医院方案",
+      "shortTitle": "GMP 医院",
+      "summary": "面向医院的信息化汇报，覆盖本地部署、消息调度和患者通知。",
+      "pages": [
+        "studio-client-cover",
+        "umc-sec-business",
+        "umc-biz-gmp",
+        "umc-biz-gmp-feat",
+        "gmp-hospital-patient",
+        "umc-about-qualification",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    },
+    {
+      "id": "sms-finance-brief",
+      "title": "银行金融短信方案",
+      "shortTitle": "银行金融",
+      "summary": "用于账户核验、资金变动和还款提醒的客户汇报，配有平台能力、资质和金融案例。",
+      "pages": [
+        "studio-client-cover",
+        "sms-finance-analysis",
+        "sms-finance-scenes",
+        "umc-biz-sms",
+        "umc-biz-umc",
+        "umc-about-qualification",
+        "corp-case-finance",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    },
+    {
+      "id": "sms-retail-brief",
+      "title": "电商零售短信方案",
+      "shortTitle": "电商零售",
+      "summary": "从支付确认、发货到退款，覆盖大促期间的云通信承载和 App 消息协同。",
+      "pages": [
+        "studio-client-cover",
+        "sms-retail-analysis",
+        "sms-retail-scenes",
+        "umc-biz-sms",
+        "umc-biz-umc",
+        "push-biz-push",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    },
+    {
+      "id": "sms-logistics-brief",
+      "title": "快递物流短信方案",
+      "shortTitle": "快递物流",
+      "summary": "围绕派送、驿站取件和异常改约，配套短信接入、云通信基础设施和服务网络。",
+      "pages": [
+        "studio-client-cover",
+        "sms-logistics-analysis",
+        "sms-logistics-scenes",
+        "umc-biz-sms",
+        "umc-biz-umc",
+        "umc-about-network",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    },
+    {
+      "id": "sms-internet-brief",
+      "title": "互联网平台短信方案",
+      "shortTitle": "互联网平台",
+      "summary": "用于注册、新设备登录和账号找回，搭配语音验证和互联网客户案例。",
+      "pages": [
+        "studio-client-cover",
+        "sms-internet-analysis",
+        "sms-internet-scenes",
+        "umc-biz-sms",
+        "umc-biz-voice-auth",
+        "corp-case-internet",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    },
+    {
+      "id": "sms-healthcare-brief",
+      "title": "医疗健康短信方案",
+      "shortTitle": "医疗健康",
+      "summary": "围绕预约、到诊和报告提醒，配套企业短信、GMP 平台及患者服务流程。",
+      "pages": [
+        "studio-client-cover",
+        "sms-healthcare-analysis",
+        "sms-healthcare-scenes",
+        "umc-biz-sms",
+        "umc-biz-gmp",
+        "gmp-hospital-patient",
+        "umc-end-service",
+        "push-end-thanks"
+      ]
+    }
+  ],
+  "pageGroups": [
+    {
+      "id": "sms-finance",
+      "title": "银行金融",
+      "pages": [
+        "sms-finance-analysis",
+        "sms-finance-scenes"
+      ]
+    },
+    {
+      "id": "sms-retail",
+      "title": "电商零售",
+      "pages": [
+        "sms-retail-analysis",
+        "sms-retail-scenes"
+      ]
+    },
+    {
+      "id": "sms-logistics",
+      "title": "快递物流",
+      "pages": [
+        "sms-logistics-analysis",
+        "sms-logistics-scenes"
+      ]
+    },
+    {
+      "id": "sms-internet",
+      "title": "互联网平台",
+      "pages": [
+        "sms-internet-analysis",
+        "sms-internet-scenes"
+      ]
+    },
+    {
+      "id": "sms-healthcare",
+      "title": "医疗健康",
+      "pages": [
+        "sms-healthcare-analysis",
+        "sms-healthcare-scenes"
+      ]
     }
   ]
 };

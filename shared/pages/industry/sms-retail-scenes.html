@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电商零售 · 典型短信场景</title>
+<!--
+@page-id: sms-retail-scenes
+@title: 电商零售 · 典型短信场景
+@category: industry
+@tags: 短信, 行业场景, 电商, 零售, 订单, 发货, 退款
+@source: 短信行业研究/电商零售 02
+@industry: 电商零售
+@updated: 2026-11-26
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="电商零售 · 典型短信场景">
+  <header class="industry-head">
+    <p class="kicker">电商零售 / 行业场景</p>
+    <h1 class="slide-title">让用户及时掌握订单与退款进度</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">围绕订单状态变化发送通知。物流轨迹等详细信息统一从商城订单页查看。</p>
+  </header>
+  <ol class="industry-flow">
+    <li class="industry-step">
+      <span class="step-number">01</span>
+      <h2>支付成功</h2>
+      <p class="industry-trigger">触发｜支付结果确认，订单进入待发货状态。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例商城】您尾号 6712 的订单已支付成功，可在商城 App 的「我的订单」查看详情。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">02</span>
+      <h2>订单发货</h2>
+      <p class="industry-trigger">触发｜仓库出库，系统取得有效物流单号。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例商城】您尾号 6712 的订单已发货，请到商城 App 查看配送进度。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">03</span>
+      <h2>退款完成</h2>
+      <p class="industry-trigger">触发｜支付系统确认退款处理完成。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例商城】您尾号 6712 的订单退款已处理，请在原支付账户查询入账情况。</p>
+      </div>
+    </li>
+  </ol>
+  <aside class="industry-summary">
+    <h2>运营关注</h2>
+    <p>用订单号与状态组合去重，并监控支付确认和退款完成通知在大促时段的送达时延。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://help.aliyun.com/zh/sms/product-overview/what-is-alibaba-cloud-sms" target="_blank" rel="noopener noreferrer">阿里云短信服务应用场景</a>
+  </footer>
+  <span class="pageno">02 / 02</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

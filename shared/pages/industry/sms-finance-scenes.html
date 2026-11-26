@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银行金融 · 典型短信场景</title>
+<!--
+@page-id: sms-finance-scenes
+@title: 银行金融 · 典型短信场景
+@category: industry
+@tags: 短信, 行业场景, 金融, 银行, 支付, 账户安全, 交易提醒
+@source: 短信行业研究/银行金融 02
+@industry: 银行金融
+@updated: 2026-11-26
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="银行金融 · 典型短信场景">
+  <header class="industry-head">
+    <p class="kicker">银行金融 / 行业场景</p>
+    <h1 class="slide-title">从账户核验到资金与账单提醒</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">登录安全、交易结果和还款服务分别使用相应模板，让客户收到短信后知道该做什么。</p>
+  </header>
+  <ol class="industry-flow">
+    <li class="industry-step">
+      <span class="step-number">01</span>
+      <h2>账户核验</h2>
+      <p class="industry-trigger">触发｜客户发起需要核验的账户绑定操作。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例银行】您正在绑定手机银行账户，验证码为 123456，5 分钟内有效，请勿向他人透露。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">02</span>
+      <h2>资金变动</h2>
+      <p class="industry-trigger">触发｜已订阅提醒的账户发生符合规则的支出。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例银行】您尾号 1234 的账户支出 128.00 元，详情请在手机银行查询。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">03</span>
+      <h2>还款提醒</h2>
+      <p class="industry-trigger">触发｜账单将到期，系统确认仍有待还款项。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例银行】您尾号 5678 的信用卡将于 11 月 28 日到期，请在手机银行查看账单及应还金额。</p>
+      </div>
+    </li>
+  </ol>
+  <aside class="industry-summary">
+    <h2>运营关注</h2>
+    <p>核验短信按有效期监控送达，交易提醒按交易流水核对回执，账单提醒发送前复核待还款状态。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://www.icbc.com.cn/page/721852459072126999.html" target="_blank" rel="noopener noreferrer">工银信使余额变动提醒</a>
+    <a href="https://cloud.tencent.com/document/product/382/43070" target="_blank" rel="noopener noreferrer">腾讯云短信验证码使用场景</a>
+  </footer>
+  <span class="pageno">02 / 02</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

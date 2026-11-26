@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互联网平台 · 典型短信场景</title>
+<!--
+@page-id: sms-internet-scenes
+@title: 互联网平台 · 典型短信场景
+@category: industry
+@tags: 短信, 行业场景, 互联网, App, 登录, 验证码, 账号安全
+@source: 短信行业研究/互联网平台 02
+@industry: 互联网平台
+@updated: 2026-11-26
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="互联网平台 · 典型短信场景">
+  <header class="industry-head">
+    <p class="kicker">互联网平台 / 行业场景</p>
+    <h1 class="slide-title">验证码覆盖账号创建与恢复</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">将验证码绑定到用户发起的操作。安全通知提示用户从原应用处理账号状态。</p>
+  </header>
+  <ol class="industry-flow">
+    <li class="industry-step">
+      <span class="step-number">01</span>
+      <h2>首次注册</h2>
+      <p class="industry-trigger">触发｜新用户提交手机号并请求验证。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例平台】您的注册验证码为 123456，5 分钟内有效，请在注册页面填写。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">02</span>
+      <h2>新设备登录</h2>
+      <p class="industry-trigger">触发｜登录风控识别到新设备，需要追加核验。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例平台】您正在进行新设备登录，验证码为 234567，请勿向他人透露。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">03</span>
+      <h2>找回账号</h2>
+      <p class="industry-trigger">触发｜用户从官方找回入口发起密码重置。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例平台】您的密码重置验证码为 345678，5 分钟内有效。如非本人操作，请在 App 内查看账号安全。</p>
+      </div>
+    </li>
+  </ol>
+  <aside class="industry-summary">
+    <h2>运营关注</h2>
+    <p>各场景使用独立的验证码用途，监控回执与核验结果，并对同一号码的重复请求限频。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://cloud.tencent.com/document/product/382/43070" target="_blank" rel="noopener noreferrer">腾讯云短信验证码使用场景</a>
+  </footer>
+  <span class="pageno">02 / 02</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

@@ -11,9 +11,15 @@
    不新增硬编码品牌色，不新增 Google Fonts / CDN 依赖。
 5. **页码覆写**：页面内 `.pageno` 默认保留来源 deck 原始页码；组合时通过
    `?page=N&total=T` 查询参数覆写为 "NN / TT" 格式（页面内置脚本处理）。
+   章节分隔页用 `data-deck-chapter` 标注 PART 编号，组装时按入选章节顺序更新。
 6. **元数据头**：HTML 首部注释包含 `@page-id / @title / @category / @tags / @source / @extracted`，
    `Pages/build/scan-pages.mjs` 据此与选页清单生成 `Pages/pages.json`。
 7. **事实文案不改**：抽取只改路径与隔离覆写，不改动任何正文、数字与品牌文案；
    已移除业务（一键认证、中间号、聚WU 等）所在页面不入库。
+8. **新入库独立页**：补充 `@industry` 和 `@updated`，并注明参考原稿与页码。
+   可填写封面使用 `@fields: customer, project, date` 和对应的 `data-deck-field`。
+   字段由页内脚本作为纯文本填充，通过 URL 片段传递给预览页面。
 
-类别：`cover 封面 / section 章节 / content 内容 / data 数据 / case 案例 / end 结尾`。
+类别：`cover 封面 / section 章节 / content 内容 / industry 行业场景 / data 数据 / case 案例 / end 结尾`。
+
+行业页可复用 `pages/industry/industry.css` 的分析页和场景页版式。每页在 `Pages/decks/page-groups.json` 中归入一个卡片组，组内 `pages` 数组定义加入顺序。演示方案仍保存为有序的页面 ID 列表。

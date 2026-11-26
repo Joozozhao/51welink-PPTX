@@ -1,0 +1,27 @@
+[
+  {
+    "id": "sms-finance",
+    "title": "银行金融",
+    "pages": ["sms-finance-analysis", "sms-finance-scenes"]
+  },
+  {
+    "id": "sms-retail",
+    "title": "电商零售",
+    "pages": ["sms-retail-analysis", "sms-retail-scenes"]
+  },
+  {
+    "id": "sms-logistics",
+    "title": "快递物流",
+    "pages": ["sms-logistics-analysis", "sms-logistics-scenes"]
+  },
+  {
+    "id": "sms-internet",
+    "title": "互联网平台",
+    "pages": ["sms-internet-analysis", "sms-internet-scenes"]
+  },
+  {
+    "id": "sms-healthcare",
+    "title": "医疗健康",
+    "pages": ["sms-healthcare-analysis", "sms-healthcare-scenes"]
+  }
+]

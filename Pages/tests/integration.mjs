@@ -3,29 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {spawnSync} from 'node:child_process';
-import {createRequire} from 'node:module';
 import {fileURLToPath} from 'node:url';
+import {resolveRequire, findChromiumExecutable, findPython} from '../../shared/build/lib.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const output = path.join(here, 'output');
 fs.mkdirSync(output, {recursive: true});
 const base = process.env.PAGES_BASE_URL || 'http://127.0.0.1:4173/Pages/';
 const origin = new URL(base).origin;
-let playwright;
-for (const anchor of [here, path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules')]) {
-  try {playwright = createRequire(path.join(anchor, '_test.cjs'))('playwright'); break;} catch {}
-}
-assert(playwright, 'Playwright is required for browser acceptance');
-let executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
-if (!executablePath && !fs.existsSync(playwright.chromium.executablePath())) {
-  const cache = path.join(os.homedir(), 'Library/Caches/ms-playwright');
-  if (fs.existsSync(cache)) {
-    for (const name of fs.readdirSync(cache).filter(name => name.startsWith('chromium_headless_shell-')).sort().reverse()) {
-      const candidate = path.join(cache, name, 'chrome-headless-shell-mac-arm64/chrome-headless-shell');
-      if (fs.existsSync(candidate)) {executablePath = candidate; break;}
-    }
-  }
-}
+const require_ = resolveRequire(here);
+const playwright = require_('playwright');
+const executablePath = findChromiumExecutable(playwright.chromium);
 const browser = await playwright.chromium.launch(executablePath ? {executablePath} : {});
 const checks = [];
 const check = (name, details = true) => {checks.push({name, details}); console.log('PASS', name, typeof details === 'object' ? JSON.stringify(details) : details);};
@@ -39,7 +27,7 @@ try {
   assert.equal(response.status(), 200);
   const catalog = await response.json();
   assert.equal(catalog.schemaVersion, 1);
-  assert(catalog.pages.length >= 20 && catalog.pages.length <= 40, 'Curated first library has 20-40 pages');
+  assert(catalog.pages.length >= 20, 'The core page library is present');
   assert.equal(new Set(catalog.pages.map(p => p.id)).size, catalog.pages.length);
   for (const category of ['cover', 'section', 'content', 'data', 'case', 'end']) assert(catalog.pages.some(p => p.category === category), category);
   check('catalog completeness', {pages: catalog.pages.length, sources: [...new Set(catalog.pages.map(p => p.source.deck))]});
@@ -66,6 +54,7 @@ try {
   check('all public pages render without external requests or missing images', pageEvidence.length);
 
   const selection = [catalog.pages.find(p => p.category === 'cover'), ...['section', 'content', 'data', 'case', 'end'].map(category => catalog.pages.find(p => p.category === category))].map(p => p.id);
+  selection.push(...catalog.pageGroups.flatMap(group => group.pages));
   for (const source of new Set(catalog.pages.map(p => p.source.deck))) {
     if (!selection.some(id => catalog.pages.find(p => p.id === id).source.deck === source)) selection.push(catalog.pages.find(p => p.source.deck === source).id);
   }
@@ -92,15 +81,29 @@ try {
 
   const health = await context.request.get(origin + '/api/health');
   assert.equal(health.status(), 200);
-  assert.equal((await health.json()).pdfExport, true);
+  assert.deepEqual(await health.json(), {pdfExport: true, pptxExport: true, status: 'ok'});
   const exported = await context.request.post(origin + '/api/export', {data: deck, timeout: 120000});
   if (exported.status() !== 200) throw new Error('PDF endpoint ' + exported.status() + ': ' + await exported.text());
   assert.match(exported.headers()['content-type'], /application\/pdf/);
   fs.writeFileSync(path.join(output, 'api-export.pdf'), await exported.body());
-  const bundledPython = path.join(os.homedir(), '.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3');
-  const pdfCheck = spawnSync(fs.existsSync(bundledPython) ? bundledPython : 'python3', [path.join(here, 'verify-pdf.py')], {encoding:'utf8'});
+  const pdfCheck = spawnSync(findPython(), [path.join(here, 'verify-pdf.py')], {encoding:'utf8'});
   assert.equal(pdfCheck.status, 0, pdfCheck.stdout + pdfCheck.stderr);
   check('PDF export endpoint with actual page and text coverage', {bytes: (await exported.body()).length});
+
+  const pilot = {
+    schemaVersion: 1,
+    title: '拼接试点验收',
+    pages: ['studio-client-cover', 'corp-sec-clients', 'push-biz-push', 'corp-case-finance', 'push-end-thanks'],
+    fields: {project: '企业通信拼接验收', customer: '样例客户甲', date: '2026-11-26'}
+  };
+  const pptx = await context.request.post(origin + '/api/export/pptx', {data: pilot, timeout: 120000});
+  if (!pptx.ok()) throw new Error('PPTX endpoint ' + pptx.status() + ': ' + await pptx.text());
+  assert.match(pptx.headers()['content-type'], /presentationml\.presentation/);
+  const pptxPath = path.join(output, 'editable-pilot.pptx');
+  fs.writeFileSync(pptxPath, await pptx.body());
+  const pptxCheck = spawnSync(findPython(), [path.join(here, 'verify-pptx.py'), pptxPath], {encoding: 'utf8'});
+  assert.equal(pptxCheck.status, 0, pptxCheck.stdout + pptxCheck.stderr);
+  check('PPTX export pilot with 5 ordered native-text slides from 3 sources', pptxCheck.stdout.trim());
   for (const body of [{schemaVersion: 1, title: 'empty', pages: []}, {schemaVersion: 1, title: 'unknown', pages: ['../../.git/config']}, {schemaVersion: 1, title: 'too many', pages: Array(101).fill(selection[0])}]) {
     const invalid = await context.request.post(origin + '/api/export', {data: body});
     assert(invalid.status() >= 400 && invalid.status() < 500, 'Invalid input rejected before rendering');

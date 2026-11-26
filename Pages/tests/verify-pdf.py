@@ -10,7 +10,7 @@ from pypdf import PdfReader
 folder = Path(__file__).resolve().parent / 'output'
 model = json.loads((folder / 'expected-text.json').read_text())
 files = [Path(value) for value in sys.argv[1:]] or [folder / 'api-export.pdf', folder / 'static-print.pdf']
-radicals = str.maketrans({'⻓': '长', '⻛': '风', '⻔': '门', '⻋': '车'})
+radicals = str.maketrans({'⻓': '长', '⻛': '风', '⻔': '门', '⻋': '车', '⺠': '民', '⻚': '页'})
 
 
 def normalize(value, compatibility):

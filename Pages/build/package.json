@@ -11,6 +11,8 @@
     "verify": "python3 verify.py"
   },
   "dependencies": {
-    "playwright": "^1.58.0"
+    "playwright": "^1.58.0",
+    "pngjs": "7.0.0",
+    "pptxgenjs": "3.12.0"
   }
 }

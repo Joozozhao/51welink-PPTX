@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>公共页面组装站 · 微网通联</title>
+<title>组装站</title>
 <meta name="description" content="从统一设计的公共页面库选页、排序组装、预览并导出 PDF。">
 <link rel="stylesheet" href="./studio.css">
 </head>
@@ -16,10 +16,7 @@
   <aside class="side" aria-label="品牌与筛选">
     <div class="brand">
       <img class="brand-logo" src="./assets/logo-white.png" alt="微网通联" width="138" height="35">
-      <span class="brand-text">
-        <strong>公共页面组装站</strong>
-        <span>微网通联 · 统一设计页面库</span>
-      </span>
+      <strong class="brand-text">组装站</strong>
     </div>
 
     <nav class="side-nav" aria-label="按分类筛选">
@@ -68,13 +65,25 @@
             <path d="M11 11l3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
           </svg>
           <input type="search" id="filter-search" data-testid="filter-search"
-                 placeholder="搜索页面标题…" aria-label="搜索页面标题" autocomplete="off">
+                 placeholder="搜索标题、行业、标签或来源…" aria-label="搜索页面" autocomplete="off">
         </div>
         <button type="button" class="btn btn-ghost" id="filter-clear" data-testid="filter-clear" hidden>清空筛选</button>
       </div>
     </header>
 
     <section class="grid-wrap" aria-label="公共页面列表">
+      <section class="recommendations" id="recommendations" aria-labelledby="recommendations-heading" hidden>
+        <h2 id="recommendations-heading">推荐方案</h2>
+        <div class="recommendation-list" id="recommendation-list"></div>
+        <div class="recommendation-selected" id="recommendation-selected" hidden>
+          <div class="recommendation-detail">
+            <h3 id="recommendation-title"></h3>
+            <p id="recommendation-summary"></p>
+          </div>
+          <button type="button" class="btn btn-primary btn-small" id="apply-recommendation">套用整套</button>
+        </div>
+      </section>
+
       <!-- 加载态 -->
       <div class="state-block" id="catalog-loading" data-testid="catalog-loading">
         <div class="sk-grid" aria-hidden="true">
@@ -101,7 +110,7 @@
       <!-- 筛选无结果 -->
       <div class="state-block" id="filter-empty" data-testid="filter-empty" hidden>
         <p class="state-title">没有匹配的页面</p>
-        <p class="state-text">试试更换关键词，或清空分类 / 来源 / 标签筛选。</p>
+        <p class="state-text">试试更换关键词，或清空筛选。</p>
         <button type="button" class="btn" id="filter-empty-clear" data-testid="filter-empty-clear">清空筛选</button>
       </div>
 
@@ -114,7 +123,10 @@
   <aside class="panel" id="deck-panel" data-testid="deck-panel" aria-label="组装方案">
     <header class="panel-head">
       <h2>组装方案 <span class="deck-count" id="deck-count" data-testid="deck-count">0</span></h2>
-      <button type="button" class="icon-btn panel-close" id="panel-close" data-testid="panel-close" aria-label="收起组装清单">✕</button>
+      <div class="panel-head-actions">
+        <button type="button" class="btn btn-small" id="deck-undo" data-testid="deck-undo" disabled>撤销</button>
+        <button type="button" class="icon-btn panel-close" id="panel-close" data-testid="panel-close" aria-label="收起组装清单">✕</button>
+      </div>
     </header>
 
     <div class="panel-body">
@@ -129,43 +141,79 @@
         浏览器阻止了本地存储：方案不会被自动保存，请使用「导出 JSON」备份。
       </div>
 
+      <div id="template-picker" class="template-picker" hidden>
+        <label for="template-choice">从模板开始</label>
+        <select id="template-choice">
+          <option value="">选择模板</option>
+        </select>
+        <button type="button" class="btn btn-small" id="apply-template" disabled>套用</button>
+      </div>
+
+      <details class="deck-details" id="deck-fields" hidden>
+        <summary>封面信息</summary>
+        <div class="fields-body">
+          <label class="field">
+            <span class="field-label">客户名称</span>
+            <input type="text" data-deck-field="customer" maxlength="60" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">项目名称</span>
+            <input type="text" data-deck-field="project" maxlength="60" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">汇报日期</span>
+            <input type="date" data-deck-field="date">
+          </label>
+        </div>
+      </details>
+
+      <details class="deck-details" id="deck-tools">
+        <summary>更多方案操作</summary>
+        <div class="tools-body">
+          <div class="btn-row">
+            <button type="button" class="btn" id="import-json" data-testid="import-json" disabled>导入方案 JSON</button>
+            <button type="button" class="btn" id="export-json" data-testid="export-json" disabled>下载方案 JSON</button>
+          </div>
+          <section class="schemes" aria-label="命名方案">
+            <div class="schemes-head">
+              <h3>本机方案</h3>
+              <button type="button" class="btn btn-small" id="save-scheme" data-testid="save-scheme" disabled>另存当前方案</button>
+            </div>
+            <form class="scheme-form" id="scheme-form" data-testid="scheme-form" hidden>
+              <label class="visually-hidden" for="scheme-name">方案名称</label>
+              <input type="text" id="scheme-name" data-testid="scheme-name" placeholder="方案名称" maxlength="60" autocomplete="off">
+              <div class="btn-row">
+                <button type="submit" class="btn btn-primary btn-small" data-testid="scheme-save-confirm">保存到本浏览器</button>
+                <button type="button" class="btn btn-small" id="scheme-cancel" data-testid="scheme-cancel">取消</button>
+              </div>
+            </form>
+            <ul class="scheme-list" id="scheme-list" data-testid="scheme-list"></ul>
+          </section>
+          <button type="button" class="btn btn-danger-ghost" id="clear-deck" data-testid="clear-deck" disabled>清空页面</button>
+        </div>
+      </details>
+
       <div class="deck-empty" id="deck-empty" data-testid="deck-empty">
         <p class="deck-empty-title">还没有选择页面</p>
-        <p>在页面库点击「加入方案」，所选页面会按顺序列在这里；可重复添加同一页。</p>
+        <p>从页面库加入素材，或套用一份模板。</p>
       </div>
-
+      <div id="insert-tools" class="insert-tools" hidden>
+        <label for="deck-insert">加入位置</label>
+        <select id="deck-insert"></select>
+        <button type="button" class="btn btn-small" id="cancel-replace" hidden>取消替换</button>
+      </div>
+      <p id="deck-issue" class="storage-warning" role="status" hidden></p>
       <ol class="deck-list" id="deck-list" data-testid="deck-list"></ol>
+    </div>
 
-      <div class="panel-actions">
-        <button type="button" class="btn btn-primary btn-block" id="export-pdf" data-testid="export-pdf" disabled>导出 PDF</button>
-        <p class="export-mode" id="export-mode" data-testid="export-mode" data-mode="checking">正在检测导出方式…</p>
-        <div class="btn-row">
-          <button type="button" class="btn" id="preview-deck" data-testid="preview-deck" disabled>预览整册</button>
-          <button type="button" class="btn" id="export-json" data-testid="export-json" disabled>导出 JSON</button>
-        </div>
-        <div class="btn-row">
-          <button type="button" class="btn" id="import-json" data-testid="import-json">导入 JSON</button>
-          <button type="button" class="btn btn-danger-ghost" id="clear-deck" data-testid="clear-deck" disabled>清空</button>
-        </div>
+    <div class="panel-actions">
+      <button type="button" class="btn" id="preview-deck" data-testid="preview-deck" disabled>预览整册</button>
+      <div class="export-formats">
+        <button type="button" class="btn btn-primary" id="export-pdf" data-testid="export-pdf" disabled>导出 PDF</button>
+        <button type="button" class="btn btn-primary" id="export-pptx" data-testid="export-pptx" hidden disabled>导出 PPTX</button>
       </div>
-
-      <section class="schemes" aria-label="命名方案">
-        <div class="schemes-head">
-          <h3>命名方案</h3>
-          <button type="button" class="btn btn-small" id="save-scheme" data-testid="save-scheme" disabled>另存当前方案</button>
-        </div>
-        <form class="scheme-form" id="scheme-form" data-testid="scheme-form" hidden>
-          <label class="visually-hidden" for="scheme-name">方案名称</label>
-          <input type="text" id="scheme-name" data-testid="scheme-name" placeholder="方案名称，如：银行客户汇报"
-                 maxlength="60" autocomplete="off">
-          <div class="btn-row">
-            <button type="submit" class="btn btn-primary btn-small" data-testid="scheme-save-confirm">保存到本浏览器</button>
-            <button type="button" class="btn btn-small" id="scheme-cancel" data-testid="scheme-cancel">取消</button>
-          </div>
-        </form>
-        <ul class="scheme-list" id="scheme-list" data-testid="scheme-list"></ul>
-        <p class="schemes-note">草稿与命名方案仅保存在当前浏览器，不会上传服务器；导出 JSON 可备份或转交同事。</p>
-      </section>
+      <p class="export-mode" id="export-mode" data-testid="export-mode" data-mode="checking">正在检测导出方式…</p>
+      <button type="button" class="btn btn-small" id="print-fallback" hidden>改用浏览器打印</button>
     </div>
   </aside>
 </div>
@@ -183,7 +231,10 @@
       <h3 id="page-preview-title" data-testid="page-preview-title">页面预览</h3>
       <p class="preview-meta" id="page-preview-meta" data-testid="page-preview-meta"></p>
     </div>
-    <button type="button" class="icon-btn" data-close aria-label="关闭预览">✕</button>
+    <div class="preview-actions">
+      <button type="button" class="btn btn-primary btn-small" id="page-preview-add">加入方案</button>
+      <button type="button" class="icon-btn" data-close aria-label="关闭预览">✕</button>
+    </div>
   </header>
   <div class="preview-stage">
     <iframe id="page-preview-frame" data-testid="page-preview-frame" title="单页预览"></iframe>
@@ -195,9 +246,12 @@
   <header class="preview-head">
     <div class="preview-title-wrap">
       <h3 id="deck-preview-title" data-testid="deck-preview-title">整册预览</h3>
-      <p class="preview-meta">顺序与页码即最终导出效果</p>
     </div>
-    <button type="button" class="icon-btn" data-close aria-label="关闭预览">✕</button>
+    <div class="preview-actions">
+      <label class="visually-hidden" for="deck-preview-jump">跳到页面</label>
+      <select id="deck-preview-jump"></select>
+      <button type="button" class="icon-btn" data-close aria-label="关闭预览">✕</button>
+    </div>
   </header>
   <div class="deck-preview-body" id="deck-preview-body" data-testid="deck-preview-body"></div>
 </dialog>

@@ -70,6 +70,79 @@ const CURATED = [
   { cat: 'end', id: 'push-end-thanks', deck: 'Push', sid: 's27', title: 'THANKS · 感谢聆听（通信版）', tags: ['封底', '联系我们', '深色'] }
 ];
 
+const categories = [
+  { id: 'cover', label: '封面' },
+  { id: 'section', label: '章节' },
+  { id: 'content', label: '内容' },
+  { id: 'industry', label: '行业场景' },
+  { id: 'data', label: '数据' },
+  { id: 'case', label: '案例' },
+  { id: 'end', label: '结尾' }
+];
+
+function writeCatalog() {
+  const pageGroups = JSON.parse(fs.readFileSync(path.join(decksDir, 'page-groups.json'), 'utf8'));
+  const groupPageOrder = pageGroups.flatMap(group => group.pages);
+  const pages = categories.flatMap(({id: category}) => {
+    const known = CURATED.filter(item => item.cat === category).map(item => ({
+      id: item.id,
+      title: item.title,
+      category,
+      tags: item.tags,
+      source: {deck: item.deck, slideId: item.sid}
+    }));
+    const directory = path.join(pagesDir, category);
+    const authored = fs.readdirSync(directory).sort()
+      .filter(filename => filename.endsWith('.html') && !known.some(item => filename === item.id + '.html'))
+      .map(filename => {
+        const html = fs.readFileSync(path.join(directory, filename), 'utf8');
+        const header = html.match(/<!--([\s\S]*?@page-id:[\s\S]*?)-->/)?.[1] || '';
+        const metadata = Object.fromEntries([...header.matchAll(/^@(\w+(?:-\w+)*):\s*(.+)$/gm)].map(match => [match[1], match[2].trim()]));
+        const id = filename.slice(0, -5);
+        if (metadata['page-id'] !== id || metadata.category !== category || !metadata.title ||
+            !metadata.source?.includes('/') || !metadata.industry || !/^\d{4}-\d{2}-\d{2}$/.test(metadata.updated)) {
+          throw new Error('新增公共页缺少可用的元数据：' + filename);
+        }
+        const [deck, slideId] = metadata.source.split('/');
+        const page = {id, title: metadata.title, category, source: {deck, slideId},
+          tags: (metadata.tags || '').split(',').map(tag => tag.trim()).filter(Boolean),
+          industry: metadata.industry, updatedAt: metadata.updated};
+        if (metadata.fields) page.fields = metadata.fields.split(',').map(field => field.trim());
+        return page;
+      });
+    if (category === 'industry') {
+      authored.sort((a, b) => groupPageOrder.indexOf(a.id) - groupPageOrder.indexOf(b.id));
+    }
+    return [...known, ...authored].map(page => ({
+      ...page,
+      file: `../shared/pages/${category}/${page.id}.html`,
+      thumbnail: `../shared/pages/${category}/${page.id}.png`
+    }));
+  });
+  const templates = JSON.parse(fs.readFileSync(path.join(decksDir, 'templates.json'), 'utf8'));
+  const industryPages = new Set(pages.filter(({category}) => category === 'industry').map(({id}) => id));
+  const groupIds = new Set();
+  for (const group of pageGroups) {
+    if (!group.id || !group.title || groupIds.has(group.id) || !group.pages.length || group.pages.length > 100) {
+      throw new Error('无效的行业卡片组：' + group.id);
+    }
+    groupIds.add(group.id);
+    for (const id of group.pages) {
+      if (!industryPages.delete(id)) throw new Error('卡片组引用了重复或未知的行业页面：' + id);
+    }
+  }
+  if (industryPages.size) throw new Error('行业页面缺少卡片组：' + [...industryPages].join(', '));
+  const catalog = {schemaVersion: 1, designSystemVersion: 'welink-v1', categories, pages, templates, pageGroups};
+  const json = JSON.stringify(catalog, null, 2);
+  fs.writeFileSync(pagesJsonPath, json, 'utf8');
+  fs.writeFileSync(path.join(repoRoot, 'Pages/catalog.js'), 'window.PAGES_CATALOG = ' + json + ';\n');
+}
+
+if (process.argv.includes('--catalog-only')) {
+  writeCatalog();
+  process.exit(0);
+}
+
 // Load deck sources cache
 const deckSources = {};
 for (const d of ['UMC', 'Corp', 'Push']) {
@@ -92,6 +165,11 @@ for (const item of CURATED) {
 
   let sectionHtml = match[1];
   let styleCss = deckData.styles;
+  if (cat === 'section') {
+    sectionHtml = sectionHtml
+      .replace(/<div class="(s\d+-part)">(?=PART \d{2}<\/div>)/, '<div class="$1" data-deck-chapter>')
+      .replace(/(<div class="[^"]*\bs\d+-(?:bignum|no)\b[^"]*"[^>]*)(?=>\d{2}<\/div>)/, '$1 data-deck-chapter="number"');
+  }
 
   const prefix = `../../../${deck}/`;
   sectionHtml = sectionHtml.replaceAll('src="assets/', `src="${prefix}assets/`)
@@ -179,29 +257,7 @@ ${sectionHtml}
 
 console.log('Generating pages.json and decks/example.deck.json...');
 
-const catalog = {
-  schemaVersion: 1,
-  designSystemVersion: 'welink-v1',
-  categories: [
-    { id: 'cover', label: '封面' },
-    { id: 'section', label: '章节' },
-    { id: 'content', label: '内容' },
-    { id: 'data', label: '数据' },
-    { id: 'case', label: '案例' },
-    { id: 'end', label: '结尾' }
-  ],
-  pages: CURATED.map(item => ({
-    id: item.id,
-    title: item.title,
-    category: item.cat,
-    tags: item.tags,
-    source: { deck: item.deck, slideId: item.sid },
-    file: `../shared/pages/${item.cat}/${item.id}.html`,
-    thumbnail: `../shared/pages/${item.cat}/${item.id}.png`
-  }))
-};
-
-fs.writeFileSync(pagesJsonPath, JSON.stringify(catalog, null, 2), 'utf8');
+writeCatalog();
 
 fs.mkdirSync(decksDir, { recursive: true });
 const exampleDeck = {
@@ -230,7 +286,6 @@ const exampleDeck = {
 };
 fs.writeFileSync(path.join(decksDir, 'example.deck.json'), JSON.stringify(exampleDeck, null, 2), 'utf8');
 
-fs.writeFileSync(path.join(repoRoot, 'Pages/catalog.js'), 'window.PAGES_CATALOG = ' + JSON.stringify(catalog) + ';\n');
 if (process.argv.includes('--no-shots')) process.exit(0);
 console.log('Capturing thumbnails with Playwright...');
 

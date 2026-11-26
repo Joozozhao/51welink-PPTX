@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快递物流 · 典型短信场景</title>
+<!--
+@page-id: sms-logistics-scenes
+@title: 快递物流 · 典型短信场景
+@category: industry
+@tags: 短信, 行业场景, 快递, 物流, 派送, 取件码, 异常件
+@source: 短信行业研究/快递物流 02
+@industry: 快递物流
+@updated: 2026-11-26
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="快递物流 · 典型短信场景">
+  <header class="industry-head">
+    <p class="kicker">快递物流 / 行业场景</p>
+    <h1 class="slide-title">按运单状态提醒派送、取件和改约</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">系统根据运单状态选择对应通知。短信提供收件人下一步需要的信息。</p>
+  </header>
+  <ol class="industry-flow">
+    <li class="industry-step">
+      <span class="step-number">01</span>
+      <h2>开始派送</h2>
+      <p class="industry-trigger">触发｜网点装车扫描，快件进入派送。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例快递】您的尾号 3812 快件正在派送，请保持联系畅通。配送进度可在官方 App 查询。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">02</span>
+      <h2>到站取件</h2>
+      <p class="industry-trigger">触发｜收件人已同意自提，快件入站并生成取件码。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例快递】您的尾号 3812 快件已到示例驿站，取件码 6-1234，请在营业时间内领取。</p>
+      </div>
+    </li>
+    <li class="industry-step">
+      <span class="step-number">03</span>
+      <h2>派送改约</h2>
+      <p class="industry-trigger">触发｜派送未完成，运单进入待改约。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例快递】您的尾号 3812 快件暂未送达，请在官方 App 查询原因并预约派送。</p>
+      </div>
+    </li>
+  </ol>
+  <aside class="industry-summary">
+    <h2>运营关注</h2>
+    <p>自提通知应包含站点与取件凭证。改约通知联动运单状态，让用户能在官方入口继续办理。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://yn.spb.gov.cn/ynsyzglj/c105081/c105084/202411/3d825c40d791465793f06b5006d2c9df.shtml" target="_blank" rel="noopener noreferrer">邮政管理局末端取件通知案例</a>
+    <a href="https://help.aliyun.com/zh/sms/product-overview/what-is-alibaba-cloud-sms" target="_blank" rel="noopener noreferrer">阿里云短信服务应用场景</a>
+  </footer>
+  <span class="pageno">02 / 02</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

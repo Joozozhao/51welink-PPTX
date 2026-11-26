@@ -35,11 +35,16 @@ if (!executablePath && !fs.existsSync(chromium.executablePath())) {
 }
 
 const catalog = JSON.parse(fs.readFileSync(path.join(pagesDir, 'pages.json'), 'utf8'));
+const requested = process.argv.slice(2);
+const entries = requested.length ? catalog.pages.filter(page => requested.includes(page.id)) : catalog.pages;
+for (const id of requested) {
+  if (!entries.some(page => page.id === id)) throw new Error('未知页面：' + id);
+}
 const browser = await chromium.launch(executablePath ? { executablePath } : {});
 
 try {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  for (const entry of catalog.pages) {
+  for (const entry of entries) {
     const htmlFile = path.resolve(pagesDir, entry.file);
     const pngFile = path.resolve(pagesDir, entry.thumbnail);
     await page.goto(pathToFileURL(htmlFile).href, { waitUntil: 'networkidle' });
