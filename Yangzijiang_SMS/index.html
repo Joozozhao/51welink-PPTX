@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>扬子江药业短信服务采购项目讲标</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   微网通联 · DESIGN SYSTEM（1920×1080 舞台）
+   取自 wiki/pptx/shared/design-system.css（welink-v1）
+   ============================================================ */
+:root {
+    --navy: #0A1F44;
+    --navy-2: #123A7A;
+    --blue: #2E6FE8;
+    --red: #F02D4E;
+    --bg: #F6F8FB;
+    --ink: #1B2A4A;
+    --muted: #5A6B85;
+    --faint: #8A94A6;
+    --line: #E3E9F3;
+    --font-body: "Archivo", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    --font-num: "Archivo", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+    --fs-cover: 96px;
+    --fs-section: 84px;
+    --fs-giant: 120px;
+    --fs-title: 45px;
+    --fs-card: 31px;
+    --fs-body: 23px;
+    --fs-note: 20px;
+    --fs-pageno: 18px;
+    --pad-x: 96px;
+    --head-top: 44px;
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur: 0.7s;
+    --slide-bg: var(--bg);
+    --stage-bg: #060D1F;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--font-body); color: var(--ink); }
+html, body { width: 100%; height: 100%; overflow: hidden; background: var(--stage-bg); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img { max-width: 100%; display: block; }
+
+/* 内容页骨架 */
+.slide.dark { background: var(--navy); color: #fff; }
+.dark-grad { background: linear-gradient(135deg, #0A1F44 0%, #123A7A 60%, #2E6FE8 100%); }
+.slide-head { position: absolute; left: var(--pad-x); top: var(--head-top); z-index: 5; }
+.kicker { font-size: 20px; font-weight: 600; color: var(--red); letter-spacing: 3px; font-family: var(--font-num); }
+.slide-title { font-size: var(--fs-title); font-weight: 700; color: var(--navy); margin-top: 14px; line-height: 1.2; letter-spacing: 0.5px; }
+.title-bar { width: 60px; height: 5px; background: var(--red); border-radius: 3px; margin-top: 16px; }
+.lead { position: absolute; left: var(--pad-x); top: 176px; width: 1728px; font-size: 25px; line-height: 1.6; color: var(--muted); }
+.pageno { position: absolute; right: 24px; bottom: 20px; z-index: 5; font-size: var(--fs-pageno); color: var(--faint); font-family: var(--font-num); letter-spacing: 1px; }
+.pageno.on-dark { color: rgba(255,255,255,.55); }
+.card { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); }
+.icon-tile { width: 72px; height: 72px; border-radius: 18px; display: flex; align-items: center; justify-content: center; background: rgba(46,111,232,.08); flex: none; }
+.icon-tile.red { background: rgba(240,45,78,.08); }
+.icon-tile.navy { background: rgba(10,31,68,.07); }
+.icon-tile.dark { background: rgba(255,255,255,.10); }
+.icon-tile img { width: 38px; height: 38px; object-fit: contain; }
+.icon-tile.sm { width: 56px; height: 56px; border-radius: 14px; }
+.icon-tile.sm img { width: 30px; height: 30px; }
+.num { font-family: var(--font-num); font-weight: 800; letter-spacing: -1px; }
+.reveal { opacity: 0; transform: translateY(36px); transition: opacity var(--dur) var(--ease-out-expo), transform var(--dur) var(--ease-out-expo); transition-delay: var(--d, 0s); }
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.reveal-left { transform: translateX(-48px); }
+.reveal-right { transform: translateX(48px); }
+.slide.visible .reveal-left, .slide.visible .reveal-right { transform: none; }
+@keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-18px);} }
+.floaty { animation: floaty 7s ease-in-out infinite; }
+
+/* 通用小组件 */
+.chip { display: inline-flex; align-items: center; gap: 10px; padding: 12px 22px; border-radius: 999px; font-size: 22px; font-weight: 600; background: #fff; color: var(--navy); box-shadow: 0 8px 20px rgba(10,31,68,.08); }
+.chip.blue { background: rgba(46,111,232,.10); color: var(--blue); box-shadow: none; }
+.chip.red { background: rgba(240,45,78,.10); color: var(--red); box-shadow: none; }
+.tag-urs { display: inline-block; font-family: var(--font-num); font-size: 18px; font-weight: 700; letter-spacing: 1px; color: var(--blue); background: rgba(46,111,232,.10); border-radius: 8px; padding: 4px 12px; }
+.tick { width: 26px; height: 26px; flex: none; }
+.note-bar { position: absolute; left: var(--pad-x); width: 1728px; background: rgba(46,111,232,.07); border-left: 5px solid var(--blue); border-radius: 0 14px 14px 0; padding: 22px 28px; font-size: 22px; color: var(--ink); line-height: 1.5; }
+
+/* ============ S1 封面 ============ */
+.c1-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .55; }
+.c1-mask { position: absolute; inset: 0; background: linear-gradient(105deg, rgba(10,31,68,.97) 0%, rgba(10,31,68,.86) 45%, rgba(18,58,122,.55) 100%); }
+.c1-inner { position: absolute; inset: 0; padding: 96px 120px; display: flex; flex-direction: column; }
+.c1-top { display: flex; align-items: center; gap: 26px; }
+.c1-logo { height: 46px; width: auto; }
+.c1-en-top { font-size: 19px; letter-spacing: 5px; color: rgba(255,255,255,.6); font-family: var(--font-num); font-weight: 600; }
+.c1-main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.c1-client { font-size: 36px; font-weight: 600; color: rgba(255,255,255,.85); letter-spacing: 3px; }
+.c1-bar { width: 92px; height: 6px; background: var(--red); border-radius: 3px; margin: 26px 0 24px; }
+.c1-title { font-size: var(--fs-cover); font-weight: 800; color: #fff; letter-spacing: 4px; line-height: 1.1; }
+.c1-sub { font-size: 30px; color: rgba(255,255,255,.8); margin-top: 22px; letter-spacing: 1px; }
+.c1-chips { display: flex; gap: 16px; margin-top: 42px; }
+.c1-chip { padding: 12px 28px; border: 1px solid rgba(255,255,255,.34); border-radius: 999px; font-size: 23px; color: rgba(255,255,255,.92); background: rgba(255,255,255,.08); }
+.c1-foot { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 30px; border-top: 1px solid rgba(255,255,255,.20); }
+.c1-company { font-size: 32px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+.c1-meta { font-size: 22px; color: rgba(255,255,255,.72); text-align: right; line-height: 1.6; }
+
+/* ============ S2 议程 ============ */
+.c2-inner { position: absolute; inset: 0; display: flex; }
+.c2-panel { position: relative; width: 720px; height: 1080px; overflow: hidden; flex: none; }
+.c2-panel-img { position: absolute; inset: 0; width: 720px; height: 1080px; object-fit: cover; }
+.c2-panel-mask { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(10,31,68,.95) 0%, rgba(18,58,122,.88) 55%, rgba(46,111,232,.80) 100%); }
+.c2-panel-body { position: relative; padding: 110px 80px; color: #fff; }
+.c2-logo { height: 44px; width: auto; }
+.c2-bar { width: 64px; height: 6px; background: var(--red); border-radius: 3px; margin-top: 44px; }
+.c2-h { font-size: 74px; font-weight: 800; margin-top: 24px; letter-spacing: 2px; }
+.c2-en { font-size: 22px; letter-spacing: 7px; color: rgba(255,255,255,.62); margin-top: 14px; font-family: var(--font-num); }
+.c2-intro { font-size: 27px; line-height: 1.75; color: rgba(255,255,255,.88); margin-top: 52px; }
+.c2-time { display: inline-block; margin-top: 42px; padding: 12px 26px; border-radius: 999px; background: rgba(240,45,78,.18); border: 1px solid rgba(240,45,78,.55); color: #FFC0CB; font-size: 23px; font-weight: 600; }
+.c2-right { flex: 1; padding: 172px 96px 0 76px; }
+.c2-row { display: flex; align-items: flex-start; gap: 30px; padding-bottom: 34px; border-bottom: 1px solid var(--line); margin-bottom: 42px; }
+.c2-row:last-child { border-bottom: none; }
+.c2-num { font-family: var(--font-num); font-size: 62px; font-weight: 800; color: #D7DEEB; line-height: 1; width: 110px; flex: none; }
+.c2-mid { flex: 1; }
+.c2-trow { display: flex; align-items: baseline; gap: 18px; }
+.c2-t { font-size: 38px; font-weight: 700; color: var(--navy); }
+.c2-e { font-size: 18px; letter-spacing: 2px; color: var(--faint); font-family: var(--font-num); }
+.c2-d { font-size: 23px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+.c2-p { font-family: var(--font-num); font-size: 22px; font-weight: 700; color: var(--blue); flex: none; padding-top: 10px; }
+
+/* ============ S3/S6/S9 章节页 ============ */
+.c3-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .38; }
+.c3-mask { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10,31,68,.92) 0%, rgba(10,31,68,.72) 40%, rgba(46,111,232,.35) 100%); }
+.c3-body { position: absolute; left: 120px; top: 300px; }
+.c3-part { font-size: 24px; letter-spacing: 9px; color: var(--red); font-weight: 700; font-family: var(--font-num); }
+.c3-h { font-size: var(--fs-section); font-weight: 800; margin-top: 20px; letter-spacing: 2px; }
+.c3-en { font-size: 24px; letter-spacing: 7px; color: rgba(255,255,255,.6); margin-top: 16px; font-family: var(--font-num); }
+.c3-line { width: 96px; height: 6px; background: var(--red); border-radius: 3px; margin-top: 30px; }
+.c3-d { font-size: 29px; color: rgba(255,255,255,.82); margin-top: 30px; letter-spacing: 1px; }
+
+/* ============ S4 公司实力 ============ */
+.c4-stats { position: absolute; left: var(--pad-x); top: 300px; width: 1728px; display: flex; gap: 24px; }
+.c4-stat { flex: 1; background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 40px 28px 36px; }
+.c4-stat .v { font-family: var(--font-num); font-size: 58px; font-weight: 800; color: var(--navy); letter-spacing: -1px; line-height: 1; }
+.c4-stat .v small { font-size: 28px; font-weight: 700; margin-left: 4px; }
+.c4-stat .k { font-size: 21px; color: var(--muted); margin-top: 16px; letter-spacing: .5px; }
+.c4-stat .k b { color: var(--blue); font-weight: 700; }
+.c4-cards { position: absolute; left: var(--pad-x); top: 612px; width: 1728px; display: flex; gap: 28px; }
+.c4-card { flex: 1; background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 42px 34px; display: flex; gap: 24px; align-items: flex-start; }
+.c4-card .t { font-size: 28px; font-weight: 700; color: var(--navy); }
+.c4-card .d { font-size: 22px; color: var(--muted); line-height: 1.7; margin-top: 14px; }
+
+/* ============ S5 资质与合规 ============ */
+.c5-grid { position: absolute; left: var(--pad-x); top: 292px; width: 1728px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.c5-grid .icon-tile.sm { width: 72px; height: 72px; border-radius: 18px; }
+.c5-grid .icon-tile.sm img { width: 40px; height: 40px; }
+.c5-cell { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 40px 32px; display: flex; gap: 22px; align-items: center; min-height: 240px; }
+.c5-cell .t { font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.35; }
+.c5-cell .d { font-size: 19px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+/* ============ S7 需求理解 ============ */
+.c7-left { position: absolute; left: var(--pad-x); top: 268px; width: 700px; }
+.c7-ltitle { font-size: 26px; font-weight: 700; color: var(--navy); margin-bottom: 20px; letter-spacing: 1px; }
+.c7-scenes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+.c7-scene { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 30px 26px; }
+.c7-scene .t { font-size: 27px; font-weight: 700; color: var(--navy); margin-top: 18px; }
+.c7-scene .d { font-size: 20px; color: var(--muted); margin-top: 10px; line-height: 1.55; }
+.c7-right { position: absolute; left: 860px; top: 268px; width: 964px; }
+.c7-judge { display: flex; gap: 22px; background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 28px 30px; margin-bottom: 22px; }
+.c7-judge .idx { font-family: var(--font-num); font-size: 46px; font-weight: 800; color: #E1E7F2; line-height: 1; width: 66px; flex: none; }
+.c7-judge .t { font-size: 27px; font-weight: 700; color: var(--navy); }
+.c7-judge .d { font-size: 21px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+
+/* ============ S8 URS 应答总览 ============ */
+.c8-left { position: absolute; left: var(--pad-x); top: 258px; width: 540px; height: 560px; background: linear-gradient(150deg, #0A1F44 0%, #123A7A 100%); border-radius: 22px; padding: 54px 48px; color: #fff; display: flex; flex-direction: column; justify-content: center; }
+.c8-big { font-family: var(--font-num); font-size: 132px; font-weight: 900; line-height: 1; letter-spacing: -4px; }
+.c8-big span { color: #6E86B5; font-size: 76px; }
+.c8-lt { font-size: 36px; font-weight: 800; margin-top: 20px; letter-spacing: 2px; }
+.c8-ls { font-size: 22px; color: rgba(255,255,255,.72); margin-top: 18px; line-height: 1.7; }
+.c8-lbadge { display: inline-block; margin-top: 30px; padding: 12px 24px; border-radius: 999px; background: rgba(240,45,78,.20); border: 1px solid rgba(240,45,78,.6); color: #FFC0CB; font-size: 22px; font-weight: 700; }
+.c8-right { position: absolute; left: 684px; top: 258px; width: 1140px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.c8-cell { background: #fff; border-radius: 16px; box-shadow: 0 10px 26px rgba(10,31,68,.07); padding: 26px 30px; display: flex; align-items: center; gap: 20px; }
+.c8-cell .g { font-family: var(--font-num); font-size: 22px; font-weight: 800; color: var(--blue); width: 76px; flex: none; }
+.c8-cell .n { font-size: 26px; font-weight: 700; color: var(--navy); flex: 1; }
+.c8-cell .c { font-size: 21px; color: var(--muted); flex: none; }
+.c8-cell .c b { color: var(--red); }
+
+/* ============ S10 平台架构 ============ */
+.c10-layer { position: absolute; left: var(--pad-x); width: 1728px; display: flex; background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); overflow: hidden; }
+.c10-tag { width: 190px; flex: none; background: var(--navy); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.c10-tag .cn { font-size: 27px; font-weight: 700; letter-spacing: 1px; }
+.c10-tag .en { font-size: 15px; letter-spacing: 2px; color: rgba(255,255,255,.6); font-family: var(--font-num); }
+.c10-items { flex: 1; display: flex; align-items: center; gap: 16px; padding: 0 34px; flex-wrap: wrap; }
+.c10-item { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 20px; font-size: 22px; color: var(--ink); font-weight: 600; }
+.c10-item img { width: 30px; height: 30px; object-fit: contain; }
+.c10-metrics { position: absolute; left: var(--pad-x); bottom: 90px; width: 1728px; display: flex; gap: 24px; }
+.c10-metric { flex: 1; background: linear-gradient(150deg, #0A1F44 0%, #123A7A 100%); border-radius: 16px; padding: 26px 30px; color: #fff; display: flex; align-items: center; gap: 18px; }
+.c10-metric .v { font-family: var(--font-num); font-size: 40px; font-weight: 800; color: #fff; line-height: 1; }
+.c10-metric .k { font-size: 20px; color: rgba(255,255,255,.75); margin-top: 8px; }
+
+/* ============ S11 业务功能 ============ */
+.c11-grid { position: absolute; left: var(--pad-x); top: 268px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.c11-cell { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 38px 32px; min-height: 330px; }
+.c11-head { display: flex; align-items: center; gap: 18px; }
+.c11-head .t { font-size: 27px; font-weight: 700; color: var(--navy); }
+.c11-cell .d { font-size: 21px; color: var(--muted); line-height: 1.7; margin-top: 18px; }
+.c11-cell .d b { color: var(--ink); font-weight: 700; }
+
+/* ============ S12 接口对接 ============ */
+.c12-apis { position: absolute; left: var(--pad-x); top: 262px; width: 1728px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.c12-api { background: #fff; border-radius: 16px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 28px; display: flex; align-items: center; gap: 18px; }
+.c12-api .t { font-size: 25px; font-weight: 700; color: var(--navy); }
+.c12-api .e { font-size: 17px; color: var(--faint); font-family: var(--font-num); margin-top: 6px; letter-spacing: .5px; }
+.c12-cols { position: absolute; left: var(--pad-x); top: 440px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.c12-col { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 32px 30px; }
+.c12-col .h { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; color: var(--navy); }
+.c12-col .h img { width: 40px; height: 40px; flex: none; }
+.c12-col ul { list-style: none; margin-top: 20px; }
+.c12-col li { font-size: 21px; color: var(--muted); line-height: 1.55; padding-left: 22px; position: relative; margin-bottom: 14px; }
+.c12-col li::before { content: ""; position: absolute; left: 0; top: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+.c12-col li b { color: var(--ink); font-weight: 700; }
+.c12-code { position: absolute; left: var(--pad-x); top: 754px; width: 900px; height: 226px; background: #0A1F44; border-radius: 16px; padding: 28px 32px; color: #9EC2FF; font-family: var(--font-num); font-size: 20px; line-height: 1.75; }
+.c12-code .cm { color: #5C779F; }
+.c12-code .st { color: #7BE0B0; }
+.c12-code .ky { color: #FFC46B; }
+.c12-side { position: absolute; left: 1060px; top: 754px; width: 764px; height: 226px; background: rgba(46,111,232,.07); border-radius: 16px; padding: 30px 34px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.c12-side .row { font-size: 22px; color: var(--ink); display: flex; align-items: center; gap: 14px; }
+.c12-side .row img { width: 24px; height: 24px; }
+
+/* ============ S13 性能对照 ============ */
+.c13-table { position: absolute; left: var(--pad-x); top: 250px; width: 1728px; border-radius: 18px; overflow: hidden; box-shadow: 0 12px 32px rgba(10,31,68,.08); }
+.c13-tr { display: flex; }
+.c13-th { display: flex; background: var(--navy); color: #fff; }
+.c13-th div { font-size: 23px; font-weight: 700; padding: 20px 30px; letter-spacing: 1px; }
+.c13-th .c13-c1, .c13-th .c13-c2, .c13-th .c13-c3 { color: #fff; font-weight: 700; }
+.c13-td { display: flex; background: #fff; border-top: 1px solid var(--line); }
+.c13-td:nth-child(even) { background: #FAFCFE; }
+.c13-td div { font-size: 22px; padding: 22px 30px; line-height: 1.5; }
+.c13-c1 { width: 400px; flex: none; font-weight: 700; color: var(--navy); }
+.c13-c2 { width: 560px; flex: none; color: var(--muted); }
+.c13-c3 { flex: 1; color: var(--ink); font-weight: 600; }
+.c13-c3 .hi { color: var(--red); font-weight: 800; font-family: var(--font-num); font-size: 25px; }
+.c13-foot { position: absolute; left: var(--pad-x); bottom: 132px; width: 1728px; display: flex; gap: 24px; }
+.c13-fcard { flex: 1; background: #fff; border-radius: 16px; box-shadow: 0 10px 26px rgba(10,31,68,.07); padding: 24px 28px; display: flex; align-items: center; gap: 18px; }
+.c13-fcard .t { font-size: 22px; font-weight: 700; color: var(--navy); line-height: 1.4; }
+
+/* ============ S14 安全合规数据 ============ */
+.c14-col { position: absolute; top: 246px; width: 844px; }
+.c14-col.a { left: var(--pad-x); }
+.c14-col.b { left: 980px; }
+.c14-ctitle { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+.c14-ctitle img { width: 40px; height: 40px; }
+.c14-cell { background: #fff; border-radius: 16px; box-shadow: 0 10px 26px rgba(10,31,68,.07); padding: 26px 28px; margin-bottom: 18px; display: flex; gap: 20px; align-items: flex-start; }
+.c14-cell .t { font-size: 25px; font-weight: 700; color: var(--navy); }
+.c14-cell .d { font-size: 20px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+
+/* ============ S15 实施计划 ============ */
+.c15-steps { position: absolute; left: var(--pad-x); top: 256px; width: 1728px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.c15-step { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 42px 34px; position: relative; overflow: hidden; min-height: 420px; }
+.c15-badge { display: inline-block; background: var(--red); color: #fff; font-family: var(--font-num); font-size: 25px; font-weight: 800; border-radius: 10px; padding: 9px 20px; letter-spacing: 1px; }
+.c15-step .t { font-size: 30px; font-weight: 700; color: var(--navy); margin-top: 22px; }
+.c15-step .bar { width: 48px; height: 4px; background: var(--blue); border-radius: 2px; margin: 20px 0 20px; }
+.c15-step ul { list-style: none; }
+.c15-step li { font-size: 22px; color: var(--muted); line-height: 1.6; padding-left: 20px; position: relative; margin-bottom: 15px; }
+.c15-step li::before { content: ""; position: absolute; left: 0; top: 11px; width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+.c15-docs { position: absolute; left: var(--pad-x); bottom: 120px; width: 1728px; background: #fff; border-radius: 16px; box-shadow: 0 10px 26px rgba(10,31,68,.07); padding: 28px 32px; display: flex; align-items: center; gap: 28px; }
+.c15-docs .lb { font-size: 24px; font-weight: 800; color: var(--navy); flex: none; }
+.c15-docs .items { display: flex; gap: 18px; flex: 1; }
+.c15-docs .it { flex: 1; text-align: center; font-size: 21px; color: var(--ink); font-weight: 600; background: var(--bg); border-radius: 12px; padding: 14px 10px; }
+
+/* ============ S16 运维保障 ============ */
+.c16-cols { position: absolute; left: var(--pad-x); top: 250px; width: 1728px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.c16-col { background: #fff; border-radius: 18px; box-shadow: 0 12px 32px rgba(10,31,68,.08); padding: 34px 32px; }
+.c16-h { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 800; color: var(--navy); }
+.c16-h img { width: 40px; height: 40px; }
+.c16-line { width: 48px; height: 4px; background: var(--red); border-radius: 2px; margin: 20px 0 22px; }
+.c16-row { display: flex; gap: 16px; margin-bottom: 18px; }
+.c16-row .k { font-family: var(--font-num); font-size: 21px; font-weight: 800; color: var(--blue); flex: none; width: 112px; }
+.c16-row .v { font-size: 21px; color: var(--muted); line-height: 1.55; }
+.c16-row .v b { color: var(--ink); font-weight: 700; }
+.c16-ft { position: absolute; left: var(--pad-x); bottom: 118px; width: 1728px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.c16-fc { background: linear-gradient(150deg, #0A1F44 0%, #123A7A 100%); border-radius: 16px; padding: 26px 30px; color: #fff; display: flex; align-items: center; gap: 18px; }
+.c16-fc .t { font-size: 23px; font-weight: 700; line-height: 1.45; }
+
+/* ============ S17 案例与团队 ============ */
+.c17-left { position: absolute; left: var(--pad-x); top: 250px; width: 1000px; }
+.c17-st { display: flex; background: var(--navy); color: #fff; border-radius: 14px 14px 0 0; }
+.c17-st div { font-size: 21px; font-weight: 700; padding: 16px 24px; letter-spacing: 1px; }
+.c17-c1 { width: 380px; flex: none; }
+.c17-c2 { width: 150px; flex: none; }
+.c17-c3 { flex: 1; }
+.c17-body { background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 12px 32px rgba(10,31,68,.08); overflow: hidden; }
+.c17-tr { display: flex; border-top: 1px solid var(--line); }
+.c17-tr:nth-child(even) { background: #FAFCFE; }
+.c17-tr div { font-size: 21px; padding: 18px 24px; line-height: 1.5; }
+.c17-tr .c1 { color: var(--navy); font-weight: 700; }
+.c17-tr .c2 { color: var(--blue); font-family: var(--font-num); font-weight: 600; }
+.c17-tr .c3 { color: var(--muted); }
+.c17-right { position: absolute; left: 1132px; top: 250px; width: 692px; }
+.c17-rt { display: flex; align-items: center; gap: 16px; font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+.c17-rt img { width: 40px; height: 40px; }
+.c17-team { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.c17-p { background: #fff; border-radius: 14px; box-shadow: 0 10px 26px rgba(10,31,68,.07); padding: 20px 22px; display: flex; align-items: center; gap: 16px; }
+.c17-p .n { font-size: 24px; font-weight: 700; color: var(--navy); }
+.c17-p .r { font-size: 19px; color: var(--muted); margin-top: 4px; }
+.c17-p .y { font-family: var(--font-num); font-size: 19px; font-weight: 800; color: var(--red); flex: none; }
+
+/* ============ S18 封底 ============ */
+.c18-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; opacity: .30; }
+.c18-mask { position: absolute; inset: 0; background: linear-gradient(120deg, rgba(10,31,68,.96) 0%, rgba(18,58,122,.88) 50%, rgba(46,111,232,.70) 100%); }
+.c18-inner { position: absolute; inset: 0; padding: 100px 120px; display: flex; flex-direction: column; }
+.c18-top { display: flex; align-items: center; gap: 26px; }
+.c18-logo { height: 44px; width: auto; }
+.c18-en { font-size: 19px; letter-spacing: 5px; color: rgba(255,255,255,.6); font-family: var(--font-num); }
+.c18-main { flex: 1; display: flex; gap: 70px; align-items: center; }
+.c18-title { width: 460px; flex: none; }
+.c18-title .h { font-size: 78px; font-weight: 800; line-height: 1.15; letter-spacing: 2px; }
+.c18-title .bar { width: 88px; height: 6px; background: var(--red); border-radius: 3px; margin-top: 26px; }
+.c18-title .s { font-size: 26px; color: rgba(255,255,255,.8); margin-top: 26px; line-height: 1.6; }
+.c18-pl { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.c18-pi { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); border-radius: 16px; padding: 26px 28px; display: flex; gap: 18px; align-items: flex-start; }
+.c18-pi .t { font-size: 25px; font-weight: 700; color: #fff; line-height: 1.4; }
+.c18-pi .d { font-size: 20px; color: rgba(255,255,255,.70); margin-top: 10px; line-height: 1.5; }
+.c18-foot { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.2); }
+.c18-co { font-size: 30px; font-weight: 700; }
+.c18-ct { font-size: 22px; color: rgba(255,255,255,.78); text-align: right; line-height: 1.7; }
+
+/* 播放器 chrome */
+.deck-progress { position: fixed; left: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.12); width: 100%; z-index: 40; }
+.deck-progress-bar { height: 100%; width: 0; background: var(--red); transition: width .3s ease; }
+.deck-download { position: fixed; right: 18px; top: 16px; z-index: 40; display: flex; gap: 10px; }
+.deck-download a { font-size: 13px; color: rgba(255,255,255,.75); text-decoration: none; border: 1px solid rgba(255,255,255,.25); border-radius: 6px; padding: 4px 10px; }
+</style>
+</head>
+<body>
+<div class="deck-viewport">
+<div class="deck-stage" id="deckStage">
+<main>
+
+<!-- ============ 01 封面 ============ -->
+<section class="slide dark" id="s1">
+  <img class="c1-bg" src="assets/cover_hero.png" alt="" />
+  <div class="c1-mask"></div>
+  <div class="c1-inner">
+    <div class="c1-top reveal">
+      <img class="c1-logo" src="assets/logo_white.png" alt="微网通联" />
+      <div class="c1-en-top">TECHNICAL BID PRESENTATION</div>
+    </div>
+    <div class="c1-main">
+      <div class="c1-client reveal" style="--d:.05s">扬子江药业集团有限公司</div>
+      <div class="c1-bar reveal" style="--d:.12s"></div>
+      <div class="c1-title reveal" style="--d:.18s">短信服务采购项目</div>
+      <div class="c1-sub reveal" style="--d:.26s">项目编号 XM-202608-0034 · 技术讲标</div>
+      <div class="c1-chips reveal" style="--d:.34s">
+        <div class="c1-chip">验证码短信</div>
+        <div class="c1-chip">业务通知短信</div>
+        <div class="c1-chip">告警提醒短信</div>
+        <div class="c1-chip">办事告知短信</div>
+      </div>
+    </div>
+    <div class="c1-foot reveal" style="--d:.44s">
+      <div class="c1-company">北京微网通联股份有限公司</div>
+      <div class="c1-meta">讲标人：徐利霞（客户总监）　13521203212<br />2026 年 10 月 29 日 · 线上讲标</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 讲标议程 ============ -->
+<section class="slide" id="s2">
+  <div class="c2-inner">
+    <div class="c2-panel">
+      <img class="c2-panel-img" src="assets/gen-toc-panel-flip.png" alt="" />
+      <div class="c2-panel-mask"></div>
+      <div class="c2-panel-body">
+        <img class="c2-logo reveal" src="assets/logo_white.png" alt="微网通联" />
+        <div class="c2-bar reveal" style="--d:.10s"></div>
+        <div class="c2-h reveal" style="--d:.15s">讲标议程</div>
+        <div class="c2-en reveal" style="--d:.22s">AGENDA</div>
+        <div class="c2-intro reveal" style="--d:.30s">8 分钟讲清三件事：<br />我们是谁、怎么理解贵司需求、<br />凭什么做得到、怎么交付。</div>
+        <div class="c2-time reveal" style="--d:.38s">总时长 8–10 分钟</div>
+      </div>
+    </div>
+    <div class="c2-right">
+      <div class="c2-row reveal" style="--d:.15s">
+        <div class="c2-num">01</div>
+        <div class="c2-mid">
+          <div class="c2-trow"><div class="c2-t">认识微网通联</div><div class="c2-e">ABOUT US</div></div>
+          <div class="c2-d">公司定位 · 业务规模 · 服务网络 · 合规资质</div>
+        </div>
+        <div class="c2-p">03 - 05</div>
+      </div>
+      <div class="c2-row reveal" style="--d:.25s">
+        <div class="c2-num">02</div>
+        <div class="c2-mid">
+          <div class="c2-trow"><div class="c2-t">需求理解与应答</div><div class="c2-e">REQUIREMENTS</div></div>
+          <div class="c2-d">四类短信场景理解 · URS 23 条逐条应答 · 技术偏离：无偏离</div>
+        </div>
+        <div class="c2-p">06 - 08</div>
+      </div>
+      <div class="c2-row reveal" style="--d:.35s">
+        <div class="c2-num">03</div>
+        <div class="c2-mid">
+          <div class="c2-trow"><div class="c2-t">平台能力与交付保障</div><div class="c2-e">CAPABILITY &amp; DELIVERY</div></div>
+          <div class="c2-d">平台架构 · 功能与接口应答 · 性能 SLA · 安全合规 · 15 天实施 · 运维保障 · 案例与团队</div>
+        </div>
+        <div class="c2-p">09 - 17</div>
+      </div>
+    </div>
+  </div>
+  <div class="pageno">02 / 18</div>
+</section>
+
+<!-- ============ 03 章节 PART 01 ============ -->
+<section class="slide dark dark-grad" id="s3">
+  <img class="c3-bg" src="assets/section_bg.png" alt="" />
+  <div class="c3-mask"></div>
+  <div class="c3-body">
+    <div class="c3-part reveal">PART 01</div>
+    <div class="c3-h reveal" style="--d:.10s">认识微网通联</div>
+    <div class="c3-en reveal" style="--d:.18s">ABOUT US</div>
+    <div class="c3-line reveal" style="--d:.24s"></div>
+    <div class="c3-d reveal" style="--d:.30s">公司定位 · 业务规模 · 服务网络 · 合规资质</div>
+  </div>
+  <div class="pageno on-dark">03 / 18</div>
+</section>
+
+<!-- ============ 04 公司实力 ============ -->
+<section class="slide" id="s4">
+  <div class="slide-head">
+    <div class="kicker reveal">COMPANY STRENGTH</div>
+    <div class="slide-title reveal" style="--d:.06s">深耕云通信二十年 · 公众公司 · 全国服务网络</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="lead reveal" style="--d:.14s">北京微网通联股份有限公司（新三板挂牌，证券简称「微网通联」· 870213）是行业领先的云通信平台及解决方案服务商之一，以 UMC 云通信平台为根基，为企业提供短信、语音、5G 消息等云通信产品与解决方案。</div>
+  <div class="c4-stats">
+    <div class="c4-stat reveal" style="--d:.18s"><div class="v">99.9<small>%</small></div><div class="k">短信<b>到达率</b></div></div>
+    <div class="c4-stat reveal" style="--d:.22s"><div class="v">400<small>亿+</small></div><div class="k"><b>年发送</b>消息条数</div></div>
+    <div class="c4-stat reveal" style="--d:.26s"><div class="v">5000<small>+</small></div><div class="k">企业客户共同选择</div></div>
+    <div class="c4-stat reveal" style="--d:.30s"><div class="v">99.99<small>%</small></div><div class="k">平台<b>可用性</b></div></div>
+    <div class="c4-stat reveal" style="--d:.34s"><div class="v">6<small> 家</small></div><div class="k">分公司覆盖全国</div></div>
+    <div class="c4-stat reveal" style="--d:.38s"><div class="v">34<small> 个</small></div><div class="k">省级行政区服务覆盖</div></div>
+  </div>
+  <div class="c4-cards">
+    <div class="c4-card reveal" style="--d:.42s">
+      <div class="icon-tile"><img src="../shared/assets/icons/location-dot-FFFFFF.png" alt="" /></div>
+      <div><div class="t">本地化服务网络</div><div class="d">北京总部 + 上海、山东、深圳、成都、长沙六大服务中心，客户在哪里，服务团队就在哪里。</div></div>
+    </div>
+    <div class="c4-card reveal" style="--d:.46s">
+      <div class="icon-tile red"><img src="../shared/assets/icons/certificate-F02D4E.png" alt="" /></div>
+      <div><div class="t">公众公司治理</div><div class="d">新三板挂牌（870213），互联网信用评价中心最高等级 AAA 认证，合作可信度的硬背书。</div></div>
+    </div>
+    <div class="c4-card reveal" style="--d:.50s">
+      <div class="icon-tile navy"><img src="../shared/assets/icons/headset-2E6FE8.png" alt="" /></div>
+      <div><div class="t">极致服务理念</div><div class="d">7×24 小时分秒响应，10 年以上专业团队，精细化运营保障每一次服务的稳定与品质。</div></div>
+    </div>
+  </div>
+  <div class="pageno">04 / 18</div>
+</section>
+
+<!-- ============ 05 资质与合规 ============ -->
+<section class="slide" id="s5">
+  <div class="slide-head">
+    <div class="kicker reveal">COMPLIANCE &amp; QUALIFICATIONS</div>
+    <div class="slide-title reveal" style="--d:.06s">短信业务合规资质 · 全项具备</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="lead reveal" style="--d:.14s">招标文件第二部分要求投标人持有有效期内的增值电信业务经营许可证或与短信服务相匹配的合法经营资质。我方八项资质齐备，全部覆盖本项目合规要求。</div>
+  <div class="c5-grid">
+    <div class="c5-cell reveal" style="--d:.18s"><div class="icon-tile sm red"><img src="../shared/assets/icons/certificate-F02D4E.png" alt="" /></div><div><div class="t">增值电信业务经营许可证<br />【SP】</div><div class="d">短信业务经营准入资质</div></div></div>
+    <div class="c5-cell reveal" style="--d:.22s"><div class="icon-tile sm red"><img src="../shared/assets/icons/certificate-F02D4E.png" alt="" /></div><div><div class="t">增值电信业务经营许可证<br />【ICP】</div><div class="d">信息服务业务合规资质</div></div></div>
+    <div class="c5-cell reveal" style="--d:.26s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/sim-card-0A1F44.png" alt="" /></div><div><div class="t">电信网码号资源使用证书<br />【10690080】</div><div class="d">全网统一服务接入号码</div></div></div>
+    <div class="c5-cell reveal" style="--d:.30s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/shield-halved-0A1F44.png" alt="" /></div><div><div class="t">信息系统安全等级保护<br />第三级备案</div><div class="d">核心系统通过国家等保三级测评</div></div></div>
+    <div class="c5-cell reveal" style="--d:.34s"><div class="icon-tile sm"><img src="../shared/assets/icons/shield-2E6FE8.png" alt="" /></div><div><div class="t">ISO/IEC 27001<br />信息安全管理体系</div><div class="d">数据存储与传输全程加密</div></div></div>
+    <div class="c5-cell reveal" style="--d:.38s"><div class="icon-tile sm"><img src="../shared/assets/icons/shield-2E6FE8.png" alt="" /></div><div><div class="t">ISO 9001<br />质量管理体系</div><div class="d">标准化研发与交付质量管控</div></div></div>
+    <div class="c5-cell reveal" style="--d:.42s"><div class="icon-tile sm"><img src="../shared/assets/icons/user-shield-F02D4E.png" alt="" /></div><div><div class="t">ISO/IEC 27701<br />隐私信息管理体系</div><div class="d">国际高标准隐私保护规范</div></div></div>
+    <div class="c5-cell reveal" style="--d:.46s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/award-2E6FE8.png" alt="" /></div><div><div class="t">高新技术企业 · AAA 信用企业</div><div class="d">国家级认定 + 最高等级信用认证</div></div></div>
+  </div>
+  <div class="note-bar reveal" style="--d:.52s; bottom:120px;">全部证书在开标时均在有效期内。其中 ISO 9001（11-05）、码号证（12-03）、ISO 27001（12-24）有效期临近，我方已启动续期办理，<b>承诺在有效期届满前完成续期，2 年服务期内服务连续性不受任何影响</b>。</div>
+  <div class="pageno">05 / 18</div>
+</section>
+
+<!-- ============ 06 章节 PART 02 ============ -->
+<section class="slide dark dark-grad" id="s6">
+  <img class="c3-bg" src="assets/section_bg.png" alt="" />
+  <div class="c3-mask"></div>
+  <div class="c3-body">
+    <div class="c3-part reveal">PART 02</div>
+    <div class="c3-h reveal" style="--d:.10s">需求理解与应答</div>
+    <div class="c3-en reveal" style="--d:.18s">REQUIREMENTS</div>
+    <div class="c3-line reveal" style="--d:.24s"></div>
+    <div class="c3-d reveal" style="--d:.30s">四类短信场景 · URS 23 条逐条应答 · 技术偏离：无偏离</div>
+  </div>
+  <div class="pageno on-dark">06 / 18</div>
+</section>
+
+<!-- ============ 07 需求理解 ============ -->
+<section class="slide" id="s7">
+  <div class="slide-head">
+    <div class="kicker reveal">REQUIREMENT UNDERSTANDING</div>
+    <div class="slide-title reveal" style="--d:.06s">我们对贵司需求的理解</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="lead reveal" style="--d:.14s">本项目是扬子江药业集团数字化运营的基础支撑服务，覆盖集团及所有子公司。我们的理解是：<b style="color:var(--navy)">不是「发得出去」，而是「发得准、到得快、查得到、审得过」</b>。</div>
+  <div class="c7-left">
+    <div class="c7-ltitle reveal" style="--d:.18s">四类短信场景</div>
+    <div class="c7-scenes">
+      <div class="c7-scene reveal" style="--d:.22s"><div class="icon-tile sm"><img src="../shared/assets/icons/mobile-screen-button-2E6FE8.png" alt="" /></div><div class="t">验证码短信</div><div class="d">注册登录、身份认证、交易确认，要求秒级到达</div></div>
+      <div class="c7-scene reveal" style="--d:.26s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/comment-sms-2E6FE8.png" alt="" /></div><div class="t">业务通知短信</div><div class="d">动账、订单、物流、系统通知，量大且稳定</div></div>
+      <div class="c7-scene reveal" style="--d:.30s"><div class="icon-tile sm red"><img src="../shared/assets/icons/tower-broadcast-2E6FE8.png" alt="" /></div><div class="t">告警提醒短信</div><div class="d">生产与系统告警，必须优先调度、强提醒</div></div>
+      <div class="c7-scene reveal" style="--d:.34s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/paper-plane-0A1F44.png" alt="" /></div><div class="t">办事告知短信</div><div class="d">内部管理与对外服务告知，需可追溯可审计</div></div>
+    </div>
+  </div>
+  <div class="c7-right">
+    <div class="c7-judge reveal" style="--d:.22s"><div class="idx">01</div><div><div class="t">稳定优先：核心场景必须「秒级 + 最高优先级」</div><div class="d">验证码、生产安全告警、应急通知配置专属通道资源与最高发送优先级；批量运营类通知支持错峰发送，不挤占核心业务资源。</div></div></div>
+    <div class="c7-judge reveal" style="--d:.30s"><div class="idx">02</div><div><div class="t">集团管控：主账号统一管控 + 子账号分级隔离</div><div class="d">为各子公司、各业务部门开通独立子账号，独立使用、独立统计、权限隔离，主账号统一查看全量数据并支持配额分配与回收。</div></div></div>
+    <div class="c7-judge reveal" style="--d:.38s"><div class="idx">03</div><div><div class="t">合规底线：医药行业专属词库 + 全程可追溯</div><div class="d">在通用敏感词库基础上定制医药行业专属词库，覆盖药品宣传、医疗术语等管控内容；签名模板严格报备，发送记录留存可审计。</div></div></div>
+  </div>
+  <div class="note-bar reveal" style="--d:.46s; bottom:110px;">基于上述理解，我方在完全满足招标要求之外，另提供<b>业务场景分级保障、集团化账号管理、医药行业合规升级、月度运营分析报告、VIP 专属资源池</b>五项优化建议，详见投标文件 11.3.2 章。</div>
+  <div class="pageno">07 / 18</div>
+</section>
+
+<!-- ============ 08 URS 应答总览 ============ -->
+<section class="slide" id="s8">
+  <div class="slide-head">
+    <div class="kicker reveal">URS RESPONSE MATRIX</div>
+    <div class="slide-title reveal" style="--d:.06s">URS 23 条 · 逐条应答，全部满足</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c8-left reveal" style="--d:.16s">
+    <div class="c8-big">23<span> / 23</span></div>
+    <div class="c8-lt">全部满足 · 无负偏离</div>
+    <div class="c8-ls">招标文件第三部分「需求清单」共 8 组、23 条 URS 需求（含必需项 23 条），我方逐条点对点应答，应答说明覆盖实现路径与量化指标。</div>
+    <div class="c8-lbadge">技术条款响应偏离表：无偏离</div>
+  </div>
+  <div class="c8-right">
+    <div class="c8-cell reveal" style="--d:.20s"><div class="g">URS 1</div><div class="n">业务要求</div><div class="c">6 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.24s"><div class="g">URS 2</div><div class="n">接口要求</div><div class="c">3 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.28s"><div class="g">URS 3</div><div class="n">性能要求</div><div class="c">4 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.32s"><div class="g">URS 4</div><div class="n">运维要求</div><div class="c">3 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.36s"><div class="g">URS 5</div><div class="n">安全要求</div><div class="c">3 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.40s"><div class="g">URS 6</div><div class="n">合规要求</div><div class="c">1 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.44s"><div class="g">URS 7</div><div class="n">数据要求</div><div class="c">2 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+    <div class="c8-cell reveal" style="--d:.48s"><div class="g">URS 8</div><div class="n">商务要求</div><div class="c">1 条 · <b>全部满足</b></div><img class="tick" src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div>
+  </div>
+  <div class="note-bar reveal" style="--d:.54s; bottom:110px;">逐条点对点应答详见投标文件<b>第 7.2 章「采购需求点对点应答」</b>（URS1.1 – URS8.1，共 23 条），每项均给出实现路径与量化承诺值。</div>
+  <div class="pageno">08 / 18</div>
+</section>
+
+<!-- ============ 09 章节 PART 03 ============ -->
+<section class="slide dark dark-grad" id="s9">
+  <img class="c3-bg" src="assets/section_bg.png" alt="" />
+  <div class="c3-mask"></div>
+  <div class="c3-body">
+    <div class="c3-part reveal">PART 03</div>
+    <div class="c3-h reveal" style="--d:.10s">平台能力与交付保障</div>
+    <div class="c3-en reveal" style="--d:.18s">CAPABILITY &amp; DELIVERY</div>
+    <div class="c3-line reveal" style="--d:.24s"></div>
+    <div class="c3-d reveal" style="--d:.30s">架构 · 功能 · 接口 · 性能 · 安全 · 数据 · 实施 · 运维 · 案例团队</div>
+  </div>
+  <div class="pageno on-dark">09 / 18</div>
+</section>
+
+<!-- ============ 10 平台架构 ============ -->
+<section class="slide" id="s10">
+  <div class="slide-head">
+    <div class="kicker reveal">PLATFORM ARCHITECTURE</div>
+    <div class="slide-title reveal" style="--d:.06s">UMC 云通信平台 · 三网通道 + 双机房容灾</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c10-layer reveal" style="--d:.16s; top:236px; height:150px;">
+    <div class="c10-tag"><div class="cn">接入层</div><div class="en">ACCESS</div></div>
+    <div class="c10-items">
+      <div class="c10-item"><img src="../shared/assets/icons/lock-F02D4E.png" alt="" />HTTPS 标准 API</div>
+      <div class="c10-item"><img src="../shared/assets/icons/network-wired-0A1F44.png" alt="" />兼容 WebService / CMPP / SMGP</div>
+      <div class="c10-item"><img src="../shared/assets/icons/fingerprint-2E6FE8.png" alt="" />appkey + 固定 IP 双重鉴权</div>
+      <div class="c10-item"><img src="../shared/assets/icons/layer-group-2E6FE8.png" alt="" />标准 JSON 返回</div>
+    </div>
+  </div>
+  <div class="c10-layer reveal" style="--d:.22s; top:410px; height:262px;">
+    <div class="c10-tag"><div class="cn">平台层</div><div class="en">PLATFORM</div></div>
+    <div class="c10-items" style="align-content:center; padding:26px 34px;">
+      <div class="c10-item"><img src="../shared/assets/icons/sliders-0A1F44.png" alt="" />智能路由（1 主多备）</div>
+      <div class="c10-item"><img src="../shared/assets/icons/gauge-high-F02D4E.png" alt="" />令牌桶限流 · 削峰填谷</div>
+      <div class="c10-item"><img src="../shared/assets/icons/shield-halved-F02D4E.png" alt="" />敏感词与内容审核</div>
+      <div class="c10-item"><img src="../shared/assets/icons/certificate-F02D4E.png" alt="" />签名与模板报备管理</div>
+      <div class="c10-item"><img src="../shared/assets/icons/database-0A1F44.png" alt="" />数据留存 2 年 · 可溯源</div>
+      <div class="c10-item"><img src="../shared/assets/icons/clock-0A1F44.png" alt="" />定时发送 · 批量群发</div>
+      <div class="c10-item"><img src="../shared/assets/icons/chart-line-FFFFFF.png" alt="" />多维统计与报表导出</div>
+      <div class="c10-item"><img src="../shared/assets/icons/arrows-rotate-F02D4E.png" alt="" />状态回执与退订识别</div>
+    </div>
+  </div>
+  <div class="c10-layer reveal" style="--d:.28s; top:686px; height:150px;">
+    <div class="c10-tag"><div class="cn">通道层</div><div class="en">CHANNEL</div></div>
+    <div class="c10-items">
+      <div class="c10-item"><img src="../shared/assets/icons/tower-broadcast-2E6FE8.png" alt="" />中国移动直连通道</div>
+      <div class="c10-item"><img src="../shared/assets/icons/tower-broadcast-2E6FE8.png" alt="" />中国联通直连通道</div>
+      <div class="c10-item"><img src="../shared/assets/icons/tower-broadcast-2E6FE8.png" alt="" />中国电信直连通道</div>
+      <div class="c10-item"><img src="../shared/assets/icons/server-0A1F44.png" alt="" />备用通道池（多级储备）</div>
+    </div>
+  </div>
+  <div class="c10-metrics">
+    <div class="c10-metric reveal" style="--d:.34s"><div><div class="v">双机房</div><div class="k">北京 · 上海异地多活，A 级 / T3+ 机房</div></div></div>
+    <div class="c10-metric reveal" style="--d:.38s"><div><div class="v">1000 条/秒</div><div class="k">单通道并发发送能力</div></div></div>
+    <div class="c10-metric reveal" style="--d:.42s"><div><div class="v">30000 条/秒</div><div class="k">多通道负载均衡峰值</div></div></div>
+    <div class="c10-metric reveal" style="--d:.46s"><div><div class="v">≤30 秒</div><div class="k">主备通道自动切换，业务无感知</div></div></div>
+  </div>
+  <div class="pageno">10 / 18</div>
+</section>
+
+<!-- ============ 11 业务功能响应 ============ -->
+<section class="slide" id="s11">
+  <div class="slide-head">
+    <div class="kicker reveal">URS 1 · BUSINESS FUNCTIONS</div>
+    <div class="slide-title reveal" style="--d:.06s">业务功能响应 · URS1.1 – URS1.6 全部满足</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c11-grid">
+    <div class="c11-cell reveal" style="--d:.16s">
+      <div class="c11-head"><div class="icon-tile sm"><img src="../shared/assets/icons/comment-sms-2E6FE8.png" alt="" /></div><div><span class="tag-urs">URS1.1</span><div class="t" style="margin-top:8px">全场景发送 · 长短信自动拼接</div></div></div>
+      <div class="d">支持向<b>移动 / 联通 / 电信全网用户</b>发送验证码、通知、告警、告知类短信；长短信单条最长支持 <b>4500 字</b>，系统自动拆分提交、终端自动拼接展示，按 67 字 / 条计费。</div>
+    </div>
+    <div class="c11-cell reveal" style="--d:.20s">
+      <div class="c11-head"><div class="icon-tile sm navy"><img src="../shared/assets/icons/sliders-0A1F44.png" alt="" /></div><div><span class="tag-urs">URS1.2</span><div class="t" style="margin-top:8px">签名管理 · 模板全生命周期管理</div></div></div>
+      <div class="d">由统一运营平台协助完成运营商侧签名<b>报备、变更、注销</b>全流程；模板支持在线<b>新增、编辑、提交审核、停用、版本管理</b>，审核通过后方可使用，流程可追溯。</div>
+    </div>
+    <div class="c11-cell reveal" style="--d:.24s">
+      <div class="c11-head"><div class="icon-tile sm navy"><img src="../shared/assets/icons/paper-plane-0A1F44.png" alt="" /></div><div><span class="tag-urs">URS1.3</span><div class="t" style="margin-top:8px">单条 / 批量 / 定时发送</div></div></div>
+      <div class="d">支持手动单条、通讯录导入、文件批量导入（TXT / CSV / XLS / XLSX），<b>单次提交最大 10 万条号码</b>；定时发送可精确指定时间，并支持提前取消。</div>
+    </div>
+    <div class="c11-cell reveal" style="--d:.28s">
+      <div class="c11-head"><div class="icon-tile sm navy"><img src="../shared/assets/icons/arrows-rotate-F02D4E.png" alt="" /></div><div><span class="tag-urs">URS1.4</span><div class="t" style="margin-top:8px">100% 状态回执 · 唯一消息 ID</div></div></div>
+      <div class="d">实时返回<b>发送成功、发送失败、运营商拦截、用户退订、号码无效</b>全量状态；每条短信分配唯一消息 ID 与业务系统一一匹配，支持主动推送与主动查询。</div>
+    </div>
+    <div class="c11-cell reveal" style="--d:.32s">
+      <div class="c11-head"><div class="icon-tile sm red"><img src="../shared/assets/icons/user-shield-F02D4E.png" alt="" /></div><div><span class="tag-urs">URS1.5</span><div class="t" style="margin-top:8px">内置退订机制 · 黑名单管理</div></div></div>
+      <div class="d">支持用户回复 <b>R / T / N</b> 等退订指令，系统自动识别并加入黑名单，后续不再下发；同时支持黑名单管理与解除，规避投诉风险。</div>
+    </div>
+    <div class="c11-cell reveal" style="--d:.36s">
+      <div class="c11-head"><div class="icon-tile sm navy"><img src="../shared/assets/icons/cloud-0A1F44.png" alt="" /></div><div><span class="tag-urs">URS1.6</span><div class="t" style="margin-top:8px">Web 管理后台 · 操作日志</div></div></div>
+      <div class="d">标准 Web 后台，支持<b>账号密码 + 验证码 + 图形验证三层登录</b>；所有操作生成安全日志，记录操作事件、时间、IP 地址，全程可追溯审计。</div>
+    </div>
+  </div>
+  <div class="pageno">11 / 18</div>
+</section>
+
+<!-- ============ 12 接口对接响应 ============ -->
+<section class="slide" id="s12">
+  <div class="slide-head">
+    <div class="kicker reveal">URS 2 · API INTEGRATION</div>
+    <div class="slide-title reveal" style="--d:.06s">接口对接响应 · URS2.1 – URS2.3 全部满足</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c12-apis">
+    <div class="c12-api reveal" style="--d:.16s"><div class="icon-tile sm"><img src="../shared/assets/icons/paper-plane-0A1F44.png" alt="" /></div><div><div class="t">短信提交发送</div><div class="e">SEND</div></div></div>
+    <div class="c12-api reveal" style="--d:.20s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/arrows-rotate-F02D4E.png" alt="" /></div><div><div class="t">回执获取</div><div class="e">REPORT</div></div></div>
+    <div class="c12-api reveal" style="--d:.24s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/magnifying-glass-chart-FFFFFF.png" alt="" /></div><div><div class="t">发送状态查询</div><div class="e">QUERY</div></div></div>
+    <div class="c12-api reveal" style="--d:.28s"><div class="icon-tile sm"><img src="../shared/assets/icons/layer-group-2E6FE8.png" alt="" /></div><div><div class="t">模板 / 签名查询</div><div class="e">TEMPLATE</div></div></div>
+  </div>
+  <div class="c12-cols">
+    <div class="c12-col reveal" style="--d:.32s">
+      <div class="h"><img src="../shared/assets/icons/network-wired-0A1F44.png" alt="" />协议与规格</div>
+      <ul>
+        <li>标准化 <b>HTTPS</b> 协议接口，同时兼容 <b>WebService、CMPP、SMGP</b> 多种协议</li>
+        <li>接口返回标准 <b>JSON</b> 格式结果，结构清晰易解析</li>
+        <li>支持业务系统<b>重试机制</b>，避免高峰期请求丢失</li>
+      </ul>
+    </div>
+    <div class="c12-col reveal" style="--d:.36s">
+      <div class="h"><img src="../shared/assets/icons/gauge-high-0A1F44.png" alt="" />并发与削峰</div>
+      <ul>
+        <li>单通道并发能力 <b>1000 条 / 秒</b></li>
+        <li>多通道负载均衡可达 <b>30000 条 / 秒</b></li>
+        <li>内置<b>令牌桶流量控制</b>与队列缓冲机制，削峰填谷，避免接口拒绝服务</li>
+      </ul>
+    </div>
+    <div class="c12-col reveal" style="--d:.40s">
+      <div class="h"><img src="../shared/assets/icons/handshake-2E6FE8.png" alt="" />联调与交付</div>
+      <ul>
+        <li>提供完整<b>接口开发文档</b>与 Java 等主流语言<b>调用示例代码</b></li>
+        <li>项目启动后开通<b>专属测试账号与测试短信配额</b></li>
+        <li>全程配合贵司<b>联调测试</b>，问题即时响应修复</li>
+      </ul>
+    </div>
+  </div>
+  <div class="c12-code reveal" style="--d:.44s">
+    <span class="cm">// 调用示例：短信提交发送（Java）</span><br />
+    <span class="ky">SmsClient</span> client = <span class="ky">new</span> SmsClient(appKey, appSecret);<br />
+    SmsResult r = client.send(<span class="st">"【扬子江药业】您的验证码是 802913"</span>, <span class="st">"138****8888"</span>);<br />
+    <span class="cm">// 返回（JSON）</span><br />
+    {<span class="ky">"code"</span>: <span class="st">"0"</span>, <span class="ky">"msgId"</span>: <span class="st">"20261029102345…"</span>, <span class="ky">"status"</span>: <span class="st">"DELIVERED"</span>}
+  </div>
+  <div class="c12-side reveal" style="--d:.48s">
+    <div class="row"><img src="../shared/assets/icons/circle-check-0A1F44.png" alt="" />HTTPS 加密传输 · appkey/appsecret + 固定 IP 双重鉴权</div>
+    <div class="row"><img src="../shared/assets/icons/circle-check-0A1F44.png" alt="" />每条短信携带唯一消息 ID，与贵司业务系统一一匹配</div>
+    <div class="row"><img src="../shared/assets/icons/circle-check-0A1F44.png" alt="" />支持回执主动推送与主动查询两种获取方式</div>
+    <div class="row"><img src="../shared/assets/icons/circle-check-0A1F44.png" alt="" />接口与通道切换、版本升级均由我方免费实施</div>
+  </div>
+  <div class="pageno">12 / 18</div>
+</section>
+
+<!-- ============ 13 性能与时延对照 ============ -->
+<section class="slide" id="s13">
+  <div class="slide-head">
+    <div class="kicker reveal">URS 3 · PERFORMANCE COMMITMENT</div>
+    <div class="slide-title reveal" style="--d:.06s">性能与时延 · 我方承诺 vs 招标要求</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c13-table reveal" style="--d:.16s">
+    <div class="c13-th">
+      <div class="c13-c1">性能指标</div><div class="c13-c2">招标文件要求（必需）</div><div class="c13-c3">微网通联承诺值</div>
+    </div>
+    <div class="c13-tr"><div class="c13-td" style="flex:1; display:flex;">
+      <div class="c13-c1">业务通知到达率</div><div class="c13-c2">≥98%（排除空号、停机、拉黑退订等非供方原因）</div><div class="c13-c3">稳定 ≥ 99%；<span class="hi">平台生产成功率 ≥99.99%</span></div>
+    </div></div>
+    <div class="c13-tr"><div class="c13-td" style="flex:1; display:flex;">
+      <div class="c13-c1">验证码到达率</div><div class="c13-c2">≥99%</div><div class="c13-c3"><span class="hi">≥99.9%</span>，专属通道 + 最高发送优先级（终端在线前提下）</div>
+    </div></div>
+    <div class="c13-tr"><div class="c13-td" style="flex:1; display:flex;">
+      <div class="c13-c1">送达时延</div><div class="c13-c2">常规 30 秒内送达；高峰场景不超过 60 秒</div><div class="c13-c3">常规 <span class="hi">≤5 秒</span>（可控 5–10 秒）；高峰 <span class="hi">≤60 秒</span></div>
+    </div></div>
+    <div class="c13-tr"><div class="c13-td" style="flex:1; display:flex;">
+      <div class="c13-c1">并发发送能力</div><div class="c13-c2">至少 500 条/秒，支持高峰期流量削峰</div><div class="c13-c3">单通道 <span class="hi">1000 条/秒</span>；多通道峰值 <span class="hi">30000 条/秒</span></div>
+    </div></div>
+    <div class="c13-tr"><div class="c13-td" style="flex:1; display:flex;">
+      <div class="c13-c1">通道容灾切换</div><div class="c13-c2">单通道故障可自动切换备用通道，业务不中断</div><div class="c13-c3">1 主多备实时监测，切换 <span class="hi">≤30 秒</span>，业务无感知</div>
+    </div></div>
+    <div class="c13-tr"><div class="c13-td" style="flex:1; display:flex;">
+      <div class="c13-c1">平台可用性</div><div class="c13-c2">保障业务连续性</div><div class="c13-c3">全年可用性 <span class="hi">≥99.99%</span>（北京 · 上海双机房异地多活）</div>
+    </div></div>
+  </div>
+  <div class="c13-foot">
+    <div class="c13-fcard reveal" style="--d:.30s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/gauge-high-0A1F44.png" alt="" /></div><div class="t">五项指标<br />全部优于招标要求</div></div>
+    <div class="c13-fcard reveal" style="--d:.34s"><div class="icon-tile sm"><img src="../shared/assets/icons/arrows-rotate-F02D4E.png" alt="" /></div><div class="t">智能路由<br />12 维参数动态选路</div></div>
+    <div class="c13-fcard reveal" style="--d:.38s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/tower-broadcast-2E6FE8.png" alt="" /></div><div class="t">突发峰值<br />提前预留 20% 通道资源</div></div>
+    <div class="c13-fcard reveal" style="--d:.42s"><div class="icon-tile sm red"><img src="../shared/assets/icons/clock-0A1F44.png" alt="" /></div><div class="t">峰值期间<br />运维 7×24 专人值守保障</div></div>
+  </div>
+  <div class="pageno">13 / 18</div>
+</section>
+
+<!-- ============ 14 安全 · 合规 · 数据 ============ -->
+<section class="slide" id="s14">
+  <div class="slide-head">
+    <div class="kicker reveal">URS 5 · 6 · 7 · SECURITY &amp; DATA</div>
+    <div class="slide-title reveal" style="--d:.06s">安全 · 合规 · 数据 · 三重保障</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c14-col a">
+    <div class="c14-ctitle reveal" style="--d:.16s"><img src="../shared/assets/icons/shield-halved-F02D4E.png" alt="" />安全与合规</div>
+    <div class="c14-cell reveal" style="--d:.20s"><div class="icon-tile sm red"><img src="../shared/assets/icons/fingerprint-2E6FE8.png" alt="" /></div><div><div class="t">接口双重鉴权 <span class="tag-urs">URS5.3</span></div><div class="d">appkey / appsecret 密钥鉴权 + 固定 IP 鉴权双重认证，禁止无鉴权调用；后台所有用户操作生成审计日志，记录操作人、内容、时间、IP。</div></div></div>
+    <div class="c14-cell reveal" style="--d:.24s"><div class="icon-tile sm red"><img src="../shared/assets/icons/brain-F02D4E.png" alt="" /></div><div><div class="t">内容合规审核 <span class="tag-urs">URS5.1</span></div><div class="d">敏感词多级配置，AI 预审 + 人工复核双重机制；可针对医药行业定制专属敏感词库，覆盖药品宣传、医疗术语等管控内容，动态同步运营商最新规则。</div></div></div>
+    <div class="c14-cell reveal" style="--d:.28s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/database-0A1F44.png" alt="" /></div><div><div class="t">数据留存 2 年 <span class="tag-urs">URS5.2</span></div><div class="d">发送记录、回执数据、操作日志默认留存 <b>2 年</b>（招标要求 180 天），采用不可篡改存储机制，支持全链路溯源审计。</div></div></div>
+    <div class="c14-cell reveal" style="--d:.32s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/certificate-F02D4E.png" alt="" /></div><div><div class="t">合规运营 <span class="tag-urs">URS6.1</span></div><div class="d">持有效增值电信业务经营许可证，平台通过等保三级认证，遵循 ISO27001 体系；严格落实签名、模板运营商报备制度，严禁垃圾短信。</div></div></div>
+  </div>
+  <div class="c14-col b">
+    <div class="c14-ctitle reveal" style="--d:.16s"><img src="../shared/assets/icons/magnifying-glass-chart-FFFFFF.png" alt="" />数据能力</div>
+    <div class="c14-cell reveal" style="--d:.20s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/sliders-0A1F44.png" alt="" /></div><div><div class="t">多维度组合查询 <span class="tag-urs">URS7.1</span></div><div class="d">可按时间区间、手机号、消息 ID、模板、产品类型等维度组合查询发送记录，满足精细化查询需求。</div></div></div>
+    <div class="c14-cell reveal" style="--d:.24s"><div class="icon-tile sm"><img src="../shared/assets/icons/ring-2E6FE8.png" alt="" /></div><div><div class="t">全状态筛选 <span class="tag-urs">URS7.1</span></div><div class="d">支持按发送成功、发送失败、运营商拦截、用户退订等状态一键筛选，问题定位效率大幅提升。</div></div></div>
+    <div class="c14-cell reveal" style="--d:.28s"><div class="icon-tile sm navy"><img src="../shared/assets/icons/chart-line-FFFFFF.png" alt="" /></div><div><div class="t">统计报表与导出 <span class="tag-urs">URS7.2</span></div><div class="d">数据中心模块按日 / 月统计发送总量、成功量、失败量、到达率，生成可视化报表，支持 Excel 一键导出。</div></div></div>
+    <div class="c14-cell reveal" style="--d:.32s"><div class="icon-tile sm red"><img src="../shared/assets/icons/gem-FFFFFF.png" alt="" /></div><div><div class="t">月度运营分析报告（增值）</div><div class="d">含全集团发送量趋势、分场景到达率分析、失败原因归类、号码质量分析，辅助贵司优化发送策略、提升资源使用效率。</div></div></div>
+  </div>
+  <div class="pageno">14 / 18</div>
+</section>
+
+<!-- ============ 15 15 天实施计划 ============ -->
+<section class="slide" id="s15">
+  <div class="slide-head">
+    <div class="kicker reveal">IMPLEMENTATION PLAN</div>
+    <div class="slide-title reveal" style="--d:.06s">合同签订后 15 天 · 完成实施并具备上线条件</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c15-steps">
+    <div class="c15-step reveal" style="--d:.16s">
+      <div class="c15-badge">D1 – D3</div>
+      <div class="t">需求确认与准备</div>
+      <div class="bar"></div>
+      <ul>
+        <li>召开项目启动会</li>
+        <li>确认对接需求与验收标准</li>
+        <li>开通测试账号与环境</li>
+        <li>交付接口文档</li>
+      </ul>
+    </div>
+    <div class="c15-step reveal" style="--d:.22s">
+      <div class="c15-badge">D4 – D10</div>
+      <div class="t">接口开发与联调</div>
+      <div class="bar"></div>
+      <ul>
+        <li>双方接口开发与对接</li>
+        <li>联调测试与问题修复</li>
+        <li>功能与性能验证</li>
+        <li>异常场景测试</li>
+      </ul>
+    </div>
+    <div class="c15-step reveal" style="--d:.28s">
+      <div class="c15-badge">D11 – D13</div>
+      <div class="t">上线部署</div>
+      <div class="bar"></div>
+      <ul>
+        <li>生产环境配置</li>
+        <li>正式账号开通</li>
+        <li>灰度测试</li>
+        <li>业务验证</li>
+      </ul>
+    </div>
+    <div class="c15-step reveal" style="--d:.34s">
+      <div class="c15-badge">D14 – D15</div>
+      <div class="t">验收交付</div>
+      <div class="bar"></div>
+      <ul>
+        <li>全量功能验收</li>
+        <li>操作与接口培训</li>
+        <li>全套文档交付</li>
+        <li>项目正式上线</li>
+      </ul>
+    </div>
+  </div>
+  <div class="c15-docs reveal" style="--d:.40s">
+    <div class="lb">交付文档</div>
+    <div class="items">
+      <div class="it">《UMC 短信平台操作手册》</div>
+      <div class="it">《API 接口开发文档》<br />（含示例代码）</div>
+      <div class="it">《常见问题排查手册》</div>
+      <div class="it">《应急处理预案》</div>
+    </div>
+  </div>
+  <div class="note-bar reveal" style="--d:.46s; bottom:52px;">实施范围含<b>接口调试、联调测试、上线部署、日常运维、问题排查</b>全部工作，所有费用包含在投标报价内，采购人不再另行支付其他费用。</div>
+  <div class="pageno">15 / 18</div>
+</section>
+
+<!-- ============ 16 运维保障与 SLA ============ -->
+<section class="slide" id="s16">
+  <div class="slide-head">
+    <div class="kicker reveal">URS 4 · OPERATION &amp; SLA</div>
+    <div class="slide-title reveal" style="--d:.06s">7×24 运维保障 · 响应时效优于招标要求</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c16-cols">
+    <div class="c16-col reveal" style="--d:.16s">
+      <div class="c16-h"><img src="../shared/assets/icons/headset-2E6FE8.png" alt="" />响应时效标准</div>
+      <div class="c16-line"></div>
+      <div class="c16-row"><div class="k">通用问题</div><div class="v"><b>1 分钟内响应</b>（招标要求工作时段 ≤30 分钟），支持电话、微信、邮件、在线客服多渠道接入</div></div>
+      <div class="c16-row"><div class="k">重大故障</div><div class="v">通道中断、批量拦截等<b>1 分钟内触发告警</b>并专人跟进（招标要求 15 分钟响应）</div></div>
+      <div class="c16-row"><div class="k">故障报告</div><div class="v">处理完成后 <b>24 小时内</b>出具完整故障分析报告</div></div>
+      <div class="c16-row"><div class="k">服务器异常</div><div class="v"><b>1 分钟内</b>依托异地机房热备架构自动切换解决</div></div>
+    </div>
+    <div class="c16-col reveal" style="--d:.22s">
+      <div class="c16-h"><img src="../shared/assets/icons/bolt-2E6FE8.png" alt="" />三级故障处理机制</div>
+      <div class="c16-line"></div>
+      <div class="c16-row"><div class="k">一般故障</div><div class="v">单模块异常、接口偶发报错 · <b>≤30 分钟响应 / ≤48 小时闭环</b>，监控自动派单、熔断隔离</div></div>
+      <div class="c16-row"><div class="k">严重故障</div><div class="v">网络持续抖动、硬件故障、数据库死锁 · <b>≤5 分钟定位 / ≤24 小时修复</b>，自动切换备用通道</div></div>
+      <div class="c16-row"><div class="k">重大故障</div><div class="v">系统中断、大面积瘫痪 · <b>≤1 分钟告警 / ≤2 小时恢复核心业务</b>，异地机房自动接管</div></div>
+    </div>
+    <div class="c16-col reveal" style="--d:.28s">
+      <div class="c16-h"><img src="../shared/assets/icons/server-0A1F44.png" alt="" />日常运维服务内容</div>
+      <div class="c16-line"></div>
+      <div class="c16-row"><div class="k">日常巡检</div><div class="v">每日全链路检查：功能状态、资源占用、队列积压、通道成功率、数据库与备份</div></div>
+      <div class="c16-row"><div class="k">三层备份</div><div class="v">操作系统 / 数据库 / 应用系统三层备份，异地存放，<b>保留 2 年</b>，可恢复至任意时间点</div></div>
+      <div class="c16-row"><div class="k">变更管理</div><div class="v">一般变更走规范评审流程；紧急变更授权后快速实施，2 个工作日内闭环</div></div>
+      <div class="c16-row"><div class="k">投诉处理</div><div class="v">终端投诉回访、未收到短信排查重发、体验问题升级联动，均有专项流程</div></div>
+    </div>
+  </div>
+  <div class="c16-ft">
+    <div class="c16-fc reveal" style="--d:.34s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/users-FFFFFF.png" alt="" /></div><div class="t">专属 VIP 团队<br />商务·客服·运维·产品·研发</div></div>
+    <div class="c16-fc reveal" style="--d:.38s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/handshake-2E6FE8.png" alt="" /></div><div class="t">通道切换、版本升级<br />由我方免费实施</div></div>
+    <div class="c16-fc reveal" style="--d:.42s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/trophy-FFFFFF.png" alt="" /></div><div class="t">误拦截问题<br />协助对接运营商排查处理</div></div>
+    <div class="c16-fc reveal" style="--d:.46s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/comment-dots-FFFFFF.png" alt="" /></div><div class="t">培训与文档<br />现场 / 远程，服务期内免费咨询</div></div>
+  </div>
+  <div class="pageno">16 / 18</div>
+</section>
+
+<!-- ============ 17 案例与团队 ============ -->
+<section class="slide" id="s17">
+  <div class="slide-head">
+    <div class="kicker reveal">REFERENCES &amp; TEAM</div>
+    <div class="slide-title reveal" style="--d:.06s">同类项目实践 · 专属服务团队</div>
+    <div class="title-bar reveal" style="--d:.10s"></div>
+  </div>
+  <div class="c17-left">
+    <div class="c17-st reveal" style="--d:.16s"><div class="c17-c1">客户</div><div class="c17-c2">时间</div><div class="c17-c3">服务内容</div></div>
+    <div class="c17-body">
+      <div class="c17-tr reveal" style="--d:.20s"><div class="c17-c1 c1">中国电信股份有限公司阿克苏分公司</div><div class="c17-c2 c2">2026.01</div><div class="c17-c3 c3">三网短信服务，支撑阿克苏人社、医保局、医院等项目</div></div>
+      <div class="c17-tr reveal" style="--d:.24s"><div class="c17-c1 c1">中电智恒信息科技服务有限公司</div><div class="c17-c2 c2">2025.12</div><div class="c17-c3 c3">三网短信推送服务，主要支撑中国气象局项目</div></div>
+      <div class="c17-tr reveal" style="--d:.28s"><div class="c17-c1 c1">内蒙古自治区人民医院</div><div class="c17-c2 c2">2025.12</div><div class="c17-c3 c3">本地部署平台 + 短彩信服务，3 年合约</div></div>
+      <div class="c17-tr reveal" style="--d:.32s"><div class="c17-c1 c1">阿里巴巴云计算（北京）有限公司</div><div class="c17-c2 c2">2025.11</div><div class="c17-c3 c3">短彩信服务，框架合同年执行额 5000 万+</div></div>
+      <div class="c17-tr reveal" style="--d:.36s"><div class="c17-c1 c1">首都医科大学附属北京安定医院</div><div class="c17-c2 c2">2025.07</div><div class="c17-c3 c3">本地部署平台 + 短彩信服务（长期合作）</div></div>
+    </div>
+  </div>
+  <div class="c17-right">
+    <div class="c17-rt reveal" style="--d:.16s"><img src="../shared/assets/icons/users-2E6FE8.png" alt="" />专属服务团队（7 人）</div>
+    <div class="c17-team">
+      <div class="c17-p reveal" style="--d:.20s"><div><div class="n">武杰</div><div class="r">项目经理</div></div><div class="y">10 年</div></div>
+      <div class="c17-p reveal" style="--d:.24s"><div><div class="n">程传雷</div><div class="r">客服总监</div></div><div class="y">17 年</div></div>
+      <div class="c17-p reveal" style="--d:.28s"><div><div class="n">陈豪</div><div class="r">技术负责人</div></div><div class="y">18 年</div></div>
+      <div class="c17-p reveal" style="--d:.32s"><div><div class="n">弓伟</div><div class="r">运维总监</div></div><div class="y">18 年</div></div>
+      <div class="c17-p reveal" style="--d:.36s"><div><div class="n">安玉龙</div><div class="r">IT 管理员</div></div><div class="y">16 年</div></div>
+      <div class="c17-p reveal" style="--d:.40s"><div><div class="n">赵景舰</div><div class="r">测试总监</div></div><div class="y">12 年</div></div>
+      <div class="c17-p reveal" style="--d:.44s"><div><div class="n">惠所重</div><div class="r">运维人员</div></div><div class="y">11 年</div></div>
+      <div class="c17-p reveal" style="--d:.48s"><div><div class="n">徐利霞</div><div class="r">客户总监 · 本项目对接人</div></div><div class="y">—</div></div>
+    </div>
+  </div>
+  <div class="note-bar reveal" style="--d:.54s; bottom:96px;">上述案例均提供<b>合同关键页佐证</b>（投标文件第 10.2 章），其中 4 项在一年内；团队 7 人社保连续缴纳证明见第 9.2 章，满足「拟派人员 6 个月及以上社保」要求。</div>
+  <div class="pageno">17 / 18</div>
+</section>
+
+<!-- ============ 18 封底 ============ -->
+<section class="slide dark" id="s18">
+  <img class="c18-bg" src="assets/section_bg.png" alt="" />
+  <div class="c18-mask"></div>
+  <div class="c18-inner">
+    <div class="c18-top reveal">
+      <img class="c18-logo" src="assets/logo_white.png" alt="微网通联" />
+      <div class="c18-en">BEIJING WEIWANG TONGLIAN CO., LTD.</div>
+    </div>
+    <div class="c18-main">
+      <div class="c18-title">
+        <div class="h reveal" style="--d:.10s">感谢聆听<br />期待合作</div>
+        <div class="bar reveal" style="--d:.18s"></div>
+        <div class="s reveal" style="--d:.24s">微网通联愿以稳定的平台能力、合规的运营体系与极致的服务响应，成为扬子江药业集团可信赖的短信服务伙伴。</div>
+      </div>
+      <div class="c18-pl">
+        <div class="c18-pi reveal" style="--d:.14s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/circle-check-0A1F44.png" alt="" /></div><div><div class="t">URS 23 条全部满足</div><div class="d">技术条款响应偏离表：无偏离</div></div></div>
+        <div class="c18-pi reveal" style="--d:.20s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/clock-0A1F44.png" alt="" /></div><div><div class="t">15 天完成实施</div><div class="d">合同签订后 15 天具备上线条件</div></div></div>
+        <div class="c18-pi reveal" style="--d:.26s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/headset-2E6FE8.png" alt="" /></div><div><div class="t">7×24 运维保障</div><div class="d">1 分钟内响应，24 小时出具故障报告</div></div></div>
+        <div class="c18-pi reveal" style="--d:.32s"><div class="icon-tile sm dark"><img src="../shared/assets/icons/handshake-2E6FE8.png" alt="" /></div><div><div class="t">按实际成功送达结算</div><div class="d">预估条数仅作参考，不设最低发送量</div></div></div>
+      </div>
+    </div>
+    <div class="c18-foot reveal" style="--d:.38s">
+      <div class="c18-co">北京微网通联股份有限公司</div>
+      <div class="c18-ct">徐利霞 · 客户总监　13521203212　xuran@51welink.com<br />北京市海淀区安宁庄东路 7 号一层 105</div>
+    </div>
+  </div>
+  <div class="pageno on-dark">18 / 18</div>
+</section>
+
+</main>
+</div>
+</div>
+
+<div class="deck-progress" id="deckProgress" aria-hidden="true"><div class="deck-progress-bar" id="deckProgressBar"></div></div>
+<div class="deck-download">
+    <a href="扬子江药业-短信服务采购-讲标.pdf" download>PDF</a>
+    <a href="扬子江药业-短信服务采购-讲标.pptx" download>PPTX</a>
+</div>
+
+<script>
+class SlidePresentation {
+    constructor() {
+        this.slides = document.querySelectorAll('.slide');
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.wheelLock = false;
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupWheelNav();
+        this.showSlide(0);
+    }
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (['ArrowRight', 'ArrowDown', ' ', 'PageDown'].includes(e.key)) { e.preventDefault(); this.next(); }
+            else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
+            else if (e.key === 'Home') this.showSlide(0);
+            else if (e.key === 'End') this.showSlide(this.slides.length - 1);
+        });
+    }
+    setupWheelNav() {
+        document.addEventListener('wheel', (e) => {
+            if (this.wheelLock || Math.abs(e.deltaY) < 24) return;
+            this.wheelLock = true;
+            (e.deltaY > 0 ? this.next() : this.prev());
+            setTimeout(() => this.wheelLock = false, 650);
+        }, { passive: true });
+    }
+    next() { this.showSlide(this.currentSlide + 1); }
+    prev() { this.showSlide(this.currentSlide - 1); }
+    showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((s, i) => {
+            s.classList.toggle('active', i === this.currentSlide);
+            s.classList.toggle('visible', i === this.currentSlide);
+        });
+        const bar = document.getElementById('deckProgressBar');
+        if (bar) bar.style.width = ((this.currentSlide + 1) / this.slides.length * 100) + '%';
+    }
+}
+const deck = new SlidePresentation();
+</script>
+</body>
+</html>
