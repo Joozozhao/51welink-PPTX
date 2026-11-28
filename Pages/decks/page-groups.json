@@ -23,5 +23,50 @@
     "id": "sms-healthcare",
     "title": "医疗健康",
     "pages": ["sms-healthcare-analysis", "sms-healthcare-scenes"]
+  },
+  {
+    "id": "sms-government",
+    "title": "政务服务",
+    "pages": ["sms-government-analysis", "sms-government-scenes", "sms-government-case"]
+  },
+  {
+    "id": "sms-utilities",
+    "title": "公用事业",
+    "pages": ["sms-utilities-analysis", "sms-utilities-scenes", "sms-utilities-case"]
+  },
+  {
+    "id": "sms-education",
+    "title": "教育招考",
+    "pages": ["sms-education-analysis", "sms-education-scenes", "sms-education-case"]
+  },
+  {
+    "id": "sms-transport",
+    "title": "交通出行",
+    "pages": ["sms-transport-analysis", "sms-transport-scenes", "sms-transport-case"]
+  },
+  {
+    "id": "sms-manufacturing",
+    "title": "医药制造",
+    "pages": ["sms-manufacturing-analysis", "sms-manufacturing-scenes", "sms-manufacturing-case", "sms-manufacturing-solution", "sms-manufacturing-delivery"]
+  },
+  {
+    "id": "sms-insurance",
+    "title": "保险",
+    "pages": ["sms-insurance-analysis", "sms-insurance-scenes", "sms-insurance-case", "sms-insurance-solution", "sms-insurance-delivery"]
+  },
+  {
+    "id": "sms-automotive",
+    "title": "汽车售后",
+    "pages": ["sms-automotive-analysis", "sms-automotive-scenes", "sms-automotive-case", "sms-automotive-solution", "sms-automotive-delivery"]
+  },
+  {
+    "id": "sms-property",
+    "title": "物业园区",
+    "pages": ["sms-property-analysis", "sms-property-scenes", "sms-property-case", "sms-property-solution", "sms-property-delivery"]
+  },
+  {
+    "id": "sms-tourism",
+    "title": "酒店文旅",
+    "pages": ["sms-tourism-analysis", "sms-tourism-scenes", "sms-tourism-case", "sms-tourism-solution", "sms-tourism-delivery"]
   }
 ]

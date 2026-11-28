@@ -1,5 +1,5 @@
 /* ============================================================
-   公共页面组装站 · studio.js
+   组装站 · studio.js
    纯前端实现：
    - 页面库：GET ./pages.json，缩略图网格 + 分类/来源/标签/搜索
    - 组装：插入（可重复）、拖拽与键盘排序、缺页修复、撤销
@@ -19,27 +19,34 @@
   var MAX_HISTORY = 20;
   var HEALTH_TIMEOUT_MS = 4000;
   var DECK_READY_TIMEOUT_MS = 45000;
+  var LOCAL_DEPLOYMENT_PAGES = ['umc-biz-gmp', 'umc-biz-gmp-feat', 'studio-gmp-deployment'];
   var DEFAULT_FILTERS = { q: '', category: 'all', source: 'all', tag: 'all', template: '' };
 
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
 
   var els = {};
   var EL_IDS = [
-    'cat-list', 'cat-count-all', 'filter-source', 'filter-tag', 'filter-search',
-    'filter-clear', 'filter-empty-clear', 'result-count', 'ds-version',
+    'cat-list', 'filter-source', 'filter-tag', 'filter-search', 'search-clear', 'active-filters',
+    'filter-clear', 'filter-empty-clear', 'result-count', 'filter-tools',
     'catalog-loading', 'catalog-error', 'catalog-error-msg', 'catalog-retry', 'catalog-error-actions',
     'library-empty', 'filter-empty', 'page-grid',
-    'recommendations', 'recommendation-list', 'recommendation-selected',
+    'recommendations', 'recommendation-toggle', 'recommendation-close', 'empty-recommendations',
+    'recommendation-list', 'recommendation-selected',
     'recommendation-title', 'recommendation-summary', 'apply-recommendation',
-    'deck-panel', 'panel-close', 'panel-backdrop', 'deck-toggle', 'deck-count-toggle',
-    'deck-title', 'autosave-status', 'storage-warning', 'deck-empty', 'deck-list', 'deck-count',
-    'deck-undo', 'insert-tools', 'deck-insert', 'deck-issue', 'cancel-replace',
-    'template-picker', 'template-choice', 'apply-template', 'deck-fields',
+    'local-deployment', 'local-deployment-mark',
+    'main', 'workspace-bottom', 'deck-panel', 'panel-close', 'panel-backdrop', 'deck-toggle', 'deck-count-toggle',
+    'deck-title', 'autosave-status', 'storage-warning', 'deck-empty', 'deck-list', 'deck-count', 'deck-hint',
+    'deck-undo', 'insert-tools', 'deck-insert', 'deck-issue', 'deck-tools',
+    'placement-guide', 'placement-label', 'placement-cancel',
+    'deck-fields', 'deck-cover-thumb', 'deck-cover-label',
+    'export-menu', 'export-toggle', 'export-label', 'export-help',
     'export-pdf', 'export-pptx', 'print-fallback', 'export-mode', 'preview-deck',
     'export-json', 'import-json', 'import-json-input', 'clear-deck',
     'save-scheme', 'scheme-form', 'scheme-name', 'scheme-cancel', 'scheme-list',
-    'page-preview-dialog', 'page-preview-title', 'page-preview-meta', 'page-preview-frame', 'page-preview-add',
+    'page-preview-dialog', 'page-preview-title', 'page-preview-meta', 'page-preview-frame',
+    'page-preview-add', 'page-preview-prev', 'page-preview-next', 'page-preview-index',
     'deck-preview-dialog', 'deck-preview-title', 'deck-preview-body', 'deck-preview-jump',
+    'deck-preview-prev', 'deck-preview-next', 'deck-preview-export', 'deck-preview-export-label',
     'toasts', 'status-live'
   ];
 
@@ -54,6 +61,7 @@
     insertIndex: null,
     replaceIndex: null,
     previewPageId: null,
+    previewOrder: [],
     schemes: {},            // name -> { title, pages, savedAt }
     exportMode: 'checking',
     pptxExport: false,
@@ -97,6 +105,17 @@
   function pageThumbUrl(p) {
     if (!p.thumbnail || typeof p.thumbnail !== 'string') return null;
     return new URL(p.thumbnail, baseUrl()).href;
+  }
+
+  function icon(name) {
+    var ns = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(ns, 'svg');
+    var use = document.createElementNS(ns, 'use');
+    svg.classList.add('icon');
+    svg.setAttribute('aria-hidden', 'true');
+    use.setAttribute('href', './assets/studio-icons.svg#' + name);
+    svg.appendChild(use);
+    return svg;
   }
 
   function safeFileName(s) {
@@ -244,10 +263,13 @@
     close.className = 'toast-close';
     close.dataset.testid = 'toast-close';
     close.setAttribute('aria-label', '关闭提示');
-    close.textContent = '✕';
+    close.appendChild(icon('x'));
     close.addEventListener('click', dismiss);
     t.appendChild(close);
 
+    while (els.toasts.children.length >= 2) {
+      els.toasts.firstElementChild.remove();
+    }
     els.toasts.appendChild(t);
     setTimeout(dismiss, duration);
   }
@@ -289,6 +311,8 @@
   function clearFilters() {
     setFilter(DEFAULT_FILTERS);
     syncFilterControls();
+    els['filter-tools'].open = false;
+    setRecommendationsOpen(false);
     els['filter-search'].focus();
   }
 
@@ -358,7 +382,6 @@
       .then(function (data) {
         state.catalog = validateCatalog(data);
         indexPages();
-        els['ds-version'].textContent = state.catalog.designSystemVersion || '';
         buildFilterControls();
         renderTemplateChoices();
         renderGrid();
@@ -369,8 +392,9 @@
         state.catalog = null;
         state.pageById.clear();
         state.groupByPageId.clear();
-        els['recommendations'].hidden = true;
-        els['template-picker'].hidden = true;
+        setRecommendationsOpen(false);
+        els['recommendation-toggle'].hidden = true;
+        els['empty-recommendations'].hidden = true;
         els['catalog-error-msg'].textContent = '无法读取页面库（' + e.message + '）。请确认服务已启动且清单已生成。';
         showState('error');
         renderDeck();
@@ -378,13 +402,10 @@
   }
 
   function renderTemplateChoices() {
-    var select = els['template-choice'];
     var choices = els['recommendation-list'];
-    select.replaceChildren(new Option('选择模板', ''));
     choices.replaceChildren();
     var templates = state.catalog.templates;
     templates.forEach(function (template) {
-      select.appendChild(new Option(template.title + ' · ' + template.pages.length + ' 页', template.id));
       var button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn btn-small recommendation-option';
@@ -394,9 +415,15 @@
       button.setAttribute('aria-controls', 'page-grid');
       choices.appendChild(button);
     });
-    els['template-picker'].hidden = templates.length === 0;
-    els['recommendations'].hidden = templates.length === 0;
-    els['apply-template'].disabled = true;
+    els['recommendation-toggle'].hidden = templates.length === 0;
+    els['empty-recommendations'].hidden = templates.length === 0;
+    setRecommendationsOpen(Boolean(templateById(state.filters.template)));
+  }
+
+  function setRecommendationsOpen(open) {
+    els.recommendations.hidden = !open;
+    els['recommendation-toggle'].setAttribute('aria-expanded', String(open));
+    if (open) els.recommendations.parentElement.scrollTop = 0;
   }
 
   function templateById(id) {
@@ -407,10 +434,63 @@
     var template = id === state.filters.template ? null : templateById(id);
     setFilter(Object.assign({}, DEFAULT_FILTERS, { template: template ? template.id : '' }));
     syncFilterControls();
-    announce(template ? '已筛选「' + template.title + '」，共 ' + template.pages.length + ' 页' : '已清除方案筛选');
+    els.recommendations.parentElement.scrollTop = 0;
+    announce(template ? '已筛选「' + template.title + '」，共 ' + pagesForTemplate(template).length + ' 页' : '已清除方案筛选');
   }
 
-  function updateRecommendation(template) {
+  function deploymentAvailable() {
+    return LOCAL_DEPLOYMENT_PAGES.every(function (id) { return state.pageById.has(id); });
+  }
+
+  function deploymentIncluded() {
+    return deploymentAvailable() && LOCAL_DEPLOYMENT_PAGES.every(function (id) { return state.deck.pages.includes(id); });
+  }
+
+  function withLocalDeployment(pages, preferredIndex) {
+    var result = pages.slice();
+    var index = result.findIndex(function (id) { return LOCAL_DEPLOYMENT_PAGES.includes(id); });
+    if (index < 0) {
+      index = preferredIndex ?? result.findIndex(function (id) {
+        var page = state.pageById.get(id);
+        return id === 'umc-sec-cases' || id === 'corp-sec-clients' ||
+          (page && (page.category === 'case' || page.category === 'end'));
+      });
+    }
+    if (index < 0) index = result.length;
+    // Keep existing pages in place and insert only the missing parts of the product.
+    LOCAL_DEPLOYMENT_PAGES.forEach(function (id) {
+      var existing = result.indexOf(id);
+      if (existing >= 0) index = Math.max(index, existing + 1);
+      else result.splice(index++, 0, id);
+    });
+    return result;
+  }
+
+  function pagesForTemplate(template) {
+    return deploymentIncluded() ? withLocalDeployment(template.pages) : template.pages;
+  }
+
+  function deploymentAddError() {
+    if (!deploymentAvailable()) return 'GMP 产品页尚未加载';
+    var missing = LOCAL_DEPLOYMENT_PAGES.filter(function (id) { return !state.deck.pages.includes(id); });
+    return missing.length ? addError({pages: missing}) : '已加入当前方案';
+  }
+
+  function addLocalDeployment() {
+    var error = deploymentAddError();
+    if (error) return;
+    var pages = withLocalDeployment(state.deck.pages, state.insertIndex);
+    var count = pages.length - state.deck.pages.length;
+    rememberDeck();
+    state.deck.pages = pages;
+    finishDeckChange();
+    var message = '已加入 ' + count + ' 页本地化部署产品';
+    toast(message, {type: 'success'});
+    announce(message);
+  }
+
+  function updateRecommendation(template, pages) {
+    els['recommendation-toggle'].classList.toggle('is-active', Boolean(template));
     els['recommendation-list'].querySelectorAll('[data-recommendation-id]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(Boolean(template && template.id === button.dataset.recommendationId)));
     });
@@ -419,23 +499,37 @@
     els['recommendation-title'].textContent = template.title;
     els['recommendation-summary'].textContent = template.summary || '';
     els['recommendation-summary'].hidden = !template.summary;
-    els['apply-recommendation'].textContent = '套用整套 · ' + template.pages.length + ' 页';
+    var apply = els['apply-recommendation'];
+    apply.textContent = '套用整套 · ' + pages.length + ' 页';
+    apply.disabled = pages.length > MAX_PAGES;
+    apply.title = apply.disabled ? '加上本地化部署后超过 ' + MAX_PAGES + ' 页' : '';
   }
 
   function applyTemplate(template) {
-    if (!template) return;
+    if (!template) return false;
+    var pages = pagesForTemplate(template);
+    if (pages.length > MAX_PAGES) return false;
     rememberDeck();
-    restoreDeck({title: template.title, pages: template.pages.slice(), fields: {project: template.title}});
-    els['deck-fields'].open = true;
-    var message = '已套用「' + template.title + '」，共 ' + template.pages.length + ' 页';
+    restoreDeck({title: template.title, pages: pages.slice(), fields: {project: template.title}});
+    els['deck-fields'].open = false;
+    els['deck-list'].parentElement.scrollTop = 0;
+    var message = '已套用「' + template.title + '」，共 ' + pages.length + ' 页';
     toast(message, {type: 'success'});
     announce(message);
+    return true;
   }
 
   function syncFields() {
     els['deck-fields'].querySelectorAll('input[data-deck-field]').forEach(function (input) {
       input.value = state.deck.fields[input.dataset.deckField] || '';
     });
+    updateCoverLabel();
+  }
+
+  function updateCoverLabel() {
+    var label = state.deck.fields.project || '封面信息';
+    els['deck-cover-label'].textContent = label;
+    els['deck-cover-label'].title = label;
   }
 
   /* ---------------- 筛选控件 ---------------- */
@@ -462,12 +556,6 @@
 
   function buildFilterControls() {
     var pages = state.catalog.pages;
-    var counts = {};
-    pages.forEach(function (p) {
-      var c = p.category || 'other';
-      counts[c] = (counts[c] || 0) + 1;
-    });
-    els['cat-count-all'].textContent = String(pages.length);
 
     // 分类按钮
     var list = els['cat-list'];
@@ -483,11 +571,7 @@
       var label = document.createElement('span');
       label.className = 'cat-label';
       label.textContent = c.label || c.id;
-      var count = document.createElement('span');
-      count.className = 'cat-count';
-      count.textContent = String(counts[c.id] || 0);
       btn.appendChild(label);
-      btn.appendChild(count);
       li.appendChild(btn);
       list.appendChild(li);
     });
@@ -523,10 +607,17 @@
     writeQuery();
   }
 
+  function syncSearchBox() {
+    var hasValue = Boolean(els['filter-search'].value);
+    els['search-clear'].hidden = !hasValue;
+    els['filter-search'].parentElement.classList.toggle('has-value', hasValue);
+  }
+
   function syncFilterControls() {
     els['filter-search'].value = state.filters.q;
     els['filter-source'].value = state.filters.source;
     els['filter-tag'].value = state.filters.tag;
+    syncSearchBox();
     syncCategoryActive();
   }
 
@@ -548,7 +639,8 @@
   function syncCategoryActive() {
     var btns = els['cat-list'].querySelectorAll('[data-category]');
     Array.prototype.forEach.call(btns, function (b) {
-      var active = b.dataset.category === state.filters.category;
+      var active = b.dataset.category === state.filters.category &&
+        (state.filters.category !== 'all' || !state.filters.template);
       b.classList.toggle('is-active', active);
       if (active) b.setAttribute('aria-current', 'true');
       else b.removeAttribute('aria-current');
@@ -557,10 +649,10 @@
 
   /* ---------------- 页面库网格 ---------------- */
 
-  function applyFilters(template) {
+  function applyFilters(templatePages) {
     var f = state.filters;
     var terms = f.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var pages = template ? template.pages.map(function (id) { return state.pageById.get(id); }).filter(Boolean) : state.catalog.pages;
+    var pages = templatePages ? templatePages.map(function (id) { return state.pageById.get(id); }).filter(Boolean) : state.catalog.pages;
     return pages.filter(function (p) {
       if (f.category !== 'all' && (p.category || 'other') !== f.category) return false;
       if (f.source !== 'all' && sourceOf(p) !== f.source) return false;
@@ -583,6 +675,7 @@
       var img = new Image();
       img.loading = 'lazy';
       img.alt = '';
+      img.draggable = false;
       img.src = thumbUrl;
       img.addEventListener('error', function () {
         img.replaceWith(thumbFallback(p));
@@ -601,52 +694,8 @@
     card.dataset.testid = 'page-card';
     card.dataset.pageId = p.id;
     card.appendChild(buildPageThumb(p));
-    var picked = document.createElement('span');
-    picked.className = 'card-picked';
-    picked.hidden = true;
-    card.appendChild(picked);
-
-    var body = document.createElement('div');
-    body.className = 'card-body';
-
-    var h3 = document.createElement('h3');
-    h3.className = 'card-title';
-    h3.dataset.testid = 'page-card-title';
-    h3.textContent = p.title || p.id;
-    body.appendChild(h3);
-
-    var meta = document.createElement('p');
-    meta.className = 'card-meta';
-    var cat = document.createElement('span');
-    cat.className = 'card-cat';
-    cat.textContent = catLabel(p.category);
-    var src = document.createElement('span');
-    src.textContent = sourceOf(p) + (p.source && p.source.slideId ? ' · ' + p.source.slideId : '');
-    meta.appendChild(cat);
-    meta.appendChild(src);
-    body.appendChild(meta);
-
-    if (Array.isArray(p.tags) && p.tags.length) {
-      var tagRow = document.createElement('p');
-      tagRow.className = 'card-tags';
-      p.tags.slice(0, 4).forEach(function (t) {
-        var chip = document.createElement('span');
-        chip.className = 'tag-chip';
-        chip.textContent = t;
-        tagRow.appendChild(chip);
-      });
-      body.appendChild(tagRow);
-    }
-
-    var add = document.createElement('button');
-    add.type = 'button';
-    add.className = 'btn btn-primary btn-small btn-block';
-    add.dataset.testid = 'add-page';
-    add.setAttribute('aria-label', '加入方案：' + (p.title || p.id));
-    add.textContent = '加入方案';
-    body.appendChild(add);
-
-    card.appendChild(body);
+    var source = sourceOf(p) + (p.source && p.source.slideId ? ' · ' + p.source.slideId : '');
+    buildCardBody(card, p.id, p.title || p.id, catLabel(p.category) + ' · ' + source);
     return card;
   }
 
@@ -655,19 +704,6 @@
     card.className = 'card card-group';
     card.dataset.testid = 'page-group';
     card.dataset.groupId = group.id;
-
-    var body = document.createElement('div');
-    body.className = 'card-body';
-    var title = document.createElement('h3');
-    title.className = 'card-title';
-    title.textContent = group.title;
-    var meta = document.createElement('p');
-    meta.className = 'card-meta';
-    meta.textContent = group.pages.length + ' 页' + (group.pages.length > 1 ? ' · 固定顺序' : '');
-    var picked = document.createElement('span');
-    picked.className = 'card-picked';
-    picked.hidden = true;
-    body.append(title, meta, picked);
 
     var pages = document.createElement('ol');
     pages.className = 'group-pages';
@@ -684,17 +720,38 @@
       item.appendChild(thumb);
       pages.appendChild(item);
     });
-    body.appendChild(pages);
+    card.appendChild(pages);
+    buildCardBody(card, group.pages[0], group.title, '行业场景 · ' + group.pages.length + ' 页', true);
+    return card;
+  }
+
+  function buildCardBody(card, id, titleText, metadata, grouped) {
+    var body = document.createElement('div');
+    body.className = 'card-body';
+    var heading = document.createElement('h3');
+    heading.className = 'card-title';
+    heading.dataset.testid = 'page-card-title';
+    if (grouped) heading.appendChild(icon('layers'));
+    heading.append(titleText);
+    heading.title = titleText;
+
+    var meta = document.createElement('p');
+    meta.className = 'card-meta';
+    meta.textContent = metadata;
+    meta.title = metadata;
+
+    var picked = document.createElement('span');
+    picked.className = 'card-picked';
+    picked.hidden = true;
 
     var add = document.createElement('button');
     add.type = 'button';
-    add.className = 'btn btn-primary btn-small btn-block';
-    add.dataset.testid = 'add-group';
-    add.dataset.memberId = group.pages[0];
-    add.addEventListener('click', function () { addPage(group.pages[0]); });
-    body.appendChild(add);
-    card.appendChild(body);
-    return card;
+    add.className = 'card-add';
+    add.dataset.testid = grouped ? 'add-group' : 'add-page';
+    add.dataset.memberId = id;
+    add.append(icon('plus'), document.createElement('span'));
+    body.append(heading, meta, add);
+    card.append(body, picked);
   }
 
   function thumbFallback(p) {
@@ -704,36 +761,83 @@
     return d;
   }
 
+  function renderActiveFilters(template) {
+    var bar = els['active-filters'];
+    bar.textContent = '';
+    var chips = [];
+    if (state.filters.q) {
+      chips.push({ label: '关键词：' + state.filters.q, patch: { q: '' } });
+    }
+    if (state.filters.source !== 'all') {
+      chips.push({ label: '来源：' + state.filters.source, patch: { source: 'all' } });
+    }
+    if (state.filters.tag !== 'all') {
+      chips.push({ label: '标签：' + state.filters.tag, patch: { tag: 'all' } });
+    }
+    if (template) {
+      chips.push({ label: '方案：' + (template.shortTitle || template.title), patch: { template: '' } });
+    }
+    bar.hidden = chips.length === 0;
+    if (!chips.length) return;
+    chips.forEach(function (chip) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-chip';
+      btn.setAttribute('aria-label', '移除筛选 ' + chip.label);
+      btn.append(chip.label, icon('x'));
+      btn.addEventListener('click', function () {
+        setFilter(chip.patch);
+        syncFilterControls();
+      });
+      bar.appendChild(btn);
+    });
+    if (chips.length > 1) {
+      var reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'filter-chip-reset';
+      reset.textContent = '清空全部';
+      reset.addEventListener('click', clearFilters);
+      bar.appendChild(reset);
+    }
+  }
+
   function renderGrid() {
     if (!state.catalog) return;
     var template = templateById(state.filters.template);
-    updateRecommendation(template);
+    var templatePages = template ? pagesForTemplate(template) : null;
+    updateRecommendation(template, templatePages);
     var total = state.catalog.pages.length;
     if (!total) { showState('libraryEmpty'); els['result-count'].textContent = ''; return; }
 
-    var list = applyFilters(template);
+    var list = applyFilters(templatePages);
     els['page-grid'].textContent = '';
     var frag = document.createDocumentFragment();
     var shownGroups = new Set();
     var matchedPages = 0;
+    var previewOrder = [];
     list.forEach(function (p) {
       var group = state.groupByPageId.get(p.id);
       if (!group) {
         frag.appendChild(buildCard(p));
         matchedPages += 1;
+        previewOrder.push(p.id);
       } else if (!shownGroups.has(group.id)) {
         shownGroups.add(group.id);
         frag.appendChild(buildGroupCard(group));
         matchedPages += group.pages.length;
+        group.pages.forEach(function (gid) { previewOrder.push(gid); });
       }
     });
+    state.previewOrder = previewOrder;
     els['page-grid'].appendChild(frag);
 
     showState(list.length ? 'grid' : 'filterEmpty');
-    els['result-count'].textContent =
-      '共 ' + total + ' 页' + (filtersActive() ? ' · 匹配 ' + matchedPages + ' 页' : '') +
-      (shownGroups.size ? ' · ' + shownGroups.size + ' 个卡片组' : '');
+    els['result-count'].textContent = filtersActive() ? '匹配 ' + matchedPages + ' 页' : total + ' 页';
+    els['result-count'].title = '匹配 ' + matchedPages + ' 页，共 ' + total + ' 页';
     els['filter-clear'].hidden = !filtersActive();
+    els['filter-tools'].classList.toggle('has-filters', state.filters.source !== 'all' || state.filters.tag !== 'all');
+    renderActiveFilters(template);
+    els['page-grid'].parentElement.scrollTop = 0;
     updateCardControls();
   }
 
@@ -745,13 +849,16 @@
     });
     els['page-grid'].querySelectorAll('.card').forEach(function (card) {
       var add = card.querySelector('[data-testid="add-page"], [data-testid="add-group"]');
-      var id = card.dataset.pageId || add.dataset.memberId;
+      var id = add.dataset.memberId;
       var group = state.groupByPageId.get(id);
       var count = counts.get(group || id) || 0;
       var picked = card.querySelector('.card-picked');
-      picked.textContent = '已加入 ' + count + ' 次';
+      picked.textContent = count > 1 ? '已加入 ' + count + ' 次' : '已加入';
       picked.hidden = count === 0;
+      card.classList.toggle('is-picked', count > 0);
       updateAddButton(add, id);
+      if (count) add.setAttribute('aria-description', picked.textContent);
+      else add.removeAttribute('aria-description');
     });
   }
 
@@ -769,9 +876,10 @@
     var replacing = state.replaceIndex !== null;
     var label = group ? '整组加入' : (replacing ? '替换第 ' + (state.replaceIndex + 1) + ' 页' : '加入方案');
     var error = addError(group);
-    button.textContent = label;
+    if (button.classList.contains('card-add')) button.lastElementChild.textContent = replacing && !group ? '替换' : '添加';
+    else button.textContent = label;
     button.setAttribute('aria-label', label + '：' + (group ? group.title : pageTitleOf(id)));
-    button.title = error;
+    button.title = error || label;
     button.disabled = !!error;
   }
 
@@ -785,25 +893,50 @@
     els['deck-count-toggle'].textContent = String(n);
     els['deck-empty'].hidden = n > 0;
     els['deck-list'].hidden = n === 0;
-    els['export-pdf'].disabled = blockExport || !['api', 'print'].includes(state.exportMode);
+    els['deck-hint'].hidden = n === 0;
+    var canPdf = !blockExport && ['api', 'print'].includes(state.exportMode);
+    els['export-pdf'].disabled = !canPdf;
     els['export-pptx'].disabled = blockExport || !state.pptxExport;
     els['print-fallback'].disabled = blockExport;
+    els['deck-preview-export'].disabled = !canPdf;
+    els['deck-preview-export-label'].textContent = state.exportMode === 'print' ? '打印 / 另存 PDF' : '导出 PDF';
+    els['export-label'].textContent = state.exporting ? '导出中…' : '导出';
+    els['export-toggle'].setAttribute('aria-busy', String(state.exporting));
+    var exportHelp = els['export-help'];
+    exportHelp.textContent = missing ? '先替换或跳过缺失页面。' :
+      (!n && state.catalog ? '加入页面后可导出。' : '');
+    exportHelp.hidden = !exportHelp.textContent;
     els['preview-deck'].disabled = !n || !state.catalog;
     els['export-json'].disabled = n === 0;
     els['import-json'].disabled = !state.catalog;
     els['clear-deck'].disabled = n === 0;
     els['save-scheme'].disabled = n === 0;
     els['deck-undo'].disabled = state.history.length === 0;
-    els['deck-fields'].hidden = !state.deck.pages.some(function (id) {
-      var p = state.pageById.get(id);
+    var deployment = els['local-deployment'];
+    var included = deploymentIncluded();
+    var deploymentChanged = deployment.classList.contains('is-included') !== included;
+    var deploymentError = deploymentAddError();
+    deployment.classList.toggle('is-included', included);
+    deployment.disabled = Boolean(deploymentError);
+    deployment.title = deploymentError || '加入 GMP 产品介绍、功能和部署架构';
+    deployment.setAttribute('aria-label', included ? '本地化部署已加入当前方案' : '本地化部署');
+    els['local-deployment-mark'].textContent = included ? '✓' : '+';
+    if (deploymentChanged && templateById(state.filters.template)) renderGrid();
+    var cover = state.deck.pages.map(function (id) { return state.pageById.get(id); }).find(function (p) {
       return p && Array.isArray(p.fields) && p.fields.length;
     });
-    var issue = els['deck-issue'];
-    if (state.replaceIndex !== null) {
-      issue.textContent = '正在替换第 ' + (state.replaceIndex + 1) + ' 页，请从页面库选择一页。';
-    } else {
-      issue.textContent = missing ? '有 ' + missing + ' 页缺失。替换或跳过后可导出演示。' : '';
+    els['deck-fields'].hidden = !cover;
+    var coverThumb = els['deck-cover-thumb'];
+    var coverUrl = cover && pageThumbUrl(cover);
+    if (coverUrl && coverThumb.getAttribute('src') !== coverUrl) {
+      coverThumb.hidden = false;
+      coverThumb.src = coverUrl;
+    } else if (!coverUrl) {
+      coverThumb.hidden = true;
+      coverThumb.removeAttribute('src');
     }
+    var issue = els['deck-issue'];
+    issue.textContent = missing ? '有 ' + missing + ' 页缺失。替换或跳过后可导出演示。' : '';
     issue.hidden = !issue.textContent;
   }
 
@@ -833,7 +966,7 @@
     var position = group && entry.count > 1 ? '第 ' + pageNumber + '–' + (entry.start + entry.count) + ' 页' : '第 ' + pageNumber + ' 页';
     var itemLabel = group ? '「' + group.title + '」卡片组' : position;
     var li = document.createElement('li');
-    li.className = 'deck-item' + (state.catalog && !p ? ' is-missing' : '');
+    li.className = 'deck-item' + (group ? ' is-group' : '') + (state.catalog && !p ? ' is-missing' : '');
     li.dataset.testid = 'deck-item';
     li.dataset.index = String(i);
     li.dataset.pageId = id;
@@ -842,73 +975,104 @@
     li.tabIndex = 0;
     li.setAttribute('aria-label', position + '：' + titleText + (group ? '卡片组' : ''));
 
-    var no = document.createElement('span');
-    no.className = 'deck-no';
-    no.textContent = String(pageNumber);
-    li.appendChild(no);
-
-    var thumb = document.createElement(p ? 'button' : 'span');
-    thumb.className = 'deck-thumb';
-    var url = p && pageThumbUrl(p);
-    if (p) {
-      thumb.type = 'button';
-      thumb.dataset.act = 'preview';
-      thumb.setAttribute('aria-label', '预览' + position + '：' + titleText);
-    }
-    if (url) {
-      var img = new Image();
-      img.alt = '';
-      img.loading = 'lazy';
-      img.src = url;
-      img.addEventListener('error', function () { img.remove(); }, {once: true});
-      thumb.appendChild(img);
-    }
-    li.appendChild(thumb);
+    var entryBody = document.createElement('div');
+    entryBody.className = 'deck-entry';
+    var drag = document.createElement('span');
+    drag.className = 'deck-drag';
+    drag.setAttribute('aria-hidden', 'true');
+    drag.appendChild(icon('grip-vertical'));
+    var members = document.createElement('div');
+    members.className = 'deck-members';
+    (group ? group.pages : [id]).forEach(function (memberId, offset) {
+      members.appendChild(buildDeckMember(memberId, entry.start + offset));
+    });
 
     var meta = document.createElement('div');
     meta.className = 'deck-meta';
     var title = document.createElement('span');
     title.className = 'deck-item-title';
     title.textContent = titleText;
+    title.title = titleText;
     var sub = document.createElement('span');
     sub.className = 'deck-item-sub';
-    sub.textContent = group ? position + ' · 卡片组' :
+    sub.textContent = group ? '行业场景 · ' + entry.count + ' 页' :
       (p ? catLabel(p.category) + ' · ' + sourceOf(p) : (state.catalog ? '页面缺失' : '等待页面库'));
     meta.appendChild(title);
     meta.appendChild(sub);
-    li.appendChild(meta);
 
+    var tools = document.createElement('details');
+    tools.className = 'deck-item-tools';
+    tools.setAttribute('name', 'page-actions');
+    var toggle = document.createElement('summary');
+    toggle.className = 'icon-btn deck-item-toggle';
+    toggle.dataset.testid = 'item-actions';
+    toggle.setAttribute('aria-label', itemLabel + '操作');
+    toggle.title = itemLabel + '操作';
+    toggle.appendChild(icon('ellipsis'));
     var actions = document.createElement('div');
     actions.className = 'deck-actions';
-    actions.appendChild(iconBtn('↑', '上移' + itemLabel, 'move-up', 'up', i === 0));
-    actions.appendChild(iconBtn('↓', '下移' + itemLabel, 'move-down', 'down', i === state.deckEntries.length - 1));
+    actions.appendChild(rowButton('arrow-up', '上移', itemLabel, 'move-up', 'up', i === 0));
+    actions.appendChild(rowButton('arrow-down', '下移', itemLabel, 'move-down', 'down', i === state.deckEntries.length - 1));
     if (p || !state.catalog) {
-      actions.appendChild(iconBtn('⧉', '复制' + itemLabel, 'duplicate-item', 'dup', state.deck.pages.length + entry.count > MAX_PAGES));
-      actions.appendChild(iconBtn('✕', '移除' + itemLabel, 'remove-item', 'remove', false, true));
+      actions.appendChild(rowButton('copy', '复制', itemLabel, 'duplicate-item', 'dup', state.deck.pages.length + entry.count > MAX_PAGES));
+      actions.appendChild(rowButton('trash-2', '移除', itemLabel, 'remove-item', 'remove'));
     } else {
+      var recovery = document.createElement('div');
+      recovery.className = 'deck-missing-actions';
       ['替换', '跳过'].forEach(function (label, index) {
-        var act = index ? 'remove' : 'replace';
         var button = document.createElement('button');
         button.type = 'button';
-        button.className = 'btn btn-small' + (index ? ' btn-danger-ghost' : '');
+        button.className = 'btn btn-small';
         button.textContent = label;
-        button.dataset.act = act;
+        button.dataset.act = index ? 'remove' : 'replace';
         button.setAttribute('aria-label', label + '缺失的' + position);
-        actions.appendChild(button);
+        recovery.appendChild(button);
       });
+      meta.appendChild(recovery);
     }
-    li.appendChild(actions);
+    entryBody.append(drag, members, meta);
+    tools.append(toggle, actions);
+    li.append(entryBody, tools);
     return li;
   }
 
-  function iconBtn(glyph, label, testid, act, disabled, danger) {
+  function buildDeckMember(id, index) {
+    var p = state.pageById.get(id);
+    var member = document.createElement('div');
+    member.className = 'deck-member';
+    var no = document.createElement('span');
+    no.className = 'deck-no';
+    no.textContent = String(index + 1);
+    var thumb = document.createElement(p ? 'button' : 'span');
+    thumb.className = 'deck-thumb';
+    if (p) {
+      thumb.type = 'button';
+      thumb.dataset.act = 'preview';
+      thumb.dataset.previewIndex = String(index);
+      thumb.setAttribute('aria-label', '预览第 ' + (index + 1) + ' 页：' + pageTitleOf(id));
+      var url = pageThumbUrl(p);
+      if (url) {
+        var img = new Image();
+        img.alt = '';
+        img.loading = 'lazy';
+        img.draggable = false;
+        img.src = url;
+        img.addEventListener('error', function () { img.remove(); }, {once: true});
+        thumb.appendChild(img);
+      }
+    }
+    member.append(no, thumb);
+    return member;
+  }
+
+  function rowButton(iconName, label, itemLabel, testid, act, disabled) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.className = 'icon-btn' + (danger ? ' danger' : '');
+    b.className = 'btn btn-small' + (act === 'remove' ? ' btn-danger-ghost' : '');
     b.dataset.testid = testid;
     b.dataset.act = act;
-    b.setAttribute('aria-label', label);
-    b.textContent = glyph;
+    b.setAttribute('aria-label', label + itemLabel);
+    b.append(icon(iconName), label);
     b.disabled = !!disabled;
     return b;
   }
@@ -932,6 +1096,11 @@
         var target = focusSpec.act && focusSpec.act !== 'item'
           ? item.querySelector('[data-act="' + focusSpec.act + '"]')
           : item;
+        if (target && target.closest('.deck-item-tools')) {
+          var tools = target.closest('.deck-item-tools');
+          tools.open = true;
+          if (target.disabled) target = tools.querySelector('summary');
+        }
         (target && !target.disabled ? target : item).focus();
       }
     }
@@ -948,7 +1117,16 @@
     select.value = state.insertIndex === null ? '' : String(state.insertIndex);
     select.disabled = state.replaceIndex !== null;
     els['insert-tools'].hidden = !state.catalog || !state.deck.pages.length;
-    els['cancel-replace'].hidden = state.replaceIndex === null;
+    updatePlacementGuide();
+  }
+
+  function updatePlacementGuide() {
+    var replacing = state.replaceIndex !== null;
+    var index = replacing ? state.replaceIndex : state.insertIndex;
+    els['placement-guide'].hidden = index === null;
+    els['placement-label'].textContent = index === null ? '' :
+      (replacing ? '请选择单页替换第 ' + (index + 1) + ' 页' : '下一次添加将插入第 ' + (index + 1) + ' 页前');
+    els['placement-cancel'].textContent = replacing ? '取消替换' : '加到末尾';
   }
 
   function chooseReplacement(index) {
@@ -959,7 +1137,7 @@
     if (index !== null) {
       if (document.body.classList.contains('panel-open')) setPanelOpen(false);
       els['filter-search'].focus();
-      announce(els['deck-issue'].textContent);
+      els['placement-guide'].parentElement.scrollTop = 0;
     }
   }
 
@@ -1037,6 +1215,7 @@
     rememberDeck();
     state.deck.pages = [];
     finishDeckChange();
+    els['deck-tools'].open = false;
     els['deck-undo'].focus();
     announce('已清空全部 ' + n + ' 页');
   }
@@ -1197,6 +1376,7 @@
     if (!sch || !Array.isArray(sch.pages)) return;
     rememberDeck();
     restoreDeck(storedDeck(sch));
+    closePopover(els['deck-tools'], true);
     toast('已载入方案「' + name + '」', {type: 'success'});
     announce('已载入方案 ' + name + '，共 ' + state.deck.pages.length + ' 页');
   }
@@ -1265,7 +1445,10 @@
 
   /* ---------------- 预览 ---------------- */
 
+  var deckPreviewSyncLock = 0;
+
   function showDialog(dlg) {
+    if (dlg.open) return;
     if (typeof dlg.showModal === 'function') dlg.showModal();
     else dlg.setAttribute('open', '');
   }
@@ -1277,8 +1460,20 @@
     els['page-preview-meta'].textContent = meta.filter(Boolean).join(' · ') + tags;
     els['page-preview-frame'].src = new URL(p.file, baseUrl()).href;
     state.previewPageId = p.id;
+    var idx = state.previewOrder.indexOf(p.id);
+    var total = state.previewOrder.length;
+    els['page-preview-index'].textContent = idx >= 0 ? (idx + 1) + ' / ' + total : '';
+    els['page-preview-prev'].disabled = idx <= 0;
+    els['page-preview-next'].disabled = idx < 0 || idx >= total - 1;
     updateAddButton(els['page-preview-add'], p.id);
     showDialog(els['page-preview-dialog']);
+  }
+
+  function stepPagePreview(delta) {
+    var idx = state.previewOrder.indexOf(state.previewPageId);
+    if (idx < 0) return;
+    var next = state.pageById.get(state.previewOrder[idx + delta]);
+    if (next) openPagePreview(next);
   }
 
   function openDeckPreview(index) {
@@ -1286,6 +1481,7 @@
     var payload = deckPayload();
     getRenderer().then(function (renderer) {
       var pages = renderer.resolveDeckPages(payload, state.catalog, {baseUrl: baseUrl().href, allowMissing: true});
+      var startIndex = Math.max(0, Math.min(pages.length - 1, Number(index) || 0));
       els['deck-preview-title'].textContent = payload.title + ' · 共 ' + pages.length + ' 页';
       var body = els['deck-preview-body'];
       var jump = els['deck-preview-jump'];
@@ -1300,7 +1496,7 @@
         if (p.url) {
           var frame = document.createElement('iframe');
           frame.title = '第 ' + p.number + ' 页：' + p.title;
-          frame.loading = i === index ? 'eager' : 'lazy';
+          frame.loading = i === startIndex ? 'eager' : 'lazy';
           frame.src = p.url;
           fig.appendChild(frame);
         } else {
@@ -1313,17 +1509,63 @@
         jump.appendChild(new Option('第 ' + p.number + ' 页 · ' + p.title, String(i)));
       });
       showDialog(els['deck-preview-dialog']);
-      jump.value = String(index);
+      jump.value = String(startIndex);
       jumpToPreview();
     }).catch(function (error) {
       toast('无法打开预览：' + error.message, {type: 'error'});
     });
   }
 
+  function syncDeckPreviewControls() {
+    var total = els['deck-preview-body'].children.length;
+    var idx = Number(els['deck-preview-jump'].value) || 0;
+    els['deck-preview-prev'].disabled = !total || idx <= 0;
+    els['deck-preview-next'].disabled = !total || idx >= total - 1;
+  }
+
   function jumpToPreview() {
-    var index = Number(els['deck-preview-jump'].value);
+    var index = Number(els['deck-preview-jump'].value) || 0;
     var figure = els['deck-preview-body'].children[index];
+    deckPreviewSyncLock = Date.now() + 120;
     if (figure) figure.scrollIntoView({block: 'start'});
+    syncDeckPreviewControls();
+  }
+
+  function stepDeckPreview(delta) {
+    var body = els['deck-preview-body'];
+    var total = body.children.length;
+    if (!total) return;
+    var jump = els['deck-preview-jump'];
+    var next = Math.max(0, Math.min(total - 1, (Number(jump.value) || 0) + delta));
+    jump.value = String(next);
+    jumpToPreview();
+  }
+
+  function syncDeckPreviewOnScroll() {
+    if (Date.now() < deckPreviewSyncLock) return;
+    var body = els['deck-preview-body'];
+    var figures = body.children;
+    if (!figures.length) return;
+    var active = 0;
+    if (body.scrollTop + body.clientHeight >= body.scrollHeight - 8) {
+      active = figures.length - 1;
+    } else {
+      var anchor = body.scrollTop + body.clientHeight * 0.38;
+      var bestDist = Infinity;
+      for (var i = 0; i < figures.length; i++) {
+        var fig = figures[i];
+        var dist = Math.abs(fig.offsetTop + fig.offsetHeight / 2 - anchor);
+        if (dist < bestDist) {
+          bestDist = dist;
+          active = i;
+        }
+      }
+    }
+    var nextVal = String(active);
+    if (els['deck-preview-jump'].value !== nextVal) {
+      els['deck-preview-jump'].value = nextVal;
+    }
+    syncDeckPreviewControls();
   }
 
   /* ---------------- 文件导出 ---------------- */
@@ -1521,6 +1763,7 @@
 
   function onExport(format, print) {
     if (els['export-' + format].disabled) return;
+    closePopover(els['export-menu'], true);
     if (print || state.exportMode === 'print') exportViaPrint(deckPayload());
     else exportViaApi(deckPayload(), format);
   }
@@ -1530,23 +1773,42 @@
   var drawerMedia = window.matchMedia('(max-width: 1023px)');
 
   function setPanelOpen(open, restoreFocus) {
+    open = open && drawerMedia.matches;
     document.body.classList.toggle('panel-open', open);
     els['panel-backdrop'].hidden = !open;
     els['deck-toggle'].setAttribute('aria-expanded', String(open));
     els['deck-panel'].inert = drawerMedia.matches && !open;
-    $('.side').inert = open;
-    $('.main').inert = open;
+    els.main.inert = open;
+    els['workspace-bottom'].inert = open;
     if (open) els['panel-close'].focus();
-    else if (restoreFocus && drawerMedia.matches) els['deck-toggle'].focus();
+    else {
+      els['deck-tools'].open = false;
+      if (restoreFocus && drawerMedia.matches) els['deck-toggle'].focus();
+    }
+  }
+
+  function closePopover(details, restoreFocus) {
+    details.open = false;
+    if (restoreFocus) details.querySelector('summary').focus();
   }
 
   /* ---------------- 事件绑定 ---------------- */
 
   function bindEvents() {
     // 筛选
-    els['filter-search'].addEventListener('input', debounce(function () {
+    var debouncedSearch = debounce(function () {
       setFilter({ q: els['filter-search'].value });
-    }, 200));
+    }, 200);
+    els['filter-search'].addEventListener('input', function () {
+      syncSearchBox();
+      debouncedSearch();
+    });
+    els['search-clear'].addEventListener('click', function () {
+      els['filter-search'].value = '';
+      syncSearchBox();
+      setFilter({ q: '' });
+      els['filter-search'].focus();
+    });
     els['filter-source'].addEventListener('change', function () {
       setFilter({ source: els['filter-source'].value });
     });
@@ -1556,30 +1818,42 @@
     els['cat-list'].addEventListener('click', function (e) {
       var btn = e.target.closest('[data-category]');
       if (!btn) return;
-      setFilter({ category: btn.dataset.category });
+      setFilter({ category: btn.dataset.category, template: '' });
       syncCategoryActive();
+      setRecommendationsOpen(false);
     });
     els['filter-clear'].addEventListener('click', clearFilters);
     els['filter-empty-clear'].addEventListener('click', clearFilters);
     els['catalog-retry'].addEventListener('click', fetchCatalog);
+    els['recommendation-toggle'].addEventListener('click', function () {
+      setRecommendationsOpen(els.recommendations.hidden);
+    });
+    els['recommendation-close'].addEventListener('click', function () {
+      setRecommendationsOpen(false);
+      els['recommendation-toggle'].focus();
+    });
+    els['empty-recommendations'].addEventListener('click', function () {
+      if (drawerMedia.matches) setPanelOpen(false);
+      setRecommendationsOpen(true);
+      els['recommendation-toggle'].focus();
+    });
     els['recommendation-list'].addEventListener('click', function (e) {
       var button = e.target.closest('[data-recommendation-id]');
       if (button) selectRecommendation(button.dataset.recommendationId);
     });
     els['apply-recommendation'].addEventListener('click', function () {
       var template = templateById(state.filters.template);
-      if (!template) return;
-      applyTemplate(template);
+      if (!applyTemplate(template)) return;
+      setRecommendationsOpen(false);
       if (drawerMedia.matches) setPanelOpen(true);
+      else els['recommendation-toggle'].focus();
     });
+    els['local-deployment'].addEventListener('click', addLocalDeployment);
 
     // 网格：加入方案
     els['page-grid'].addEventListener('click', function (e) {
-      var add = e.target.closest('[data-testid="add-page"]');
-      if (!add) return;
-      var card = add.closest('[data-page-id]');
-      if (!card) return;
-      addPage(card.dataset.pageId);
+      var add = e.target.closest('.card-add');
+      if (add) addPage(add.dataset.memberId);
     });
 
     // 方案标题（自动保存）
@@ -1592,21 +1866,22 @@
       if (!field) return;
       if (e.target.value) state.deck.fields[field] = e.target.value;
       else delete state.deck.fields[field];
+      updateCoverLabel();
       saveDraft();
     });
-    els['template-choice'].addEventListener('change', function () {
-      els['apply-template'].disabled = !els['template-choice'].value;
-    });
-    els['apply-template'].addEventListener('click', function () {
-      applyTemplate(templateById(els['template-choice'].value));
+    els['deck-cover-thumb'].addEventListener('error', function () {
+      els['deck-cover-thumb'].hidden = true;
     });
     els['deck-undo'].addEventListener('click', undoDeck);
     els['deck-insert'].addEventListener('change', function () {
       state.insertIndex = els['deck-insert'].value === '' ? null : Number(els['deck-insert'].value);
+      updatePlacementGuide();
+      els['placement-guide'].parentElement.scrollTop = 0;
     });
-    els['cancel-replace'].addEventListener('click', function () {
+    els['placement-cancel'].addEventListener('click', function () {
+      state.insertIndex = null;
       chooseReplacement(null);
-      els['deck-insert'].focus();
+      els['filter-search'].focus();
     });
 
     // 清单：按钮操作 + 拖拽 + 键盘
@@ -1620,7 +1895,7 @@
       else if (btn.dataset.act === 'dup') duplicateItem(i);
       else if (btn.dataset.act === 'remove') removeItem(i);
       else if (btn.dataset.act === 'replace') chooseReplacement(state.deckEntries[i].start);
-      else if (btn.dataset.act === 'preview') openDeckPreview(state.deckEntries[i].start);
+      else if (btn.dataset.act === 'preview') openDeckPreview(Number(btn.dataset.previewIndex));
     });
     els['deck-list'].addEventListener('dragstart', onDragStart);
     els['deck-list'].addEventListener('dragover', onDragOver);
@@ -1638,6 +1913,7 @@
     });
     els['scheme-cancel'].addEventListener('click', function () {
       els['scheme-form'].hidden = true;
+      els['save-scheme'].focus();
     });
     els['scheme-form'].addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1649,11 +1925,13 @@
       }
       saveSchemeAs(name);
       els['scheme-form'].hidden = true;
+      els['save-scheme'].focus();
     });
 
     // JSON 导入导出
     els['export-json'].addEventListener('click', exportJson);
     els['import-json'].addEventListener('click', function () {
+      closePopover(els['deck-tools'], true);
       els['import-json-input'].click();
     });
     els['import-json-input'].addEventListener('change', function () {
@@ -1664,7 +1942,24 @@
 
     // 预览与导出
     els['preview-deck'].addEventListener('click', function () { openDeckPreview(0); });
+    els['page-preview-prev'].addEventListener('click', function () { stepPagePreview(-1); });
+    els['page-preview-next'].addEventListener('click', function () { stepPagePreview(1); });
+    els['deck-preview-prev'].addEventListener('click', function () { stepDeckPreview(-1); });
+    els['deck-preview-next'].addEventListener('click', function () { stepDeckPreview(1); });
     els['deck-preview-jump'].addEventListener('change', jumpToPreview);
+    var previewScrollRaf = 0;
+    els['deck-preview-body'].addEventListener('scroll', function () {
+      if (previewScrollRaf) return;
+      previewScrollRaf = requestAnimationFrame(function () {
+        previewScrollRaf = 0;
+        syncDeckPreviewOnScroll();
+      });
+    }, { passive: true });
+    els['deck-preview-export'].addEventListener('click', function () {
+      if (els['deck-preview-export'].disabled) return;
+      els['deck-preview-dialog'].close();
+      onExport('pdf');
+    });
     els['page-preview-add'].addEventListener('click', function () {
       if (addPage(state.previewPageId)) els['page-preview-dialog'].close();
     });
@@ -1693,11 +1988,38 @@
     els['deck-toggle'].addEventListener('click', function () { setPanelOpen(true); });
     els['panel-close'].addEventListener('click', function () { setPanelOpen(false, true); });
     els['panel-backdrop'].addEventListener('click', function () { setPanelOpen(false, true); });
-    drawerMedia.addEventListener('change', function () { setPanelOpen(false); });
+    drawerMedia.addEventListener('change', function () {
+      setPanelOpen(false, els['deck-panel'].contains(document.activeElement));
+    });
+    document.addEventListener('click', function (e) {
+      document.querySelectorAll('.popover[open], .deck-item-tools[open]').forEach(function (details) {
+        if (!details.contains(e.target)) closePopover(details);
+      });
+    }, true);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && document.body.classList.contains('panel-open') && !$('.preview-dialog[open]')) {
-        setPanelOpen(false, true);
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      var target = e.target;
+      var inField = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+      if (els['page-preview-dialog'].open) {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); stepPagePreview(-1); }
+        else if (e.key === 'ArrowRight') { e.preventDefault(); stepPagePreview(1); }
+        return;
       }
+      if (els['deck-preview-dialog'].open) {
+        if (!inField && e.key === 'ArrowLeft') { e.preventDefault(); stepDeckPreview(-1); }
+        else if (!inField && e.key === 'ArrowRight') { e.preventDefault(); stepDeckPreview(1); }
+        return;
+      }
+      if (e.key === '/' && !inField && !(drawerMedia.matches && document.body.classList.contains('panel-open'))) {
+        e.preventDefault();
+        els['filter-search'].focus();
+        els['filter-search'].select();
+        return;
+      }
+      if (e.key !== 'Escape') return;
+      var details = $('.popover[open], .deck-item-tools[open]');
+      if (details) closePopover(details, true);
+      else if (document.body.classList.contains('panel-open')) setPanelOpen(false, true);
     });
   }
 

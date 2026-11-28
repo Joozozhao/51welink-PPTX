@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <defs>
+    <linearGradient id="sf-bg" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#133468"/>
+      <stop offset="1" stop-color="#081A38"/>
+    </linearGradient>
+    <linearGradient id="sf-b1" x1="23.5" y1="8.5" x2="32" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76B6FF"/>
+      <stop offset="1" stop-color="#2E75F5"/>
+    </linearGradient>
+    <linearGradient id="sf-b2" x1="18.5" y1="22" x2="32" y2="29.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A8FFF"/>
+      <stop offset="1" stop-color="#1D5CE0"/>
+    </linearGradient>
+    <linearGradient id="sf-r" x1="8" y1="22" x2="16.5" y2="29.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F02D4E"/>
+      <stop offset="1" stop-color="#FF5975"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#sf-bg)"/>
+  <rect x="2.6" y="2.6" width="34.8" height="34.8" rx="9.4" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.2"/>
+  <rect x="8" y="10.5" width="13.5" height="9.5" rx="2.4" fill="#FFFFFF"/>
+  <rect x="23.5" y="8.5" width="8.5" height="11.5" rx="2.4" fill="url(#sf-b1)"/>
+  <rect x="8" y="22" width="8.5" height="7.5" rx="2.4" fill="url(#sf-r)"/>
+  <rect x="18.5" y="22" width="13.5" height="7.5" rx="2.4" fill="url(#sf-b2)"/>
+</svg>

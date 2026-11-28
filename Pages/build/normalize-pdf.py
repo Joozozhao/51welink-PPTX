@@ -11,7 +11,10 @@ reader = PdfReader(path)
 writer = PdfWriter()
 writer.clone_document_from_reader(reader)
 seen = set()
-radicals = str.maketrans({'⻓': '长', '⻛': '风', '⻔': '门', '⻋': '车', '⺠': '民', '⻚': '页'})
+radicals = str.maketrans({
+    '⻓': '长', '⻛': '风', '⻔': '门', '⻋': '车', '⺠': '民', '⻚': '页',
+    '⻅': '见', '⻆': '角', '⻰': '龙', '⻩': '黄',
+})
 def normalize(value):
     text = bytes.fromhex(value).decode('utf-16-be')
     text = ''.join(unicodedata.normalize('NFKC', char) if 0x2E80 <= ord(char) <= 0x2FFF else char for char in text)

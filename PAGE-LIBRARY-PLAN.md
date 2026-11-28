@@ -1,6 +1,6 @@
 # 公共页面库 + 组装导出功能站 · 实施方案
 
-> 状态：2026-10-22 M1–M3 已完成；38 个公共页与 PDF 导出已验收。基础执行：Kimi；前端复核：Gemini；集成验收：Codex。详见 `Pages/ACCEPTANCE.md`。M4 为后续增强。
+> 状态：2026-11-19 M1–M3 已完成并优化；38 个公共页与 PDF 导出已验收。本次优化：统一构建脚本到 `shared/build/`、迁移公共图标/客户 Logo 到 `shared/assets/`、接入 `Yangzijiang_SMS`、消除硬编码路径、补充根 README 与 `.editorconfig`。基础执行：Kimi；前端复核：Gemini；集成验收：Codex。详见 `Pages/ACCEPTANCE.md`。M4 为后续增强。
 
 ## 一、需求与结论
 

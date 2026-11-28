@@ -39,6 +39,16 @@ const browser = await playwright.chromium.launch({
 
 console.log('Browser launched successfully');
 
+async function openDisclosure(page, selector) {
+  const details = page.locator(selector);
+  if (!await details.evaluate(el => el.open)) await details.locator('summary').click();
+}
+
+async function chooseRecommendation(page, id) {
+  if (!await page.locator('#recommendations').isVisible()) await page.click('#recommendation-toggle');
+  await page.locator('[data-recommendation-id="' + id + '"]').click();
+}
+
 try {
   // 1. 1440px 桌面端视口测试
   const context = await browser.newContext({
@@ -96,6 +106,7 @@ try {
   assert.equal(await page.locator('.card:first-child .card-picked').innerText(), '已加入 2 次');
 
   // 在清单中点击复制 (duplicate) 按钮测试复制重复页
+  await openDisclosure(page, '.deck-item:first-child .deck-item-tools');
   const dupBtn = await page.$('.deck-item:first-child button[data-testid="duplicate-item"]');
   assert(dupBtn, 'duplicate button exists');
   await dupBtn.click();
@@ -106,19 +117,10 @@ try {
   assert.equal(deckItems.length, 4, 'Should have 4 deck items after duplicating');
 
   // 测试上下排序
-  const item1Title = await page.evaluate(() => document.querySelectorAll('.deck-item-title')[0].textContent.trim());
-  const item2Title = await page.evaluate(() => document.querySelectorAll('.deck-item-title')[1].textContent.trim());
-  console.log('Before move:', { item1Title, item2Title });
-
-  // 点击第2个 item 的“上移”按钮
-  const moveUpBtn = await page.$('.deck-item:nth-child(2) button[data-testid="move-up"]');
-  assert(moveUpBtn, 'move up button should exist');
-  await moveUpBtn.click();
-  await page.waitForTimeout(200);
-
-  const newItem1Title = await page.evaluate(() => document.querySelectorAll('.deck-item-title')[0].textContent.trim());
-  console.log('After move up:', { newItem1Title });
-  assert.equal(newItem1Title, item2Title, 'Item should move up');
+  const lastItemId = await page.locator('.deck-item:last-child').getAttribute('data-page-id');
+  await openDisclosure(page, '.deck-item:last-child .deck-item-tools');
+  await page.locator('.deck-item:last-child').getByTestId('move-up').click();
+  assert.equal(await page.locator('.deck-item:nth-child(3)').getAttribute('data-page-id'), lastItemId);
 
   await page.screenshot({ path: path.join(output, 'ui-deck-assembled.png'), fullPage: false });
 
@@ -142,7 +144,7 @@ try {
   assert(dialogHiddenAfterClose, 'Closed preview dialog must be display:none and not cause vertical page overflow');
 
   // 测试 JSON 导出
-  await page.click('#deck-tools summary');
+  await openDisclosure(page, '#deck-tools');
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.click('#export-json')
@@ -160,7 +162,7 @@ try {
   assert.equal(restoredItems.length, 4, 'Should restore 4 deck items from localStorage');
 
   // 测试清空后导入 JSON
-  await page.click('#deck-tools summary');
+  await openDisclosure(page, '#deck-tools');
   await page.click('#clear-deck');
   await page.waitForTimeout(200);
   const clearedItems = await page.$$('.deck-item');
@@ -183,7 +185,9 @@ try {
     name: 'old.deck.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(fixture))
   });
   await page.waitForFunction(() => document.querySelectorAll('.deck-item').length === 30);
+  await openDisclosure(page, '#export-menu');
   assert(await page.locator('.panel-actions').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight + 1), 'Export actions stay on-screen');
+  assert(await page.locator('.panel-actions').isVisible());
   assert.equal(await page.locator('.deck-item:nth-child(3)').getAttribute('data-page-id'), 'retired-page-fixture');
   assert(await page.locator('#export-pdf').isDisabled(), 'Missing slides require an explicit decision before export');
   await page.getByRole('button', {name: '替换缺失的第 3 页'}).click();
@@ -193,7 +197,9 @@ try {
   await page.click('#deck-undo');
   assert.equal(await page.locator('.deck-item:nth-child(3)').getAttribute('data-page-id'), 'retired-page-fixture');
   await page.getByRole('button', {name: '跳过缺失的第 3 页'}).click();
+  await openDisclosure(page, '#deck-tools');
   await page.selectOption('#deck-insert', '2');
+  assert(await page.locator('#placement-guide').isVisible());
   await page.locator('.card[data-page-id="corp-case-finance"] [data-testid="add-page"]').click();
   assert.equal(await page.locator('.deck-item:nth-child(3)').getAttribute('data-page-id'), mixed[2]);
   await page.locator('.deck-item:nth-child(3)').press('Alt+ArrowUp');
@@ -208,17 +214,19 @@ try {
   assert.equal(await page.locator('.deck-item:nth-child(2)').getAttribute('data-page-id'), mixed[2]);
   console.log('30-page import, replacement, undo, insertion, keyboard order and jump passed');
 
-  await page.selectOption('#template-choice', 'sms-client-brief');
-  await page.click('#apply-template');
+  await chooseRecommendation(page, 'sms-client-brief');
+  await page.click('#apply-recommendation');
+  assert.equal(await page.locator('#deck-fields').evaluate(el => el.open), false);
+  await openDisclosure(page, '#deck-fields');
   await page.fill('[data-deck-field="customer"]', '短信验收客户');
   await page.fill('[data-deck-field="project"]', '短信项目验收');
   await page.fill('[data-deck-field="date"]', '2026-11-26');
-  await page.click('#deck-tools summary');
+  await openDisclosure(page, '#deck-tools');
   const [templateDownload] = await Promise.all([page.waitForEvent('download'), page.click('#export-json')]);
   const templatePath = path.join(output, 'sms-template.deck.json');
   await templateDownload.saveAs(templatePath);
-  await page.selectOption('#template-choice', 'gmp-hospital');
-  await page.click('#apply-template');
+  await chooseRecommendation(page, 'gmp-hospital');
+  await page.click('#apply-recommendation');
   assert(await page.locator('.deck-item[data-page-id="gmp-hospital-patient"]').count());
   await page.click('#preview-deck');
   await page.waitForSelector('#deck-preview-dialog[open]');
@@ -260,6 +268,7 @@ try {
   await page.waitForFunction(() => document.querySelectorAll('.card-group').length === 1);
   assert.equal(await groupCard.getByTestId('preview-page').count(), finance.pages.length);
   assert.equal(await groupCard.getByTestId('add-page').count(), 0);
+  await openDisclosure(page, '#deck-tools');
   await page.selectOption('#deck-insert', '1');
   await groupCard.getByTestId('preview-page').last().click();
   assert.equal(await page.locator('#page-preview-add').innerText(), '整组加入');
@@ -269,6 +278,7 @@ try {
 
   await groupInDeck.press('Alt+ArrowUp');
   assert.deepEqual(await draftPages(), [...finance.pages, ...original]);
+  await groupInDeck.getByTestId('item-actions').click();
   await groupInDeck.getByTestId('duplicate-item').click();
   assert.deepEqual(await draftPages(), [...finance.pages, ...finance.pages, ...original]);
   await groupInDeck.last().getByTestId('remove-item').click();
@@ -291,18 +301,19 @@ try {
   await importPages('卡片组替换验收', ['retired-page-fixture']);
   await page.getByRole('button', {name: '替换缺失的第 1 页'}).click();
   assert(await groupCard.getByTestId('add-group').isDisabled());
-  await page.click('#cancel-replace');
+  await page.getByRole('button', {name: '取消替换'}).click();
   assert(await groupCard.getByTestId('add-group').isEnabled());
   assert.deepEqual(pageErrors, [], 'No runtime errors during grouped assembly');
   console.log('Industry group search, whole-group insertion, fixed order, undo, capacity and reload passed');
 
   await importPages('推荐方案验收草稿', original);
+  await openDisclosure(page, '#filter-tools');
   await page.selectOption('#filter-source', 'UMC');
   await page.selectOption('#filter-tag', '短信');
   const groups = new Map(catalog.pageGroups.map(group => [group.id, group.pages]));
   for (const template of catalog.templates) {
     const choice = page.locator('[data-recommendation-id="' + template.id + '"]');
-    await choice.click();
+    await chooseRecommendation(page, template.id);
     assert.equal(await choice.getAttribute('aria-pressed'), 'true');
     assert.equal(new URL(page.url()).search, '?template=' + template.id);
     assert.equal(await page.locator('#recommendation-title').innerText(), template.title);
@@ -312,7 +323,7 @@ try {
     assert.deepEqual(await draftPages(), original);
   }
   const recommendation = catalog.templates.find(template => template.id === 'sms-finance-brief');
-  await page.locator('[data-recommendation-id="sms-finance-brief"]').click();
+  await chooseRecommendation(page, 'sms-finance-brief');
   await page.reload({waitUntil: 'networkidle'});
   assert.equal(await page.locator('#recommendation-title').innerText(), recommendation.title);
   await page.fill('#filter-search', '典型短信场景');
@@ -324,11 +335,56 @@ try {
   assert.equal(await page.locator('[data-deck-field="project"]').inputValue(), recommendation.title);
   await page.click('#deck-undo');
   assert.deepEqual(await draftPages(), original);
+  await openDisclosure(page, '#filter-tools');
   await page.click('#filter-clear');
   assert.equal(new URL(page.url()).search, '');
   assert.equal(await page.locator('#page-grid > .card').count(), libraryCards);
   assert.deepEqual(pageErrors, [], 'No runtime errors when filtering or applying recommendations');
   console.log('Recommended decks filter in order, compose with search, survive reload and support full apply with undo');
+
+  const deployment = page.getByTestId('local-deployment');
+  const deploymentPages = ['umc-biz-gmp', 'umc-biz-gmp-feat', 'studio-gmp-deployment'];
+  const partialDeployment = [original[0], deploymentPages[1], original[1]];
+  const completeDeployment = [original[0], ...deploymentPages, original[1]];
+  await importPages('局部 GMP 产品页', partialDeployment);
+  await deployment.click();
+  assert.deepEqual(await draftPages(), completeDeployment);
+  assert(await deployment.isDisabled());
+  assert.equal(await deployment.getAttribute('aria-label'), '本地化部署已加入当前方案');
+  await page.click('#deck-undo');
+  assert.deepEqual(await draftPages(), partialDeployment);
+  await deployment.click();
+  await page.reload({waitUntil: 'networkidle'});
+  assert(await deployment.isDisabled());
+  assert.deepEqual(await draftPages(), completeDeployment);
+
+  for (const groupId of ['sms-property', 'sms-tourism']) {
+    const template = catalog.templates.find(item => item.id === groupId + '-brief');
+    const group = catalog.pageGroups.find(item => item.id === groupId);
+    await chooseRecommendation(page, template.id);
+    assert.equal(await page.locator('#apply-recommendation').innerText(), '套用整套 · ' + (template.pages.length + 3) + ' 页');
+    const card = page.locator('.card-group[data-group-id="' + groupId + '"]');
+    assert.equal(await card.getByTestId('preview-page').count(), 5);
+    await page.click('#apply-recommendation');
+    const caseIndex = template.pages.indexOf('umc-sec-cases');
+    const expected = [...template.pages.slice(0, caseIndex), ...deploymentPages, ...template.pages.slice(caseIndex)];
+    assert.deepEqual(await draftPages(), expected);
+    const groupRow = page.locator('.deck-item[data-group-id="' + group.id + '"]');
+    assert.equal(await groupRow.count(), 1);
+    assert.deepEqual(expected.slice(expected.indexOf(group.pages[0]), expected.indexOf(group.pages[0]) + 5), group.pages);
+  }
+
+  await importPages('部署容量验收', almostFull);
+  assert(await deployment.isDisabled());
+  assert.match(await deployment.getAttribute('title'), /还剩 1 个/);
+  assert.deepEqual(await draftPages(), almostFull);
+  await importPages('部署替换验收', ['retired-page-fixture']);
+  await page.getByRole('button', {name: '替换缺失的第 1 页'}).click();
+  assert(await deployment.isDisabled());
+  await page.getByRole('button', {name: '取消替换'}).click();
+  assert(await deployment.isEnabled());
+  assert.deepEqual(pageErrors, [], 'No runtime errors during local deployment assembly');
+  console.log('Local deployment reuses pages, survives undo and reload, follows recommendations and respects assembly limits');
   await context.close();
 
   // 2. 375px 移动端视口测试（无横向溢出）
@@ -362,29 +418,49 @@ try {
     const scrollWidth375Drawer = await mobilePage.evaluate(() => document.documentElement.scrollWidth);
     console.log('375px drawer width check:', { scrollWidth375Drawer });
     assert(scrollWidth375Drawer <= 375, '375px drawer horizontal overflow');
+    await openDisclosure(mobilePage, '#deck-tools');
+    assert(await mobilePage.locator('.tools-body').evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.left >= 0 && rect.right <= innerWidth && rect.bottom <= innerHeight;
+    }), 'Scheme tools fit above the drawer on mobile');
+    await mobilePage.locator('#deck-tools summary').tap();
     const previous = await mobilePage.locator('.deck-item:nth-child(2)').getAttribute('data-page-id');
+    await mobilePage.locator('.deck-item:nth-child(2)').getByTestId('item-actions').tap();
     await mobilePage.locator('.deck-item:nth-child(2) [data-testid="move-up"]').tap();
     assert.equal(await mobilePage.locator('.deck-item:first-child').getAttribute('data-page-id'), previous);
     await mobilePage.screenshot({ path: path.join(output, 'ui-375-drawer.png'), fullPage: false });
     await mobilePage.locator('#panel-close').tap();
   }
 
+  await mobilePage.locator('#recommendation-toggle').tap();
   await mobilePage.locator('[data-recommendation-id="sms-finance-brief"]').tap();
   assert.equal(await mobilePage.locator('#recommendation-title').innerText(), recommendation.title);
   assert(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   await mobilePage.locator('#apply-recommendation').tap();
   assert.equal(await mobilePage.locator('#deck-toggle').getAttribute('aria-expanded'), 'true');
   assert.equal(await mobilePage.getByTestId('deck-count').innerText(), String(recommendation.pages.length));
+  await mobilePage.locator('#panel-close').tap();
+  const mobileDeployment = mobilePage.getByTestId('local-deployment');
+  assert(await mobileDeployment.evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
+  }));
+  await mobileDeployment.tap();
+  assert(await mobileDeployment.isDisabled());
+  const newDeploymentPages = deploymentPages.filter(id => !recommendation.pages.includes(id));
+  assert.equal(await mobilePage.getByTestId('deck-count-toggle').innerText(), String(recommendation.pages.length + newDeploymentPages.length));
 
   await mobileContext.close();
 
   const hostModes = await browser.newPage();
   await hostModes.route('**/api/health', route => route.fulfill({status: 404, body: 'Static host'}));
   await hostModes.goto(base, {waitUntil: 'networkidle'});
+  await openDisclosure(hostModes, '#export-menu');
   await hostModes.waitForSelector('#export-mode[data-mode="print"]');
   assert.equal(await hostModes.locator('#export-pdf').innerText(), '打印 / 另存为 PDF');
   assert(await hostModes.locator('#export-pptx').isHidden());
   await hostModes.goto(pathToFileURL(path.resolve(here, '../index.html')).href);
+  await openDisclosure(hostModes, '#export-menu');
   await hostModes.waitForSelector('#export-mode[data-mode="file"]');
   assert(await hostModes.locator('#export-pdf').isDisabled());
   assert(await hostModes.locator('#catalog-error').isVisible());

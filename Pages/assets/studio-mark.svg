@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <defs>
+    <linearGradient id="sm-blue-top" x1="25.5" y1="5.5" x2="36" y2="21.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#76B6FF"/>
+      <stop offset="1" stop-color="#2E75F5"/>
+    </linearGradient>
+    <linearGradient id="sm-blue-bot" x1="18" y1="24" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4A8FFF"/>
+      <stop offset="1" stop-color="#1D5CE0"/>
+    </linearGradient>
+    <linearGradient id="sm-red" x1="4" y1="24" x2="15.5" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F02D4E"/>
+      <stop offset="1" stop-color="#FF5975"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="8" width="19" height="13.5" rx="3.2" fill="#FFFFFF"/>
+  <rect x="25.5" y="5.5" width="10.5" height="16" rx="3.2" fill="url(#sm-blue-top)"/>
+  <rect x="4" y="24" width="11.5" height="10" rx="3.2" fill="url(#sm-red)"/>
+  <rect x="18" y="24" width="18" height="10" rx="3.2" fill="url(#sm-blue-bot)"/>
+</svg>
