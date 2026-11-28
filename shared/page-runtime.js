@@ -12,6 +12,21 @@
     var label = document.querySelector('.pageno');
     if (label) label.textContent = String(number).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
   }
+  var chapter = Number(params.get('chapter'));
+  if (Number.isInteger(chapter) && chapter > 0 && chapter <= total && total <= 100) {
+    var chapterNumber = String(chapter).padStart(2, '0');
+    document.querySelectorAll('[data-deck-chapter]').forEach(function (label) {
+      label.textContent = label.dataset.deckChapter === 'number' ? chapterNumber : 'PART ' + chapterNumber;
+    });
+  }
+  var fields = new URLSearchParams(location.hash.slice(1));
+  document.querySelectorAll('[data-deck-field]').forEach(function (label) {
+    var value = fields.get(label.dataset.deckField);
+    if (value && value.length <= 60) {
+      label.textContent = value;
+      label.hidden = false;
+    }
+  });
   var result;
   function notify() {
     if (parent !== window && result) parent.postMessage(result, '*');

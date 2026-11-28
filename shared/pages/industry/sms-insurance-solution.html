@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保险 · 平台接入方案</title>
+<!--
+@page-id: sms-insurance-solution
+@title: 保险 · 平台接入方案
+@category: industry
+@tags: 短信, 接入方案, 保险, 保单, 续期, 理赔, 补件, 保全
+@source: 短信行业方案/保险 04
+@industry: 保险
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="保险 · 平台接入方案">
+  <header class="industry-head">
+    <p class="kicker">保险 / 接入方案</p>
+    <h1 class="slide-title">把保单、案件和消息回执关联起来</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">以保险核心业务系统为准更新状态，通知平台接收经确认的收件人和事件，并将发送结果回传。</p>
+  </header>
+  <div class="industry-solution">
+    <ol class="industry-path">
+      <li class="industry-step">
+        <h2>业务触发</h2>
+        <p>承保、续期或理赔系统提交业务标识与已核验的收件人。</p>
+      </li>
+      <li class="industry-step">
+        <h2>模板审核</h2>
+        <p>关联业务状态与模板版本，按分支机构和岗位授权。</p>
+      </li>
+      <li class="industry-step">
+        <h2>服务触达</h2>
+        <p>短信提示办理节点，App 推送引导查看已认证的详情。</p>
+      </li>
+      <li class="industry-step">
+        <h2>回传跟进</h2>
+        <p>记录发送和回执。对失败或待处理事项按业务流程跟进。</p>
+      </li>
+    </ol>
+    <div class="industry-options">
+      <article class="industry-driver">
+        <h2>UMC 短信＋App 推送</h2>
+        <p>适合已有保单和理赔服务入口的机构。可先验证短信提醒和补件完成查询。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>GMP 本地部署</h2>
+        <p>适合按分支管理权限、集中查询消息结果并有独立环境要求的机构。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>数据与回执</h2>
+    <p>保单和理赔详情保留在业务系统。通信过程跟踪事件标识、渠道、时间和状态，便于核查同一案件。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联《业务介绍》P13–P16、《企业消息推送》</span>
+  </footer>
+  <span class="pageno">04 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

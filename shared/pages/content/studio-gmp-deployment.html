@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GMP 本地化部署 · 接入架构与运维</title>
+<!--
+@page-id: studio-gmp-deployment
+@title: GMP 本地化部署 · 接入架构与运维
+@category: content
+@tags: GMP, 本地化部署, 私有化部署, 系统集成, 多渠道, 权限, 监控, 状态回执
+@source: GMP/s6、s23–s24
+@industry: 企业通信
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="../briefing.css">
+</head>
+<body>
+<section class="slide briefing-slide" aria-label="GMP 本地化部署 · 接入架构与运维">
+  <header class="briefing-head">
+    <p class="kicker">GMP 本地化部署 / 接入与运维</p>
+    <h1 class="slide-title">业务系统统一接入，消息管理部署在客户环境</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="briefing-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="briefing-intro">在客户指定环境部署 GMP 应用及数据组件，按网络边界连接已开通的消息渠道。</p>
+  </header>
+  <div class="briefing-content with-note">
+    <div class="briefing-grid">
+      <article class="briefing-card">
+        <h2>业务系统接入</h2>
+        <p>按既有系统选用 HTTP、CMPP 或文件接入。联调时约定业务标识、模板变量、状态报告和异常码。</p>
+      </article>
+      <article class="briefing-card">
+        <h2>组织账号与审核</h2>
+        <p>按部门、区域和角色配置账号、模板及审核规则。用业务账号验证发送、查询与报表权限。</p>
+      </article>
+      <article class="briefing-card">
+        <h2>渠道管理与状态回传</h2>
+        <p>统一接入短信、彩信及按需配置的微信或邮件渠道。按接口回传发送状态与上行消息，便于业务系统核对。</p>
+      </article>
+      <article class="briefing-card">
+        <h2>监控、告警与排查</h2>
+        <p>监测业务、应用和服务器。通过告警规则、系统日志及发送明细，定位通道异常和失败原因。</p>
+      </article>
+    </div>
+    <aside class="briefing-note">
+      <h2>部署联调</h2>
+      <p>双方确认网络区划、通道出口与环境配置，演练权限隔离、回执对账、故障告警及恢复流程。</p>
+    </aside>
+  </div>
+  <footer class="briefing-foot">
+    <p>资料来源　微网通联《GMP 本地化部署消息平台》P06、P23–P24</p>
+    <span class="pageno"></span>
+  </footer>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

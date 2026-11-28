@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保险 · 实施与验收</title>
+<!--
+@page-id: sms-insurance-delivery
+@title: 保险 · 实施与验收
+@category: industry
+@tags: 短信, 试点验收, 保险, 保单, 续期, 理赔, 补件, 保全
+@source: 短信行业方案/保险 05
+@industry: 保险
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="保险 · 实施与验收">
+  <header class="industry-head">
+    <p class="kicker">保险 / 试点验收</p>
+    <h1 class="slide-title">从理赔补件试点，验证通知正确性和客户下一步</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">选择一个险种、一组经授权的试点对象，覆盖保单状态变化、补件完成、收件人变更与发送失败。</p>
+  </header>
+  <div class="industry-delivery">
+    <ol class="industry-stages" aria-label="试点步骤">
+      <li><span>01</span><p>梳理案件状态与模板</p></li>
+      <li><span>02</span><p>联调收件人、签名与回执</p></li>
+      <li><span>03</span><p>跑通试点并演练重复提交</p></li>
+      <li><span>04</span><p>移交查询与客服跟进流程</p></li>
+    </ol>
+    <table class="industry-criteria" aria-label="验收指标与记录">
+      <thead>
+        <tr><th scope="col">验收项目</th><th scope="col">怎么验证</th><th scope="col">核查材料</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">案件与通知一致</th>
+          <td>抽检收件人、案件标识和触发状态。报表能追踪到通知对应的案件。</td>
+          <td>案件对照与授权抽样记录</td>
+        </tr>
+        <tr>
+          <th scope="row">过时提醒处理</th>
+          <td>模拟已补件和重复事件，检查待发送任务能随当前状态更新及去重。</td>
+          <td>任务日志和异常用例记录</td>
+        </tr>
+        <tr>
+          <th scope="row">补件完成情况</th>
+          <td>试点补件完成率按观察窗口内完成补件的案件数除以同批待补件案件数计算。</td>
+          <td>案件状态报表和时间范围</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="industry-summary">
+    <h2>试点交付物</h2>
+    <p>业务状态表、受控模板、回执对账、客服跟进说明及验收记录。双方确认观察窗口和指标口径。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联企业短信实施计划、中国人寿寿险理赔服务流程</span>
+  </footer>
+  <span class="pageno">05 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

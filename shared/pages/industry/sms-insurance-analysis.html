@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保险 · 短信需求分析</title>
+<!--
+@page-id: sms-insurance-analysis
+@title: 保险 · 短信需求分析
+@category: industry
+@tags: 短信, 行业分析, 保险, 保单, 续期, 理赔, 补件, 保全
+@source: 短信行业方案/保险 01
+@industry: 保险
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="保险 · 短信需求分析">
+  <header class="industry-head">
+    <p class="kicker">保险 / 需求分析</p>
+    <h1 class="slide-title">让客户及时知道保单和理赔的下一步</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">承保、续期、理赔分别由不同系统产生状态。短信可提示客户办理，业务详情由官方服务入口提供。</p>
+  </header>
+  <div class="industry-analysis">
+    <article class="industry-metric">
+      <p class="metric-period">面向保险客户服务</p>
+      <p class="metric-value metric-value-text">状态变化</p>
+      <h2 class="metric-name">从业务状态触发通知</h2>
+      <p class="metric-caption">围绕保单和理赔案件维护收件人、触发条件和可核实的办理入口。</p>
+    </article>
+    <div class="industry-drivers">
+      <article class="industry-driver">
+        <h2>签发与保全</h2>
+        <p>承保完成或保单服务申请状态更新后，提示客户核对电子保单和办理结果。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>续期与扣款</h2>
+        <p>由续期系统决定发送窗口和对象。保费已缴时及时取消排队中的旧提醒。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>理赔与补件</h2>
+        <p>从受理、补件到结果可查，按案件最新状态发送，方便客户及时处理。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>试点优先</h2>
+    <p>先做理赔补件一条链路，同时核对案件、发送记录和客户完成补件的时间。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://www.cpic.com.cn/c/2021-05-31/1679330.shtml" target="_blank" rel="noopener noreferrer">中国太保续期通知说明</a>
+    <a href="https://www.chinalife.com.cn/chinalife/personal-service/life-insurance/claim-settlement-service/" target="_blank" rel="noopener noreferrer">中国人寿寿险理赔服务流程</a>
+  </footer>
+  <span class="pageno">01 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

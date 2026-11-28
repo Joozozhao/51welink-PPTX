@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>保险 · 通知场景</title>
+<!--
+@page-id: sms-insurance-scenes
+@title: 保险 · 通知场景
+@category: industry
+@tags: 短信, 行业场景, 保险, 保单, 续期, 理赔, 补件, 保全
+@source: 短信行业方案/保险 02
+@industry: 保险
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="保险 · 通知场景">
+  <header class="industry-head">
+    <p class="kicker">保险 / 典型场景</p>
+    <h1 class="slide-title">短信提示进度，客户在官方入口办理</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">发送对象按保单或案件的授权关系核验。保单详情、证件资料和理赔信息在认证后查看。</p>
+  </header>
+  <div class="industry-flow industry-flow-four">
+    <article class="industry-step">
+      <h2>保单可查</h2>
+      <p class="industry-trigger">触发｜承保完成，电子保单可查。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【保险服务示例】您有一份保单可查询，请登录官方 App 核对保障信息和电子保单。</p>
+      </div>
+    </article>
+    <article class="industry-step">
+      <h2>续期提醒</h2>
+      <p class="industry-trigger">触发｜进入续期窗口，保单待缴费。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【保险服务示例】您有一份保单进入续期缴费期，请登录官方服务查询应缴信息及扣款安排。</p>
+      </div>
+    </article>
+    <article class="industry-step">
+      <h2>理赔待补件</h2>
+      <p class="industry-trigger">触发｜审核人员发布补件要求。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【保险服务示例】您的理赔申请需要补充材料，请登录官方理赔入口查看清单并提交。</p>
+      </div>
+    </article>
+    <article class="industry-step">
+      <h2>结果可查询</h2>
+      <p class="industry-trigger">触发｜理赔审核结论已发布。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【保险服务示例】您的理赔办理进度已更新，请登录官方理赔入口查看结果。</p>
+      </div>
+    </article>
+  </div>
+  <aside class="industry-summary">
+    <h2>发送规则</h2>
+    <p>同一案件状态以最新版本为准。已补件、已缴费或联系方式变更时，重新核对待发送任务。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://www.cpic.com.cn/c/2021-05-31/1679330.shtml" target="_blank" rel="noopener noreferrer">中国太保续期通知说明</a>
+    <a href="https://www.chinalife.com.cn/chinalife/personal-service/life-insurance/claim-settlement-service/" target="_blank" rel="noopener noreferrer">中国人寿寿险理赔服务流程</a>
+  </footer>
+  <span class="pageno">02 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>
