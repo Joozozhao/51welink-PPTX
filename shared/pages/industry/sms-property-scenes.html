@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>物业园区 · 通知场景</title>
+<!--
+@page-id: sms-property-scenes
+@title: 物业园区 · 通知场景
+@category: industry
+@tags: 短信, 通知示例, 物业, 园区, 派单, 办结, 访客, 账单
+@source: 短信行业方案/物业园区 02
+@industry: 物业园区
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="物业园区 · 通知场景">
+  <header class="industry-head">
+    <p class="kicker">物业园区 / 典型场景</p>
+    <h1 class="slide-title">一条通知讲清发生了什么、该找谁、去哪操作</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">物业系统按项目和角色识别接收人。短信给出必要信息，工单、访客和账单详情由官方入口承接。</p>
+  </header>
+  <div class="industry-flow industry-flow-four">
+    <article class="industry-step">
+      <h2>报修派单</h2>
+      <p class="industry-trigger">触发｜物业系统派单给当班工程人员。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【园区服务示例】您有一条新的报修工单，请在物业工作台查看位置并确认接单。</p>
+      </div>
+    </article>
+    <article class="industry-step">
+      <h2>结果反馈</h2>
+      <p class="industry-trigger">触发｜处理结果审核通过，工单办结。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【园区服务示例】您的报修已处理，请在物业小程序查看处理结果或提交反馈。</p>
+      </div>
+    </article>
+    <article class="industry-step">
+      <h2>访客确认</h2>
+      <p class="industry-trigger">触发｜受访人同意来访，预约生效。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【园区服务示例】您的来访预约已确认，请在访客小程序核对到访时间及通行入口。</p>
+      </div>
+    </article>
+    <article class="industry-step">
+      <h2>账单提醒</h2>
+      <p class="industry-trigger">触发｜账单待支付，进入约定提醒时点。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【园区服务示例】您的物业账单即将到期，请通过物业小程序核对账单及缴费状态。</p>
+      </div>
+    </article>
+  </div>
+  <aside class="industry-summary">
+    <h2>异常处理</h2>
+    <p>未接单工单按值班表升级。访客取消或账单已结清时，撤销尚未下发的旧提醒。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="场景参考">
+    <span>场景参考</span>
+    <a href="https://jncc.jinan.gov.cn/col40602/art/2024/art_40602_4783147.html" target="_blank" rel="noopener noreferrer">济南市住建局「码上办」通知</a>
+  </footer>
+  <span class="pageno">02 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

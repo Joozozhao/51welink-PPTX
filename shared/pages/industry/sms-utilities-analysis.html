@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公用事业 · 短信需求分析</title>
+<!--
+@page-id: sms-utilities-analysis
+@title: 公用事业 · 短信需求分析
+@category: industry
+@tags: 短信, 行业分析, 水务, 供水, 水费, 停水, 户号
+@source: 短信行业研究/公用事业 01
+@industry: 公用事业
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="公用事业 · 短信需求分析">
+  <header class="industry-head">
+    <p class="kicker">公用事业 / 行业分析</p>
+    <h1 class="slide-title">供水短信由账单和管网事件触发</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">日常缴费按户号触达，检修告知则要根据影响范围匹配住户、企业和物业联系人。</p>
+  </header>
+  <div class="industry-analysis">
+    <article class="industry-metric">
+      <p class="metric-period">重庆开州城区供水 · 2026 年公示</p>
+      <p class="metric-value">24 <span class="metric-unit">小时</span></p>
+      <h2 class="metric-name">计划停水提前通知的时间</h2>
+      <p class="metric-caption">当地以短信、微信服务号和小区公示栏发布计划停水信息。</p>
+    </article>
+    <div class="industry-drivers">
+      <article class="industry-driver">
+        <h2>出账与欠费</h2>
+        <p>账单生成后通知缴费，催缴前核对欠费状态，避免向已缴清的用户重复发送。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>计划检修</h2>
+        <p>以工单位置和影响区域筛选通知对象，明确停水时段与查询入口。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>抢修与恢复</h2>
+        <p>抢修进展和恢复时间更新时，按同一事件更新通知，让用户掌握最新情况。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>接入重点</h2>
+    <p>用出账户数、未缴户数和检修影响户数估算任务量。批量停水通知同时考虑物业转告。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="资料来源">
+    <span>资料来源</span>
+    <a href="https://www.cqkz.gov.cn/kz/fzhggwyh_7401812/zwgk_72016/zfxxgkml/jczwgk/szfwly/csgsczpsywscl/202603/t20260304_15489028.html" target="_blank" rel="noopener noreferrer">重庆市开州区 2026 年城区供水信息公示</a>
+    <a href="https://credit.hangzhou.gov.cn/art/2025/6/17/art_1229634862_39413.html" target="_blank" rel="noopener noreferrer">杭州市水务集团 · 水费短信提醒与线上缴费</a>
+  </footer>
+  <span class="pageno">01 / 03</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

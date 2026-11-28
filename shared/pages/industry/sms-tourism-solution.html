@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>酒店文旅 · 平台接入方案</title>
+<!--
+@page-id: sms-tourism-solution
+@title: 酒店文旅 · 平台接入方案
+@category: industry
+@tags: 酒店, 景区, 接入方案, PMS, CRS, 票务, UMC, 三网短信, 富媒体
+@source: 短信行业方案/酒店文旅 04
+@industry: 酒店文旅
+@updated: 2026-11-28
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="酒店文旅 · 平台接入方案">
+  <header class="industry-head">
+    <p class="kicker">酒店文旅 / 接入方案</p>
+    <h1 class="slide-title">酒店预订与景区票务按最新订单触发通知</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">对接酒店管理系统（PMS）、中央预订系统（CRS）或景区票务，以订单版本控制发送时机和对象。</p>
+  </header>
+  <div class="industry-solution">
+    <ol class="industry-path" aria-label="酒店文旅接入流程">
+      <li class="industry-step">
+        <h2>获取订单事件</h2>
+        <p>取用订单编号、门店或景区、到访时段和当前状态。</p>
+      </li>
+      <li class="industry-step">
+        <h2>校验触发规则</h2>
+        <p>按时段筛选受影响订单，检查最新版本和可用联系方式。</p>
+      </li>
+      <li class="industry-step">
+        <h2>按需选择渠道</h2>
+        <p>UMC 三网短信承接关键通知，App 推送提供原订单入口。</p>
+      </li>
+      <li class="industry-step">
+        <h2>更新客服待办</h2>
+        <p>按订单记录发送状态和退改动作，必要时配置语音或人工跟进。</p>
+      </li>
+    </ol>
+    <div class="industry-options">
+      <article class="industry-driver">
+        <h2>预订与变更优先用短信</h2>
+        <p>签名、模板与门店对应。通知带原订单指引，客服按发送明细排查。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>用富媒体承载到店指引</h2>
+        <p>在授权和终端适配条件下试点图文指引。复杂变更由客服通过原订单跟进。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>酒店行业经验</h2>
+    <p>微网通联酒店方案列示华住、如家、东呈等代表客户，可按集团和门店组织对接与分批上线。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联《酒店行业云通信解决方案》系统对接与酒店行业客户</span>
+  </footer>
+  <span class="pageno">04 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>
