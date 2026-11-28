@@ -1,10 +1,27 @@
+# 系统文件
 .DS_Store
-node_modules/
+
+# 依赖
+node_modules
+
+# 私有工具与隐藏目录
 _tools/
 _GMP_Case/
+
+# 发布产物
 pptx.zip
+
+# 构建中间产物（截图、生成文件）
+*/build/shots/
+*/build/shots-pdf/
+*/build/checkshots/
+*/build/generated/
 UMC/build/generated/
 Pages/build/generated/
 Pages/tests/output/
-
 Pages/tests/__pycache__/
+
+# 临时文件
+*.tmp
+*.log
+*.fetch
