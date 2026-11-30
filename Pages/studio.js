@@ -38,7 +38,7 @@
     'deck-title', 'autosave-status', 'storage-warning', 'deck-empty', 'deck-list', 'deck-count', 'deck-hint',
     'deck-undo', 'insert-tools', 'deck-insert', 'deck-issue', 'deck-tools',
     'placement-guide', 'placement-label', 'placement-cancel',
-    'deck-fields', 'deck-cover-thumb', 'deck-cover-label',
+    'deck-fields',
     'export-menu', 'export-toggle', 'export-label', 'export-help',
     'export-pdf', 'export-pptx', 'print-fallback', 'export-mode', 'preview-deck',
     'export-json', 'import-json', 'import-json-input', 'clear-deck',
@@ -92,6 +92,13 @@
     var d = iso ? new Date(iso) : new Date();
     if (isNaN(d.getTime())) return '';
     return d.toLocaleString('zh-CN', { hour12: false });
+  }
+
+  function todayDateStr() {
+    var d = new Date();
+    return String(d.getFullYear()) + '-' +
+      String(d.getMonth() + 1).padStart(2, '0') + '-' +
+      String(d.getDate()).padStart(2, '0');
   }
 
   function announce(msg) {
@@ -183,7 +190,14 @@
   }
   function loadDraft() {
     var d = lsGet(LS_DRAFT);
-    if (d && Array.isArray(d.pages)) state.deck = storedDeck(d);
+    if (d && Array.isArray(d.pages)) {
+      state.deck = storedDeck(d);
+      if (!state.deck.fields.date && (!d.fields || d.fields.date === undefined)) {
+        state.deck.fields.date = todayDateStr();
+      }
+    } else {
+      state.deck.fields.date = todayDateStr();
+    }
   }
 
   function storedDeck(value) {
@@ -351,6 +365,10 @@
       if (!group.id || !group.title || !Array.isArray(group.pages) || !group.pages.length || group.pages.length > MAX_PAGES) {
         throw new Error('卡片组配置不正确');
       }
+      var legacyCount = group.legacyPageCount;
+      if (legacyCount !== undefined && (!Number.isInteger(legacyCount) || legacyCount < 2 || legacyCount >= group.pages.length)) {
+        throw new Error('卡片组旧版页数不正确：' + group.id);
+      }
       group.pages.forEach(function (id) {
         if (!state.pageById.has(id) || state.groupByPageId.has(id)) {
           throw new Error('卡片组引用了缺失或重复的页面：' + id);
@@ -446,13 +464,13 @@
     return deploymentAvailable() && LOCAL_DEPLOYMENT_PAGES.every(function (id) { return state.deck.pages.includes(id); });
   }
 
-  function withLocalDeployment(pages, preferredIndex) {
+  function withLocalDeployment(pages) {
     var result = pages.slice();
     var index = result.findIndex(function (id) { return LOCAL_DEPLOYMENT_PAGES.includes(id); });
     if (index < 0) {
-      index = preferredIndex ?? result.findIndex(function (id) {
+      index = result.findIndex(function (id) {
         var page = state.pageById.get(id);
-        return id === 'umc-sec-cases' || id === 'corp-sec-clients' ||
+        return id === 'studio-sms-delivery' || id === 'umc-sec-cases' || id === 'corp-sec-clients' ||
           (page && (page.category === 'case' || page.category === 'end'));
       });
     }
@@ -479,7 +497,7 @@
   function addLocalDeployment() {
     var error = deploymentAddError();
     if (error) return;
-    var pages = withLocalDeployment(state.deck.pages, state.insertIndex);
+    var pages = withLocalDeployment(state.deck.pages);
     var count = pages.length - state.deck.pages.length;
     rememberDeck();
     state.deck.pages = pages;
@@ -510,8 +528,7 @@
     var pages = pagesForTemplate(template);
     if (pages.length > MAX_PAGES) return false;
     rememberDeck();
-    restoreDeck({title: template.title, pages: pages.slice(), fields: {project: template.title}});
-    els['deck-fields'].open = false;
+    restoreDeck({title: template.title, pages: pages.slice(), fields: {project: template.title, date: todayDateStr()}});
     els['deck-list'].parentElement.scrollTop = 0;
     var message = '已套用「' + template.title + '」，共 ' + pages.length + ' 页';
     toast(message, {type: 'success'});
@@ -523,13 +540,6 @@
     els['deck-fields'].querySelectorAll('input[data-deck-field]').forEach(function (input) {
       input.value = state.deck.fields[input.dataset.deckField] || '';
     });
-    updateCoverLabel();
-  }
-
-  function updateCoverLabel() {
-    var label = state.deck.fields.project || '封面信息';
-    els['deck-cover-label'].textContent = label;
-    els['deck-cover-label'].title = label;
   }
 
   /* ---------------- 筛选控件 ---------------- */
@@ -568,6 +578,13 @@
       btn.className = 'cat-item';
       btn.dataset.testid = 'filter-category';
       btn.dataset.category = c.id;
+      if (c.id === 'industry') {
+        var star = document.createElement('span');
+        star.className = 'category-star';
+        star.setAttribute('aria-hidden', 'true');
+        star.textContent = '★';
+        btn.appendChild(star);
+      }
       var label = document.createElement('span');
       label.className = 'cat-label';
       label.textContent = c.label || c.id;
@@ -885,6 +902,12 @@
 
   /* ---------------- 组装清单 ---------------- */
 
+  function coverPageWithFields() {
+    return state.deck.pages.map(function (id) { return state.pageById.get(id); }).find(function (p) {
+      return p && Array.isArray(p.fields) && p.fields.length;
+    });
+  }
+
   function updateActionStates() {
     var n = state.deck.pages.length;
     var missing = state.catalog ? state.deck.pages.filter(function (id) { return !state.pageById.has(id); }).length : 0;
@@ -918,22 +941,17 @@
     var deploymentError = deploymentAddError();
     deployment.classList.toggle('is-included', included);
     deployment.disabled = Boolean(deploymentError);
-    deployment.title = deploymentError || '加入 GMP 产品介绍、功能和部署架构';
+    deployment.title = deploymentError || '自动补入业务介绍章节：GMP 产品介绍、功能和部署架构';
     deployment.setAttribute('aria-label', included ? '本地化部署已加入当前方案' : '本地化部署');
     els['local-deployment-mark'].textContent = included ? '✓' : '+';
     if (deploymentChanged && templateById(state.filters.template)) renderGrid();
-    var cover = state.deck.pages.map(function (id) { return state.pageById.get(id); }).find(function (p) {
-      return p && Array.isArray(p.fields) && p.fields.length;
-    });
+    var cover = coverPageWithFields();
     els['deck-fields'].hidden = !cover;
-    var coverThumb = els['deck-cover-thumb'];
-    var coverUrl = cover && pageThumbUrl(cover);
-    if (coverUrl && coverThumb.getAttribute('src') !== coverUrl) {
-      coverThumb.hidden = false;
-      coverThumb.src = coverUrl;
-    } else if (!coverUrl) {
-      coverThumb.hidden = true;
-      coverThumb.removeAttribute('src');
+    if (cover) {
+      els['deck-fields'].querySelectorAll('.field').forEach(function (row) {
+        var input = row.querySelector('input[data-deck-field]');
+        row.hidden = input ? cover.fields.indexOf(input.dataset.deckField) < 0 : false;
+      });
     }
     var issue = els['deck-issue'];
     issue.textContent = missing ? '有 ' + missing + ' 页缺失。替换或跳过后可导出演示。' : '';
@@ -946,11 +964,13 @@
     for (var start = 0; start < pages.length;) {
       var id = pages[start];
       var group = state.groupByPageId.get(id);
-      // Restore groups from their ordered page IDs so old deck JSON stays compatible.
-      if (group && !group.pages.every(function (member, offset) { return pages[start + offset] === member; })) {
-        group = null;
+      var count = 1;
+      if (group) {
+        var firstMismatch = group.pages.findIndex(function (member, offset) { return pages[start + offset] !== member; });
+        if (firstMismatch < 0) count = group.pages.length;
+        else if (group.legacyPageCount && firstMismatch >= group.legacyPageCount) count = group.legacyPageCount;
+        else group = null;
       }
-      var count = group ? group.pages.length : 1;
       entries.push({ id: id, group: group, start: start, count: count });
       start += count;
     }
@@ -983,7 +1003,7 @@
     drag.appendChild(icon('grip-vertical'));
     var members = document.createElement('div');
     members.className = 'deck-members';
-    (group ? group.pages : [id]).forEach(function (memberId, offset) {
+    state.deck.pages.slice(entry.start, entry.start + entry.count).forEach(function (memberId, offset) {
       members.appendChild(buildDeckMember(memberId, entry.start + offset));
     });
 
@@ -1161,10 +1181,15 @@
       toast(error, { type: 'error' });
       return false;
     }
+    var hadCover = Boolean(coverPageWithFields());
     var replacing = state.replaceIndex !== null;
     var index = replacing ? state.replaceIndex : (state.insertIndex ?? state.deck.pages.length);
     rememberDeck();
     state.deck.pages.splice(index, replacing ? 1 : 0, ...(group ? group.pages : [id]));
+    if (!hadCover && coverPageWithFields() && !state.deck.fields.date) {
+      state.deck.fields.date = todayDateStr();
+      syncFields();
+    }
     finishDeckChange();
     var msg = group ? '已加入「' + group.title + '」整组，共 ' + group.pages.length + ' 页' :
       (replacing ? '已替换' : '已加入') + '第 ' + (index + 1) + ' 页：' + pageTitleOf(id);
@@ -1866,11 +1891,7 @@
       if (!field) return;
       if (e.target.value) state.deck.fields[field] = e.target.value;
       else delete state.deck.fields[field];
-      updateCoverLabel();
       saveDraft();
-    });
-    els['deck-cover-thumb'].addEventListener('error', function () {
-      els['deck-cover-thumb'].hidden = true;
     });
     els['deck-undo'].addEventListener('click', undoDeck);
     els['deck-insert'].addEventListener('change', function () {

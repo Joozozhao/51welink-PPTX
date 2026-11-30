@@ -216,12 +216,7 @@
       <div class="storage-warning" id="storage-warning" data-testid="storage-warning" role="alert" hidden>
         浏览器阻止了本地存储。请下载方案 JSON 备份。
       </div>
-      <details class="deck-details" id="deck-fields" hidden>
-        <summary aria-label="编辑封面信息">
-          <img id="deck-cover-thumb" width="72" height="41" alt="" hidden>
-          <span id="deck-cover-label">封面信息</span>
-          <svg class="icon" aria-hidden="true"><use href="./assets/studio-icons.svg#chevron-down"></use></svg>
-        </summary>
+      <section class="deck-fields" id="deck-fields" aria-label="封面信息" hidden>
         <div class="fields-body">
           <label class="field">
             <span class="field-label">客户名称</span>
@@ -236,7 +231,7 @@
             <input type="date" data-deck-field="date">
           </label>
         </div>
-      </details>
+      </section>
       <div class="deck-empty" id="deck-empty" data-testid="deck-empty">
         <p class="deck-empty-title">还没有选择页面</p>
         <p>从页面库加入素材，或从推荐方案开始。</p>

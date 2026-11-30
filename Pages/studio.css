@@ -385,6 +385,8 @@ summary::-webkit-details-marker { display: none; }
 }
 .cat-item:hover { color: var(--blue-dark); background: #f4f7fc; }
 .cat-item.is-active { border-color: var(--blue); color: var(--blue-dark); }
+.cat-item[data-category="industry"] { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.category-star { color: #9a5b00; font-size: 13px; line-height: 1; }
 .active-filters {
   display: flex;
   flex-wrap: wrap;
@@ -721,33 +723,33 @@ summary::-webkit-details-marker { display: none; }
   padding: 14px 16px 28px 18px;
 }
 .panel-body > * { flex: none; }
-.deck-details {
+.deck-fields {
   min-width: 0;
+  padding: 10px 12px;
   border: 1px solid var(--line-strong);
   border-radius: 11px;
   background: #fff;
 }
-.deck-details summary {
-  display: flex;
+.fields-body { display: grid; gap: 7px; }
+.deck-fields .field {
+  grid-template-columns: 56px minmax(0, 1fr);
   align-items: center;
-  gap: 11px;
-  min-height: 50px;
-  padding: 7px 12px;
-  font-size: 14px;
-  font-weight: 700;
+  gap: 8px;
 }
-.deck-details summary:hover { background: #f2f6ff; border-radius: 10px; }
-.deck-details summary img {
-  width: 68px;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 5px;
-  border: 1px solid var(--line);
+.deck-fields .field-label { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.deck-fields .field input {
+  min-height: 34px;
+  padding: 5px 9px;
+  font-size: 13px;
+  background: #f8faff;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
-#deck-cover-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.deck-details[open] summary .icon { transform: rotate(180deg); }
-.fields-body { display: grid; gap: 9px; padding: 1px 13px 13px; }
+.deck-fields .field input:focus {
+  outline: 0;
+  border-color: var(--blue);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--blue-soft);
+}
 .field { display: grid; min-width: 0; gap: 4px; }
 .field-label, .insert-tools label { color: var(--muted); font-size: 12px; font-weight: 650; }
 .field input, .field select, .insert-tools select, .scheme-form input, .preview-actions select {
@@ -1147,7 +1149,8 @@ button.deck-thumb:hover { border-color: var(--blue); transform: scale(1.03); }
   .panel-head h2 { font-size: 18px; gap: 8px; }
   .panel-body { padding: 12px 14px calc(20px + env(safe-area-inset-bottom)); }
   .deck-entry, .deck-member { gap: 7px; }
-  .deck-details { margin-bottom: 2px; }
+  .deck-fields { padding: 10px 11px; }
+  .deck-fields .field input { min-height: 38px; font-size: 16px; }
   .preview-stage { padding: 10px; }
   .preview-stage iframe { width: 100%; }
   .deck-preview-body { padding: 10px; gap: 12px; }

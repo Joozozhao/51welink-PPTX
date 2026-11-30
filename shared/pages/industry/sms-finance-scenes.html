@@ -8,10 +8,10 @@
 @page-id: sms-finance-scenes
 @title: 银行金融 · 典型短信场景
 @category: industry
-@tags: 短信, 行业场景, 金融, 银行, 支付, 账户安全, 交易提醒
+@tags: 短信, 行业场景, 金融, 银行, 支付, 账户安全, 交易提醒, 手机号变更
 @source: 短信行业研究/银行金融 02
 @industry: 银行金融
-@updated: 2026-11-26
+@updated: 2026-11-30
 -->
 <link rel="stylesheet" href="../../design-system.css">
 <link rel="stylesheet" href="./industry.css">
@@ -25,7 +25,7 @@
     <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
     <p class="industry-intro">登录安全、交易结果和还款服务分别使用相应模板，让客户收到短信后知道该做什么。</p>
   </header>
-  <ol class="industry-flow">
+  <ol class="industry-flow industry-flow-four">
     <li class="industry-step">
       <span class="step-number">01</span>
       <h2>账户核验</h2>
@@ -53,6 +53,15 @@
         <p>【示例银行】您尾号 5678 的信用卡将于 11 月 28 日到期，请在手机银行查看账单及应还金额。</p>
       </div>
     </li>
+    <li class="industry-step">
+      <span class="step-number">04</span>
+      <h2>号码变更确认</h2>
+      <p class="industry-trigger">触发｜银行完成服务通知号码变更。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例银行】您的服务通知号码已更新，请在手机银行核对。若有疑问，请联系银行官方客服。</p>
+      </div>
+    </li>
   </ol>
   <aside class="industry-summary">
     <h2>运营关注</h2>
@@ -60,10 +69,10 @@
   </aside>
   <footer class="industry-sources" aria-label="资料来源">
     <span>资料来源</span>
-    <a href="https://www.icbc.com.cn/page/721852459072126999.html" target="_blank" rel="noopener noreferrer">工银信使余额变动提醒</a>
+    <a href="https://www.psbc.com/cn/grfw/grdzyx/cxdxfw/cjwd/" target="_blank" rel="noopener noreferrer">邮储银行储蓄短信服务常见问题</a>
     <a href="https://cloud.tencent.com/document/product/382/43070" target="_blank" rel="noopener noreferrer">腾讯云短信验证码使用场景</a>
   </footer>
-  <span class="pageno">02 / 02</span>
+  <span class="pageno">02 / 05</span>
 </section>
 <script src="../../page-runtime.js"></script>
 </body>

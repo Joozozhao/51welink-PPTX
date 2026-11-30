@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>银行金融 · 平台接入方案</title>
+<!--
+@page-id: sms-finance-solution
+@title: 银行金融 · 平台接入方案
+@category: industry
+@tags: 银行金融, 平台接入, 交易通知, 账单, 回执对账, UMC, GMP
+@source: 短信行业方案/银行金融 04
+@industry: 银行金融
+@updated: 2026-11-30
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="银行金融 · 平台接入方案">
+  <header class="industry-head">
+    <p class="kicker">银行金融 / 接入方案</p>
+    <h1 class="slide-title">从银行业务事件追踪到三网短信回执</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">由银行侧确认事件、接收对象和发送时机。客户在手机银行核对交易或账单详情。</p>
+  </header>
+  <div class="industry-solution">
+    <ol class="industry-path" aria-label="银行金融接入流程">
+      <li class="industry-step">
+        <h2>采集业务事件</h2>
+        <p>接收核心账务、信用卡或风控系统的事件，并关联交易或账单标识。</p>
+      </li>
+      <li class="industry-step">
+        <h2>校验发送条件</h2>
+        <p>读取当前绑定号码、适用服务规则和模板版本，检查重复事件。</p>
+      </li>
+      <li class="industry-step">
+        <h2>发送审批后的消息</h2>
+        <p>UMC 接入三网短信。有行内部署要求时，可结合 GMP 进行评估。</p>
+      </li>
+      <li class="industry-step">
+        <h2>回传状态和异常</h2>
+        <p>以消息 ID 关联发送状态和回执，供银行对账与客服核查。</p>
+      </li>
+    </ol>
+    <div class="industry-options">
+      <article class="industry-driver">
+        <h2>验证与通知分流</h2>
+        <p>验证码、动账、账单分别配置模板、有效期和发送优先级。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>字段与权限</h2>
+        <p>按场景限制外发字段，客服查看脱敏记录，异常查询保留操作记录。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>微网通联交付</h2>
+    <p>联合梳理业务事件、签名和模板，完成三网试发、回执对账及失败场景演练。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联《业务介绍》企业短信、UMC 平台及 GMP 消息中台</span>
+  </footer>
+  <span class="pageno">04 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

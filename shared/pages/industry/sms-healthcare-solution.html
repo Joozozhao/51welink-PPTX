@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>医疗健康 · 平台接入方案</title>
+<!--
+@page-id: sms-healthcare-solution
+@title: 医疗健康 · 平台接入方案
+@category: industry
+@tags: 医疗健康, 平台接入, HIS, LIS, RIS, 排班, GMP, 最小字段
+@source: 短信行业方案/医疗健康 04
+@industry: 医疗健康
+@updated: 2026-11-30
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="医疗健康 · 平台接入方案">
+  <header class="industry-head">
+    <p class="kicker">医疗健康 / 接入方案</p>
+    <h1 class="slide-title">院内系统触发通知，患者在官方入口查详情</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">把预约、报告发布和消息回执串起来，让服务台按业务事件追查通知情况。</p>
+  </header>
+  <div class="industry-solution">
+    <ol class="industry-path" aria-label="医疗健康接入流程">
+      <li class="industry-step">
+        <h2>接入院内事件</h2>
+        <p>对接挂号、排班及检验影像系统，获取预约变更和报告发布事件。</p>
+      </li>
+      <li class="industry-step">
+        <h2>核验对象和时点</h2>
+        <p>核对通知联系人、最新预约状态和模板。预约取消后停止待发提醒。</p>
+      </li>
+      <li class="industry-step">
+        <h2>按院方规则发送</h2>
+        <p>GMP 管理业务接入与模板。短信提醒患者回到院方 App 或公众号查询。</p>
+      </li>
+      <li class="industry-step">
+        <h2>回执交接服务台</h2>
+        <p>按预约、报告或消息标识查询回执，必要时交由人工服务处理。</p>
+      </li>
+    </ol>
+    <div class="industry-options">
+      <article class="industry-driver">
+        <h2>患者信息保护</h2>
+        <p>限定通知必需字段，短信只写服务状态和官方查询入口。按岗位控制消息记录访问。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>报告修订与临床处置</h2>
+        <p>以院方确认的最终发布状态触发提醒。危急值继续按院内临床通知流程处理。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>微网通联交付</h2>
+    <p>可按院方环境评估 GMP 部署。联合完成 HIS 等系统联调、三网试发和回执样本核对。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联《GMP 本地化部署消息平台》《GMP 医院行业方案》</span>
+  </footer>
+  <span class="pageno">04 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

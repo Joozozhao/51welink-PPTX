@@ -2,7 +2,8 @@
   {
     "id": "sms-finance",
     "title": "银行金融",
-    "pages": ["sms-finance-analysis", "sms-finance-scenes"]
+    "pages": ["sms-finance-analysis", "sms-finance-scenes", "sms-finance-case", "sms-finance-solution", "sms-finance-delivery"],
+    "legacyPageCount": 2
   },
   {
     "id": "sms-retail",
@@ -12,7 +13,8 @@
   {
     "id": "sms-logistics",
     "title": "快递物流",
-    "pages": ["sms-logistics-analysis", "sms-logistics-scenes"]
+    "pages": ["sms-logistics-analysis", "sms-logistics-scenes", "sms-logistics-case", "sms-logistics-solution", "sms-logistics-delivery"],
+    "legacyPageCount": 2
   },
   {
     "id": "sms-internet",
@@ -22,7 +24,8 @@
   {
     "id": "sms-healthcare",
     "title": "医疗健康",
-    "pages": ["sms-healthcare-analysis", "sms-healthcare-scenes"]
+    "pages": ["sms-healthcare-analysis", "sms-healthcare-scenes", "sms-healthcare-case", "sms-healthcare-solution", "sms-healthcare-delivery"],
+    "legacyPageCount": 2
   },
   {
     "id": "sms-government",

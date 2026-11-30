@@ -8,10 +8,10 @@
 @page-id: sms-logistics-scenes
 @title: 快递物流 · 典型短信场景
 @category: industry
-@tags: 短信, 行业场景, 快递, 物流, 派送, 取件码, 异常件
+@tags: 短信, 行业场景, 快递, 物流, 派送, 取件码, 异常件, 运输延误
 @source: 短信行业研究/快递物流 02
 @industry: 快递物流
-@updated: 2026-11-26
+@updated: 2026-11-30
 -->
 <link rel="stylesheet" href="../../design-system.css">
 <link rel="stylesheet" href="./industry.css">
@@ -20,12 +20,12 @@
 <section class="slide industry-slide" aria-label="快递物流 · 典型短信场景">
   <header class="industry-head">
     <p class="kicker">快递物流 / 行业场景</p>
-    <h1 class="slide-title">按运单状态提醒派送、取件和改约</h1>
+    <h1 class="slide-title">派送、取件与异常通知都跟随运单状态</h1>
     <div class="title-bar" aria-hidden="true"></div>
     <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
     <p class="industry-intro">系统根据运单状态选择对应通知。短信提供收件人下一步需要的信息。</p>
   </header>
-  <ol class="industry-flow">
+  <ol class="industry-flow industry-flow-four">
     <li class="industry-step">
       <span class="step-number">01</span>
       <h2>开始派送</h2>
@@ -53,6 +53,15 @@
         <p>【示例快递】您的尾号 3812 快件暂未送达，请在官方 App 查询原因并预约派送。</p>
       </div>
     </li>
+    <li class="industry-step">
+      <span class="step-number">04</span>
+      <h2>运输延误</h2>
+      <p class="industry-trigger">触发｜系统确认运单将超出原预计送达时段。</p>
+      <div class="sms-example">
+        <span class="sms-example-label">短信示例</span>
+        <p>【示例快递】您的尾号 3812 快件预计延迟送达，请在官方 App 查看最新安排。</p>
+      </div>
+    </li>
   </ol>
   <aside class="industry-summary">
     <h2>运营关注</h2>
@@ -63,7 +72,7 @@
     <a href="https://yn.spb.gov.cn/ynsyzglj/c105081/c105084/202411/3d825c40d791465793f06b5006d2c9df.shtml" target="_blank" rel="noopener noreferrer">邮政管理局末端取件通知案例</a>
     <a href="https://help.aliyun.com/zh/sms/product-overview/what-is-alibaba-cloud-sms" target="_blank" rel="noopener noreferrer">阿里云短信服务应用场景</a>
   </footer>
-  <span class="pageno">02 / 02</span>
+  <span class="pageno">02 / 05</span>
 </section>
 <script src="../../page-runtime.js"></script>
 </body>

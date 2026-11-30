@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快递物流 · 试点实施与验收</title>
+<!--
+@page-id: sms-logistics-delivery
+@title: 快递物流 · 试点实施与验收
+@category: industry
+@tags: 快递物流, 试点验收, 网点, 签收, 投递选择, 回执, 高峰
+@source: 短信行业方案/快递物流 05
+@industry: 快递物流
+@updated: 2026-11-30
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="快递物流 · 试点实施与验收">
+  <header class="industry-head">
+    <p class="kicker">快递物流 / 试点验收</p>
+    <h1 class="slide-title">用一个站点验证到站、改约和签收通知</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">先选定一个城区和一组网点，混合测试上门及柜站投递，再按节假日场景演练区域峰值。</p>
+  </header>
+  <div class="industry-delivery">
+    <ol class="industry-stages" aria-label="试点步骤">
+      <li><span>01</span><p>确定网点和运单状态</p></li>
+      <li><span>02</span><p>联调柜站信息和模板</p></li>
+      <li><span>03</span><p>三网试发与高峰演练</p></li>
+      <li><span>04</span><p>记录异常与客服交接</p></li>
+    </ol>
+    <table class="industry-criteria" aria-label="验收指标与记录">
+      <thead>
+        <tr><th scope="col">验收项目</th><th scope="col">怎么验证</th><th scope="col">核查材料</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">通知与投递一致</th>
+          <td>抽查上门、入柜和到站运单，核对用户选择、投递位置、网点信息和发送记录。</td>
+          <td>运单轨迹和抽查清单</td>
+        </tr>
+        <tr>
+          <th scope="row">改约与重复事件</th>
+          <td>模拟改约、重复扫描和签收。检查新信息生效后旧通知是否被撤销。</td>
+          <td>状态流水及发送日志</td>
+        </tr>
+        <tr>
+          <th scope="row">峰值及失败回查</th>
+          <td>模拟站点集中入库，记录排队时延和未回执数量，确认异常运单的接手人。</td>
+          <td>压测记录和三网回执</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <aside class="industry-summary">
+    <h2>试点交付物</h2>
+    <p>运单状态与模板映射、三网回执样本、异常升级表及网点上线清单。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联企业短信实施计划与运维保障</span>
+  </footer>
+  <span class="pageno">05 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>

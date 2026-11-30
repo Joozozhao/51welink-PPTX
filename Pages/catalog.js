@@ -80,7 +80,7 @@ window.PAGES_CATALOG = {
         "项目名称"
       ],
       "industry": "通用",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "fields": [
         "customer",
         "project",
@@ -553,7 +553,7 @@ window.PAGES_CATALOG = {
         "交易提醒"
       ],
       "industry": "银行金融",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "file": "../shared/pages/industry/sms-finance-analysis.html",
       "thumbnail": "../shared/pages/industry/sms-finance-analysis.png"
     },
@@ -572,12 +572,78 @@ window.PAGES_CATALOG = {
         "银行",
         "支付",
         "账户安全",
-        "交易提醒"
+        "交易提醒",
+        "手机号变更"
       ],
       "industry": "银行金融",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "file": "../shared/pages/industry/sms-finance-scenes.html",
       "thumbnail": "../shared/pages/industry/sms-finance-scenes.png"
+    },
+    {
+      "id": "sms-finance-case",
+      "title": "银行金融 · 公开应用案例",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "银行金融 03"
+      },
+      "tags": [
+        "银行金融",
+        "公开案例",
+        "信用卡",
+        "还款通知",
+        "账户变动",
+        "绑定手机号"
+      ],
+      "industry": "银行金融",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-finance-case.html",
+      "thumbnail": "../shared/pages/industry/sms-finance-case.png"
+    },
+    {
+      "id": "sms-finance-solution",
+      "title": "银行金融 · 平台接入方案",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "银行金融 04"
+      },
+      "tags": [
+        "银行金融",
+        "平台接入",
+        "交易通知",
+        "账单",
+        "回执对账",
+        "UMC",
+        "GMP"
+      ],
+      "industry": "银行金融",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-finance-solution.html",
+      "thumbnail": "../shared/pages/industry/sms-finance-solution.png"
+    },
+    {
+      "id": "sms-finance-delivery",
+      "title": "银行金融 · 试点实施与验收",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "银行金融 05"
+      },
+      "tags": [
+        "银行金融",
+        "试点验收",
+        "三网试发",
+        "换绑",
+        "重放",
+        "回执",
+        "脱敏"
+      ],
+      "industry": "银行金融",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-finance-delivery.html",
+      "thumbnail": "../shared/pages/industry/sms-finance-delivery.png"
     },
     {
       "id": "sms-retail-analysis",
@@ -641,7 +707,7 @@ window.PAGES_CATALOG = {
         "异常件"
       ],
       "industry": "快递物流",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "file": "../shared/pages/industry/sms-logistics-analysis.html",
       "thumbnail": "../shared/pages/industry/sms-logistics-analysis.png"
     },
@@ -660,12 +726,79 @@ window.PAGES_CATALOG = {
         "物流",
         "派送",
         "取件码",
-        "异常件"
+        "异常件",
+        "运输延误"
       ],
       "industry": "快递物流",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "file": "../shared/pages/industry/sms-logistics-scenes.html",
       "thumbnail": "../shared/pages/industry/sms-logistics-scenes.png"
+    },
+    {
+      "id": "sms-logistics-case",
+      "title": "快递物流 · 公开应用案例",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "快递物流 03"
+      },
+      "tags": [
+        "快递物流",
+        "公开案例",
+        "末端投递",
+        "短信取件",
+        "运单",
+        "网点",
+        "用户同意"
+      ],
+      "industry": "快递物流",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-logistics-case.html",
+      "thumbnail": "../shared/pages/industry/sms-logistics-case.png"
+    },
+    {
+      "id": "sms-logistics-solution",
+      "title": "快递物流 · 平台接入方案",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "快递物流 04"
+      },
+      "tags": [
+        "快递物流",
+        "平台接入",
+        "运单",
+        "短信",
+        "App 推送",
+        "柜站",
+        "三网"
+      ],
+      "industry": "快递物流",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-logistics-solution.html",
+      "thumbnail": "../shared/pages/industry/sms-logistics-solution.png"
+    },
+    {
+      "id": "sms-logistics-delivery",
+      "title": "快递物流 · 试点实施与验收",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "快递物流 05"
+      },
+      "tags": [
+        "快递物流",
+        "试点验收",
+        "网点",
+        "签收",
+        "投递选择",
+        "回执",
+        "高峰"
+      ],
+      "industry": "快递物流",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-logistics-delivery.html",
+      "thumbnail": "../shared/pages/industry/sms-logistics-delivery.png"
     },
     {
       "id": "sms-internet-analysis",
@@ -729,7 +862,7 @@ window.PAGES_CATALOG = {
         "报告查询"
       ],
       "industry": "医疗健康",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "file": "../shared/pages/industry/sms-healthcare-analysis.html",
       "thumbnail": "../shared/pages/industry/sms-healthcare-analysis.png"
     },
@@ -748,12 +881,79 @@ window.PAGES_CATALOG = {
         "医院",
         "预约",
         "就诊提醒",
-        "报告查询"
+        "报告查询",
+        "停诊改约"
       ],
       "industry": "医疗健康",
-      "updatedAt": "2026-11-26",
+      "updatedAt": "2026-11-30",
       "file": "../shared/pages/industry/sms-healthcare-scenes.html",
       "thumbnail": "../shared/pages/industry/sms-healthcare-scenes.png"
+    },
+    {
+      "id": "sms-healthcare-case",
+      "title": "医疗健康 · 公开应用案例",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "医疗健康 03"
+      },
+      "tags": [
+        "医疗健康",
+        "公开案例",
+        "候补挂号",
+        "检验检查",
+        "报告可查",
+        "院内服务"
+      ],
+      "industry": "医疗健康",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-healthcare-case.html",
+      "thumbnail": "../shared/pages/industry/sms-healthcare-case.png"
+    },
+    {
+      "id": "sms-healthcare-solution",
+      "title": "医疗健康 · 平台接入方案",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "医疗健康 04"
+      },
+      "tags": [
+        "医疗健康",
+        "平台接入",
+        "HIS",
+        "LIS",
+        "RIS",
+        "排班",
+        "GMP",
+        "最小字段"
+      ],
+      "industry": "医疗健康",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-healthcare-solution.html",
+      "thumbnail": "../shared/pages/industry/sms-healthcare-solution.png"
+    },
+    {
+      "id": "sms-healthcare-delivery",
+      "title": "医疗健康 · 试点实施与验收",
+      "category": "industry",
+      "source": {
+        "deck": "短信行业方案",
+        "slideId": "医疗健康 05"
+      },
+      "tags": [
+        "医疗健康",
+        "试点验收",
+        "三网试发",
+        "停诊改约",
+        "报告发布",
+        "回执",
+        "保密"
+      ],
+      "industry": "医疗健康",
+      "updatedAt": "2026-11-30",
+      "file": "../shared/pages/industry/sms-healthcare-delivery.html",
+      "thumbnail": "../shared/pages/industry/sms-healthcare-delivery.png"
     },
     {
       "id": "sms-government-analysis",
@@ -1949,7 +2149,7 @@ window.PAGES_CATALOG = {
       "id": "sms-finance-brief",
       "title": "银行金融短信方案",
       "shortTitle": "银行金融",
-      "summary": "从账户核验和动账通知出发，展示三网容灾、语音兜底、本地化部署和金融客户。",
+      "summary": "覆盖账户核验、动账和账单通知，展示三网接入、本地化部署、换绑核查和回执对账。",
       "pages": [
         "studio-client-cover",
         "umc-sec-about",
@@ -1964,6 +2164,9 @@ window.PAGES_CATALOG = {
         "umc-sec-business",
         "sms-finance-analysis",
         "sms-finance-scenes",
+        "sms-finance-case",
+        "sms-finance-solution",
+        "sms-finance-delivery",
         "umc-biz-matrix",
         "umc-biz-sms",
         "umc-biz-umc",
@@ -2013,7 +2216,7 @@ window.PAGES_CATALOG = {
       "id": "sms-logistics-brief",
       "title": "快递物流短信方案",
       "shortTitle": "快递物流",
-      "summary": "围绕派送、取件和改约，展示三网短信、App 推送、全国服务及上线保障。",
+      "summary": "围绕派送、取件和改约，给出三网短信与 App 协同、末端投递留痕和网点试点验收。",
       "pages": [
         "studio-client-cover",
         "umc-sec-about",
@@ -2028,6 +2231,9 @@ window.PAGES_CATALOG = {
         "umc-sec-business",
         "sms-logistics-analysis",
         "sms-logistics-scenes",
+        "sms-logistics-case",
+        "sms-logistics-solution",
+        "sms-logistics-delivery",
         "umc-biz-matrix",
         "umc-biz-sms",
         "umc-biz-umc",
@@ -2075,7 +2281,7 @@ window.PAGES_CATALOG = {
       "id": "sms-healthcare-brief",
       "title": "医疗健康短信方案",
       "shortTitle": "医疗健康",
-      "summary": "覆盖预约、就诊与报告提醒，说明 GMP 本地接入、患者通知流程及医院客户实践。",
+      "summary": "覆盖候补预约、就诊变更和报告可查，展示 GMP 院内接入、隐私保护和门诊试点验收。",
       "pages": [
         "studio-client-cover",
         "umc-sec-about",
@@ -2090,6 +2296,9 @@ window.PAGES_CATALOG = {
         "umc-sec-business",
         "sms-healthcare-analysis",
         "sms-healthcare-scenes",
+        "sms-healthcare-case",
+        "sms-healthcare-solution",
+        "sms-healthcare-delivery",
         "umc-biz-matrix",
         "umc-biz-sms",
         "umc-biz-umc",
@@ -2405,8 +2614,12 @@ window.PAGES_CATALOG = {
       "title": "银行金融",
       "pages": [
         "sms-finance-analysis",
-        "sms-finance-scenes"
-      ]
+        "sms-finance-scenes",
+        "sms-finance-case",
+        "sms-finance-solution",
+        "sms-finance-delivery"
+      ],
+      "legacyPageCount": 2
     },
     {
       "id": "sms-retail",
@@ -2421,8 +2634,12 @@ window.PAGES_CATALOG = {
       "title": "快递物流",
       "pages": [
         "sms-logistics-analysis",
-        "sms-logistics-scenes"
-      ]
+        "sms-logistics-scenes",
+        "sms-logistics-case",
+        "sms-logistics-solution",
+        "sms-logistics-delivery"
+      ],
+      "legacyPageCount": 2
     },
     {
       "id": "sms-internet",
@@ -2437,8 +2654,12 @@ window.PAGES_CATALOG = {
       "title": "医疗健康",
       "pages": [
         "sms-healthcare-analysis",
-        "sms-healthcare-scenes"
-      ]
+        "sms-healthcare-scenes",
+        "sms-healthcare-case",
+        "sms-healthcare-solution",
+        "sms-healthcare-delivery"
+      ],
+      "legacyPageCount": 2
     },
     {
       "id": "sms-government",

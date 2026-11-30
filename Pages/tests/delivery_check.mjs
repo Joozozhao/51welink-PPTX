@@ -216,8 +216,12 @@ try {
 
   await chooseRecommendation(page, 'sms-client-brief');
   await page.click('#apply-recommendation');
-  assert.equal(await page.locator('#deck-fields').evaluate(el => el.open), false);
-  await openDisclosure(page, '#deck-fields');
+  await page.locator('#deck-fields').waitFor({state: 'visible'});
+  const expectedToday = await page.evaluate(() => {
+    const d = new Date();
+    return String(d.getFullYear()) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  });
+  assert.equal(await page.locator('[data-deck-field="date"]').inputValue(), expectedToday);
   await page.fill('[data-deck-field="customer"]', '短信验收客户');
   await page.fill('[data-deck-field="project"]', '短信项目验收');
   await page.fill('[data-deck-field="date"]', '2026-11-26');
@@ -263,6 +267,8 @@ try {
   const original = ['umc-cover', 'push-end-thanks'];
   await importPages('行业卡片组验收', original);
   await page.locator('[data-category="industry"]').click();
+  assert.equal(await page.locator('[data-category="industry"] .category-star[aria-hidden="true"]').innerText(), '★');
+  assert.equal(await page.locator('.cat-item .category-star').count(), 1);
   assert.equal(await page.getByTestId('page-group').count(), catalog.pageGroups.length);
   await page.fill('#filter-search', '银行金融 典型短信场景');
   await page.waitForFunction(() => document.querySelectorAll('.card-group').length === 1);
@@ -290,6 +296,16 @@ try {
   assert.deepEqual(await draftPages(), [...finance.pages, ...finance.pages, ...original, ...finance.pages]);
   await page.click('#deck-undo');
   assert.deepEqual(await draftPages(), [...finance.pages, ...finance.pages, ...original]);
+
+  const legacyFinancePages = finance.pages.slice(0, 2);
+  await importPages('旧版两页行业卡片组', [original[0], ...legacyFinancePages, original[1]]);
+  assert.equal(await groupInDeck.count(), 1);
+  assert.equal(await groupInDeck.locator('.deck-member').count(), 2);
+  await groupInDeck.getByTestId('item-actions').click();
+  await groupInDeck.getByTestId('duplicate-item').click();
+  assert.deepEqual(await draftPages(), [original[0], ...legacyFinancePages, ...legacyFinancePages, original[1]]);
+  await groupInDeck.last().getByTestId('remove-item').click();
+  assert.deepEqual(await draftPages(), [original[0], ...legacyFinancePages, original[1]]);
 
   const almostFull = Array(99).fill('umc-cover');
   await importPages('卡片组容量验收', almostFull);
@@ -373,6 +389,37 @@ try {
     assert.equal(await groupRow.count(), 1);
     assert.deepEqual(expected.slice(expected.indexOf(group.pages[0]), expected.indexOf(group.pages[0]) + 5), group.pages);
   }
+
+  const clientBrief = catalog.templates.find(template => template.id === 'sms-client-brief');
+  await importPages('本地化部署页序验收起点', original);
+  await chooseRecommendation(page, 'sms-client-brief');
+  await page.click('#apply-recommendation');
+  await page.fill('#deck-title', '本地化部署页序验收');
+  await page.fill('[data-deck-field="customer"]', '页序验收客户');
+  await openDisclosure(page, '#deck-tools');
+  await page.selectOption('#deck-insert', '0');
+  await deployment.click();
+  const clientDeliveryIndex = clientBrief.pages.indexOf('studio-sms-delivery');
+  const expectedClientBrief = [...clientBrief.pages.slice(0, clientDeliveryIndex), ...deploymentPages, ...clientBrief.pages.slice(clientDeliveryIndex)];
+  assert.deepEqual(await draftPages(), expectedClientBrief);
+  assert.equal(await page.locator('#deck-title').inputValue(), '本地化部署页序验收');
+  assert.equal(await page.locator('[data-deck-field="customer"]').inputValue(), '页序验收客户');
+  assert.equal(await page.locator('#deck-insert').inputValue(), '');
+  await page.click('#deck-undo');
+  assert.deepEqual(await draftPages(), clientBrief.pages);
+
+  const hospitalBrief = catalog.templates.find(template => template.id === 'gmp-hospital');
+  await chooseRecommendation(page, 'gmp-hospital');
+  await page.click('#apply-recommendation');
+  await chooseRecommendation(page, 'sms-client-brief');
+  assert.deepEqual(await draftPages(), hospitalBrief.pages);
+  await deployment.click();
+  const hospitalFeatIndex = hospitalBrief.pages.indexOf('umc-biz-gmp-feat');
+  const expectedHospitalBrief = [...hospitalBrief.pages.slice(0, hospitalFeatIndex + 1), 'studio-gmp-deployment', ...hospitalBrief.pages.slice(hospitalFeatIndex + 1)];
+  assert.deepEqual(await draftPages(), expectedHospitalBrief);
+  await page.click('#deck-undo');
+  assert.deepEqual(await draftPages(), hospitalBrief.pages);
+  console.log('Local deployment ignores manual insertion position, keeps deck fields and reuses partial GMP pages');
 
   await importPages('部署容量验收', almostFull);
   assert(await deployment.isDisabled());

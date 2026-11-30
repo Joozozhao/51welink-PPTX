@@ -11,12 +11,11 @@
 @tags: 封面, 客户汇报, 项目名称
 @source: UMC/s1
 @industry: 通用
-@updated: 2026-11-26
+@updated: 2026-11-30
 @fields: customer, project, date
 -->
 <link rel="stylesheet" href="../../design-system.css">
 <style>
-  * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
   .slide {
     display: block;
@@ -26,48 +25,96 @@
     height: 1080px;
     position: relative;
     overflow: hidden;
-    padding: 96px 120px;
-    background: var(--navy);
-    color: white;
-    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     transform: scale(var(--page-scale, 1));
     transform-origin: top left;
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
-  .backdrop, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .backdrop { object-fit: cover; }
-  .shade { background: linear-gradient(90deg, #0a1f44f5, #0a1f44ab 60%, #0a1f4430); }
-  .cover { position: relative; max-width: 1450px; }
-  .logo { width: 206px; height: auto; }
-  .copy { margin-top: 175px; }
-  .copy::before { content: ""; display: block; width: 85px; height: 7px; background: var(--red); }
-  h1 {
-    margin: 30px 0 24px;
-    font-size: 76px;
-    line-height: 1.16;
+  .cover-backdrop, .cover-shade, .cover-layout { position: absolute; inset: 0; }
+  .cover-backdrop { width: 100%; height: 100%; object-fit: cover; }
+  .cover-shade {
+    background: linear-gradient(90deg,
+      color-mix(in srgb, var(--navy) 92%, transparent),
+      color-mix(in srgb, var(--navy) 55%, transparent) 45%,
+      color-mix(in srgb, var(--navy) 15%, transparent));
+  }
+  .cover-layout { display: flex; flex-direction: column; padding: 72px var(--pad-x); }
+  .cover-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cover-logo { width: 225px; height: 57px; object-fit: contain; }
+  .cover-type, .cover-subtitle, .cover-date { font-family: var(--font-num); }
+  .cover-type { font-size: 21px; letter-spacing: 6px; color: rgba(255, 255, 255, .7); }
+  .cover-content {
+    width: 1200px;
+    min-height: 374px;
+    margin-top: auto;
+    margin-bottom: 62px;
+  }
+  .cover-content::before {
+    display: block;
+    width: 84px;
+    height: 6px;
+    margin-bottom: 24px;
+    border-radius: 3px;
+    background: var(--red);
+    content: "";
+  }
+  .cover-title {
+    font-size: var(--fs-cover);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: 2px;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
-  .customer { font-size: 36px; line-height: 1.35; overflow-wrap: anywhere; }
-  .signature { position: absolute; left: 120px; bottom: 84px; font-size: 25px; }
-  .signature p { margin: 0 0 12px; }
+  .cover-subtitle {
+    margin-top: 16px;
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, .72);
+  }
+  .cover-customer {
+    margin-top: 22px;
+    font-size: 36px;
+    font-weight: 600;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .cover-footer {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 23px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, .72);
+  }
+  .cover-date { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .35); }
   @media print { .slide { transform: none; } }
 </style>
 </head>
 <body>
-<section class="slide">
-  <img class="backdrop" src="../../../UMC/assets/cover_hero.png" alt="">
-  <div class="shade"></div>
-  <div class="cover">
-    <img class="logo" src="../../../UMC/assets/logo_white.png" alt="微网通联">
-    <div class="copy">
-      <h1 data-deck-field="project">客户汇报</h1>
-      <p class="customer" data-deck-field="customer" hidden></p>
+<section class="slide dark">
+  <img class="cover-backdrop" src="../../../UMC/assets/cover_hero.png" alt="">
+  <div class="cover-shade" aria-hidden="true"></div>
+  <div class="cover-layout">
+    <header class="cover-header">
+      <img class="cover-logo" src="../../../UMC/assets/logo_white.png" alt="微网通联">
+      <p class="cover-type" lang="en">CLIENT PRESENTATION</p>
+    </header>
+    <div class="cover-content">
+      <h1 class="cover-title" data-deck-field="project">客户汇报</h1>
+      <p class="cover-subtitle" lang="en">WEIWANG TONGLIAN · CLOUD COMMUNICATION PLATFORM</p>
+      <p class="cover-customer" data-deck-field="customer" hidden></p>
     </div>
-  </div>
-  <div class="signature">
-    <p>北京微网通联股份有限公司</p>
-    <p data-deck-field="date" hidden></p>
+    <footer class="cover-footer">
+      <p>北京微网通联股份有限公司</p>
+      <p class="cover-date" data-deck-field="date" hidden></p>
+    </footer>
   </div>
 </section>
 <script src="../../page-runtime.js"></script>

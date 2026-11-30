@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>快递物流 · 平台接入方案</title>
+<!--
+@page-id: sms-logistics-solution
+@title: 快递物流 · 平台接入方案
+@category: industry
+@tags: 快递物流, 平台接入, 运单, 短信, App 推送, 柜站, 三网
+@source: 短信行业方案/快递物流 04
+@industry: 快递物流
+@updated: 2026-11-30
+-->
+<link rel="stylesheet" href="../../design-system.css">
+<link rel="stylesheet" href="./industry.css">
+</head>
+<body>
+<section class="slide industry-slide" aria-label="快递物流 · 平台接入方案">
+  <header class="industry-head">
+    <p class="kicker">快递物流 / 接入方案</p>
+    <h1 class="slide-title">按最新运单状态发送派件、取件和改约通知</h1>
+    <div class="title-bar" aria-hidden="true"></div>
+    <img class="industry-logo" src="../../../UMC/assets/logo_dark.png" alt="微网通联">
+    <p class="industry-intro">对接运单、派件和柜站系统，统一运单标识与通知状态，让网点和客服看到同一条处理记录。</p>
+  </header>
+  <div class="industry-solution">
+    <ol class="industry-path" aria-label="快递物流接入流程">
+      <li class="industry-step">
+        <h2>接收运单变化</h2>
+        <p>获取派件、到站、改约、签收或退回事件，保留事件时间。</p>
+      </li>
+      <li class="industry-step">
+        <h2>校验投递与状态</h2>
+        <p>匹配用户选择与当前投递位置，发前检查派件改约和签收。</p>
+      </li>
+      <li class="industry-step">
+        <h2>选择触达渠道</h2>
+        <p>通过 UMC 三网短信发送关键通知，App 推送同步运单详情入口。</p>
+      </li>
+      <li class="industry-step">
+        <h2>同步客服工作台</h2>
+        <p>将消息回执关联至运单，记录网点对异常地址或过期通知的处理。</p>
+      </li>
+    </ol>
+    <div class="industry-options">
+      <article class="industry-driver">
+        <h2>按运单和事件去重</h2>
+        <p>用运单号与事件版本识别重复扫描。新地址生效后，撤销尚未发送的旧通知。</p>
+      </article>
+      <article class="industry-driver">
+        <h2>按区域处理峰值</h2>
+        <p>节前按网点估算业务量，约定批量通知节奏与滞留工单处理人。</p>
+      </article>
+    </div>
+  </div>
+  <aside class="industry-summary">
+    <h2>微网通联交付</h2>
+    <p>对接三网短信与 App 推送，按网点建立签名模板、状态映射和回执核对表。</p>
+  </aside>
+  <footer class="industry-sources" aria-label="方案参考">
+    <span>方案参考</span>
+    <span>微网通联《业务介绍》企业短信与 UMC 平台、《企业消息推送》</span>
+  </footer>
+  <span class="pageno">04 / 05</span>
+</section>
+<script src="../../page-runtime.js"></script>
+</body>
+</html>
