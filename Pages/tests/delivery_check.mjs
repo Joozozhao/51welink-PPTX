@@ -44,8 +44,14 @@ async function openDisclosure(page, selector) {
   if (!await details.evaluate(el => el.open)) await details.locator('summary').click();
 }
 
+async function openFilterMode(page, selector) {
+  await openDisclosure(page, '#filter-tools');
+  const mode = page.locator(selector);
+  if (await mode.getAttribute('aria-pressed') === 'false') await mode.click();
+}
+
 async function chooseRecommendation(page, id) {
-  if (!await page.locator('#recommendations').isVisible()) await page.click('#recommendation-toggle');
+  await openFilterMode(page, '#filter-recommendation-mode');
   await page.locator('[data-recommendation-id="' + id + '"]').click();
 }
 
@@ -79,6 +85,23 @@ try {
   const libraryCards = catalog.pages.length - catalog.pageGroups.reduce((total, group) => total + group.pages.length - 1, 0);
   assert.equal(cards.length, libraryCards, 'Industry pages appear as grouped cards');
   assert.equal(await page.getByTestId('preview-page').count(), catalog.pages.length, 'Every catalog page can be previewed');
+  await openDisclosure(page, '#filter-tools');
+  assert.equal(await page.locator('.filter-modes button').first().innerText(), '推荐方案');
+  assert(await page.locator('#recommendation-list').isVisible());
+  await page.keyboard.press('Escape');
+  await page.locator('#empty-recommendations').click();
+  assert(await page.locator('#filter-tools[open] #recommendation-list').isVisible());
+  assert.equal(await page.locator('#recommendation-list button').count(), catalog.templates.length);
+  await page.keyboard.press('Escape');
+  assert(!await page.locator('#filter-popover').isVisible());
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'filter-trigger');
+
+  await page.setViewportSize({ width: 821, height: 900 });
+  const tabletSearch = await page.locator('#filter-search').boundingBox();
+  assert(tabletSearch && tabletSearch.width >= 160 && tabletSearch.x + tabletSearch.width <= 821,
+    'The unified dropdown leaves room for the search field on tablets');
+  await page.setViewportSize({ width: 1440, height: 900 });
+
   await page.fill('#filter-search', 'UMC 双机房');
   await page.waitForSelector('.card[data-page-id="umc-biz-umc"]:only-child');
   await page.fill('#filter-search', '');
@@ -343,14 +366,33 @@ try {
   console.log('Industry group search, whole-group insertion, fixed order, undo, capacity and reload passed');
 
   await importPages('推荐方案验收草稿', original);
+  await openFilterMode(page, '#filter-page-mode');
+  const sourceChoice = page.getByTestId('filter-source').getByRole('radio', { name: 'UMC', exact: true });
+  const tagChoice = page.getByTestId('filter-tag').getByRole('radio', { name: '短信', exact: true });
+  await sourceChoice.check();
+  await page.fill('#filter-tag-search', '无匹配标签测试');
+  assert(await page.locator('#filter-tag-empty').isVisible());
+  await page.fill('#filter-tag-search', '短信');
+  assert(!await page.locator('#filter-tag-empty').isVisible());
+  await tagChoice.check();
+  assert.equal(new URL(page.url()).searchParams.get('source'), 'UMC');
+  assert.equal(new URL(page.url()).searchParams.get('tag'), '短信');
+  await page.reload({waitUntil: 'networkidle'});
   await openDisclosure(page, '#filter-tools');
-  await page.selectOption('#filter-source', 'UMC');
-  await page.selectOption('#filter-tag', '短信');
+  assert(await page.locator('#filter-fields').isVisible(), 'A source/tag link opens the filter mode');
+  assert(await sourceChoice.isChecked());
+  assert(await tagChoice.isChecked());
+  await page.waitForFunction(() => {
+    const list = document.querySelector('#filter-tag').getBoundingClientRect();
+    const tag = document.querySelector('#filter-tag input:checked').getBoundingClientRect();
+    return tag.top >= list.top && tag.bottom <= list.bottom;
+  });
   const groups = new Map(catalog.pageGroups.map(group => [group.id, group.pages]));
   for (const template of catalog.templates) {
     const choice = page.locator('[data-recommendation-id="' + template.id + '"]');
     await chooseRecommendation(page, template.id);
     assert.equal(await choice.getAttribute('aria-pressed'), 'true');
+    assert(!await page.locator('#filter-popover').isVisible(), 'Choosing a recommendation closes the dropdown');
     assert.equal(new URL(page.url()).search, '?template=' + template.id);
     assert.equal(await page.locator('#recommendation-title').innerText(), template.title);
     const entries = await page.locator('#page-grid > .card').evaluateAll(cards =>
@@ -361,6 +403,8 @@ try {
   const recommendation = catalog.templates.find(template => template.id === 'sms-finance-brief');
   await chooseRecommendation(page, 'sms-finance-brief');
   await page.reload({waitUntil: 'networkidle'});
+  assert(await page.locator('#recommendations').isVisible(), 'A template link shows the summary');
+  assert(!await page.locator('#filter-popover').isVisible(), 'A template link does not open the dropdown');
   assert.equal(await page.locator('#recommendation-title').innerText(), recommendation.title);
   await page.fill('#filter-search', '典型短信场景');
   await page.waitForFunction(() => document.querySelectorAll('#page-grid > .card').length === 1);
@@ -371,7 +415,7 @@ try {
   assert.equal(await page.locator('[data-deck-field="project"]').inputValue(), recommendation.title);
   await page.click('#deck-undo');
   assert.deepEqual(await draftPages(), original);
-  await openDisclosure(page, '#filter-tools');
+  await openFilterMode(page, '#filter-page-mode');
   await page.click('#filter-clear');
   assert.equal(new URL(page.url()).search, '');
   assert.equal(await page.locator('#page-grid > .card').count(), libraryCards);
@@ -512,7 +556,14 @@ try {
     await mobilePage.locator('#panel-close').tap();
   }
 
-  await mobilePage.locator('#recommendation-toggle').tap();
+  await openFilterMode(mobilePage, '#filter-page-mode');
+  await mobilePage.getByTestId('filter-source').getByRole('radio', { name: 'Push', exact: true }).tap();
+  assert.equal(new URL(mobilePage.url()).searchParams.get('source'), 'Push');
+  await openFilterMode(mobilePage, '#filter-recommendation-mode');
+  assert(await mobilePage.locator('#filter-popover').evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
+  }), 'The unified filter dropdown fits within the mobile viewport');
   await mobilePage.locator('[data-recommendation-id="sms-finance-brief"]').tap();
   assert.equal(await mobilePage.locator('#recommendation-title').innerText(), recommendation.title);
   assert(await mobilePage.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));

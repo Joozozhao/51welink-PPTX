@@ -27,20 +27,36 @@
       </a>
       <div class="filter-controls">
         <details class="popover filter-tools" id="filter-tools">
-          <summary class="btn btn-header" aria-label="筛选来源和标签" title="筛选来源和标签">
+          <summary class="btn btn-header" id="filter-trigger" aria-controls="filter-popover">
             <svg class="icon" aria-hidden="true"><use href="./assets/studio-icons.svg#sliders-horizontal"></use></svg>
-            <span>筛选</span>
+            <span>推荐与筛选</span>
+            <svg class="icon filter-chevron" aria-hidden="true"><use href="./assets/studio-icons.svg#chevron-down"></use></svg>
           </summary>
-          <div class="popover-content filter-fields">
-            <label class="field" for="filter-source">
-              <span class="field-label">来源</span>
-              <select id="filter-source" data-testid="filter-source" disabled><option value="all">全部来源</option></select>
-            </label>
-            <label class="field" for="filter-tag">
-              <span class="field-label">标签</span>
-              <select id="filter-tag" data-testid="filter-tag" disabled><option value="all">全部标签</option></select>
-            </label>
-            <button type="button" class="btn btn-quiet" id="filter-clear" data-testid="filter-clear" hidden>清空筛选</button>
+          <div class="popover-content filter-popover" id="filter-popover">
+            <div class="filter-modes" role="group" aria-label="选页方式">
+              <button type="button" class="btn btn-small filter-mode" id="filter-recommendation-mode"
+                      aria-controls="recommendation-list" aria-pressed="false" hidden>推荐方案</button>
+              <button type="button" class="btn btn-small filter-mode" id="filter-page-mode"
+                      aria-controls="filter-fields" aria-pressed="true">筛选页面</button>
+            </div>
+            <div class="recommendation-list" id="recommendation-list" role="group"
+                 aria-labelledby="filter-recommendation-mode" hidden></div>
+            <div class="filter-fields" id="filter-fields">
+              <fieldset class="filter-group">
+                <legend>来源</legend>
+                <div class="filter-options" id="filter-source" data-testid="filter-source"></div>
+              </fieldset>
+              <fieldset class="filter-group">
+                <legend>标签</legend>
+                <label class="field">
+                  <span class="visually-hidden">搜索标签</span>
+                  <input type="search" id="filter-tag-search" placeholder="搜索标签" autocomplete="off" disabled>
+                </label>
+                <div class="filter-options filter-tag-options" id="filter-tag" data-testid="filter-tag"></div>
+                <p class="filter-tag-empty" id="filter-tag-empty" role="status" hidden>没有匹配的标签</p>
+              </fieldset>
+              <button type="button" class="btn btn-small btn-quiet" id="filter-clear" data-testid="filter-clear" hidden>清空筛选</button>
+            </div>
           </div>
         </details>
         <span class="result-count" id="result-count" data-testid="result-count" role="status"></span>
@@ -89,8 +105,6 @@
   <main class="main" id="main" tabindex="-1">
     <header class="toolbar">
       <div class="library-navigation">
-        <button type="button" class="recommendation-toggle" id="recommendation-toggle"
-                aria-controls="recommendations" aria-expanded="false" hidden>推荐方案</button>
         <nav class="category-nav" aria-label="按分类筛选">
           <ul class="cat-list" id="cat-list">
             <li>
@@ -109,21 +123,12 @@
     </header>
 
     <section class="grid-wrap" aria-label="公共页面列表">
-      <section class="recommendations" id="recommendations" aria-labelledby="recommendations-heading" hidden>
-        <div class="recommendations-head">
-          <h2 id="recommendations-heading">推荐方案 · 按场景一键起步</h2>
-          <button type="button" class="icon-btn" id="recommendation-close" aria-label="收起推荐方案" title="收起推荐方案">
-            <svg class="icon" aria-hidden="true"><use href="./assets/studio-icons.svg#x"></use></svg>
-          </button>
+      <section class="recommendation-selected" id="recommendations" aria-labelledby="recommendation-title" hidden>
+        <div>
+          <h2 id="recommendation-title" tabindex="-1"></h2>
+          <p id="recommendation-summary"></p>
         </div>
-        <div class="recommendation-list" id="recommendation-list"></div>
-        <div class="recommendation-selected" id="recommendation-selected" hidden>
-          <div class="recommendation-detail">
-            <h3 id="recommendation-title"></h3>
-            <p id="recommendation-summary"></p>
-          </div>
-          <button type="button" class="btn btn-primary btn-small" id="apply-recommendation">套用整套</button>
-        </div>
+        <button type="button" class="btn btn-primary btn-small" id="apply-recommendation">套用整套</button>
       </section>
       <div class="library-message" id="placement-guide" hidden>
         <p id="placement-label" role="status"></p>

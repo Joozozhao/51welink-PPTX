@@ -28,10 +28,10 @@
   var EL_IDS = [
     'cat-list', 'filter-source', 'filter-tag', 'filter-search', 'search-clear', 'active-filters',
     'filter-clear', 'filter-empty-clear', 'result-count', 'filter-tools',
+    'filter-fields', 'filter-page-mode', 'filter-recommendation-mode', 'filter-tag-search', 'filter-tag-empty',
     'catalog-loading', 'catalog-error', 'catalog-error-msg', 'catalog-retry', 'catalog-error-actions',
     'library-empty', 'filter-empty', 'page-grid',
-    'recommendations', 'recommendation-toggle', 'recommendation-close', 'empty-recommendations',
-    'recommendation-list', 'recommendation-selected',
+    'recommendations', 'empty-recommendations', 'recommendation-list',
     'recommendation-title', 'recommendation-summary', 'apply-recommendation',
     'local-deployment', 'local-deployment-mark',
     'main', 'workspace-bottom', 'deck-panel', 'panel-close', 'panel-backdrop', 'deck-toggle', 'deck-count-toggle',
@@ -329,9 +329,9 @@
 
   function clearFilters() {
     setFilter(DEFAULT_FILTERS);
+    els['filter-tag-search'].value = '';
     syncFilterControls();
     els['filter-tools'].open = false;
-    setRecommendationsOpen(false);
     els['filter-search'].focus();
   }
 
@@ -415,8 +415,9 @@
         state.catalog = null;
         state.pageById.clear();
         state.groupByPageId.clear();
-        setRecommendationsOpen(false);
-        els['recommendation-toggle'].hidden = true;
+        els.recommendations.hidden = true;
+        els['filter-recommendation-mode'].hidden = true;
+        setFilterMode(false);
         els['empty-recommendations'].hidden = true;
         els['catalog-error-msg'].textContent = '无法读取页面库（' + e.message + '）。请确认服务已启动且清单已生成。';
         showState('error');
@@ -438,15 +439,17 @@
       button.setAttribute('aria-controls', 'page-grid');
       choices.appendChild(button);
     });
-    els['recommendation-toggle'].hidden = templates.length === 0;
+    els['filter-recommendation-mode'].hidden = templates.length === 0;
     els['empty-recommendations'].hidden = templates.length === 0;
-    setRecommendationsOpen(Boolean(templateById(state.filters.template)));
+    setFilterMode(templates.length > 0 && state.filters.source === 'all' && state.filters.tag === 'all');
   }
 
-  function setRecommendationsOpen(open) {
-    els.recommendations.hidden = !open;
-    els['recommendation-toggle'].setAttribute('aria-expanded', String(open));
-    if (open) els.recommendations.parentElement.scrollTop = 0;
+  function setFilterMode(showRecommendations) {
+    els['filter-page-mode'].setAttribute('aria-pressed', String(!showRecommendations));
+    els['filter-recommendation-mode'].setAttribute('aria-pressed', String(showRecommendations));
+    els['filter-fields'].hidden = showRecommendations;
+    els['recommendation-list'].hidden = !showRecommendations;
+    if (!showRecommendations) revealSelectedTag();
   }
 
   function templateById(id) {
@@ -456,8 +459,10 @@
   function selectRecommendation(id) {
     var template = id === state.filters.template ? null : templateById(id);
     setFilter(Object.assign({}, DEFAULT_FILTERS, { template: template ? template.id : '' }));
+    els['filter-tag-search'].value = '';
     syncFilterControls();
-    els.recommendations.parentElement.scrollTop = 0;
+    closePopover(els['filter-tools'], !template);
+    if (template) els['recommendation-title'].focus({ preventScroll: true });
     announce(template ? '已筛选「' + template.title + '」，共 ' + pagesForTemplate(template).length + ' 页' : '已清除方案筛选');
   }
 
@@ -535,11 +540,10 @@
   }
 
   function updateRecommendation(template, pages) {
-    els['recommendation-toggle'].classList.toggle('is-active', Boolean(template));
     els['recommendation-list'].querySelectorAll('[data-recommendation-id]').forEach(function (button) {
       button.setAttribute('aria-pressed', String(Boolean(template && template.id === button.dataset.recommendationId)));
     });
-    els['recommendation-selected'].hidden = !template;
+    els.recommendations.hidden = !template;
     if (!template) return;
     els['recommendation-title'].textContent = template.title;
     els['recommendation-summary'].textContent = template.summary || '';
@@ -656,7 +660,7 @@
       if (!seenSrc.has(s)) { seenSrc.add(s); sources.push(s); }
     });
     sources.sort();
-    fillSelect(els['filter-source'], sources, '全部来源');
+    fillFilterOptions(els['filter-source'], sources, '全部来源');
 
     // 标签
     var tags = new Set();
@@ -665,7 +669,8 @@
         p.tags.forEach(function (t) { if (typeof t === 'string' && t) tags.add(t); });
       }
     });
-    fillSelect(els['filter-tag'], Array.from(tags).sort(), '全部标签');
+    fillFilterOptions(els['filter-tag'], Array.from(tags).sort(), '全部标签');
+    els['filter-tag-search'].disabled = false;
 
     // 用 URL 中的值还原控件（非法值回落到 all）
     if (!categories().some(function (c) { return c.id === state.filters.category; })) {
@@ -687,25 +692,54 @@
 
   function syncFilterControls() {
     els['filter-search'].value = state.filters.q;
-    els['filter-source'].value = state.filters.source;
-    els['filter-tag'].value = state.filters.tag;
+    ['source', 'tag'].forEach(function (key) {
+      els['filter-' + key].querySelectorAll('input').forEach(function (option) {
+        option.checked = option.value === state.filters[key];
+      });
+    });
+    filterTagOptions();
     syncSearchBox();
     syncCategoryActive();
   }
 
-  function fillSelect(sel, values, allLabel) {
-    sel.textContent = '';
-    var all = document.createElement('option');
-    all.value = 'all';
-    all.textContent = allLabel;
-    sel.appendChild(all);
-    values.forEach(function (v) {
-      var o = document.createElement('option');
-      o.value = v;
-      o.textContent = v;
-      sel.appendChild(o);
+  function fillFilterOptions(list, values, allLabel) {
+    var options = document.createDocumentFragment();
+    ['all'].concat(values).forEach(function (value) {
+      var option = document.createElement('label');
+      option.className = 'filter-option';
+      var radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = list.id;
+      radio.value = value;
+      var label = document.createElement('span');
+      label.textContent = value === 'all' ? allLabel : value;
+      option.append(radio, label);
+      options.appendChild(option);
     });
-    sel.disabled = false;
+    list.replaceChildren(options);
+  }
+
+  function filterTagOptions() {
+    var query = els['filter-tag-search'].value.trim().toLowerCase();
+    var found = false;
+    els['filter-tag'].querySelectorAll('input').forEach(function (radio) {
+      var allTags = radio.value === 'all';
+      var matches = !allTags && radio.value.toLowerCase().includes(query);
+      if (matches) found = true;
+      radio.parentElement.hidden = !allTags && !radio.checked && !matches;
+    });
+    els['filter-tag-empty'].hidden = !query || found;
+  }
+
+  function revealSelectedTag() {
+    var list = els['filter-tag'];
+    var checked = list.querySelector('input:checked');
+    if (!checked || !list.clientHeight) return;
+    var option = checked.parentElement;
+    var top = option.offsetTop;
+    var bottom = top + option.offsetHeight;
+    if (top < list.scrollTop) list.scrollTop = top;
+    else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }
 
   function syncCategoryActive() {
@@ -908,7 +942,7 @@
     els['result-count'].textContent = filtersActive() ? '匹配 ' + matchedPages + ' 页' : total + ' 页';
     els['result-count'].title = '匹配 ' + matchedPages + ' 页，共 ' + total + ' 页';
     els['filter-clear'].hidden = !filtersActive();
-    els['filter-tools'].classList.toggle('has-filters', state.filters.source !== 'all' || state.filters.tag !== 'all');
+    els['filter-tools'].classList.toggle('has-filters', Boolean(template) || state.filters.source !== 'all' || state.filters.tag !== 'all');
     renderActiveFilters(template);
     els['page-grid'].parentElement.scrollTop = 0;
     updateCardControls();
@@ -1905,33 +1939,36 @@
       setFilter({ q: '' });
       els['filter-search'].focus();
     });
-    els['filter-source'].addEventListener('change', function () {
-      setFilter({ source: els['filter-source'].value });
+    els['filter-page-mode'].addEventListener('click', function () { setFilterMode(false); });
+    els['filter-recommendation-mode'].addEventListener('click', function () { setFilterMode(true); });
+    els['filter-tools'].addEventListener('toggle', function () {
+      if (els['filter-tools'].open) revealSelectedTag();
     });
-    els['filter-tag'].addEventListener('change', function () {
-      setFilter({ tag: els['filter-tag'].value });
+    els['filter-source'].addEventListener('change', function (e) {
+      setFilter({ source: e.target.value });
+    });
+    els['filter-tag'].addEventListener('change', function (e) {
+      setFilter({ tag: e.target.value });
+      filterTagOptions();
+    });
+    els['filter-tag-search'].addEventListener('input', function () {
+      filterTagOptions();
+      els['filter-tag'].scrollTop = 0;
     });
     els['cat-list'].addEventListener('click', function (e) {
       var btn = e.target.closest('[data-category]');
       if (!btn) return;
       setFilter({ category: btn.dataset.category, template: '' });
       syncCategoryActive();
-      setRecommendationsOpen(false);
     });
     els['filter-clear'].addEventListener('click', clearFilters);
     els['filter-empty-clear'].addEventListener('click', clearFilters);
     els['catalog-retry'].addEventListener('click', fetchCatalog);
-    els['recommendation-toggle'].addEventListener('click', function () {
-      setRecommendationsOpen(els.recommendations.hidden);
-    });
-    els['recommendation-close'].addEventListener('click', function () {
-      setRecommendationsOpen(false);
-      els['recommendation-toggle'].focus();
-    });
     els['empty-recommendations'].addEventListener('click', function () {
       if (drawerMedia.matches) setPanelOpen(false);
-      setRecommendationsOpen(true);
-      els['recommendation-toggle'].focus();
+      setFilterMode(true);
+      els['filter-tools'].open = true;
+      els['filter-recommendation-mode'].focus();
     });
     els['recommendation-list'].addEventListener('click', function (e) {
       var button = e.target.closest('[data-recommendation-id]');
@@ -1940,9 +1977,8 @@
     els['apply-recommendation'].addEventListener('click', function () {
       var template = templateById(state.filters.template);
       if (!applyTemplate(template)) return;
-      setRecommendationsOpen(false);
       if (drawerMedia.matches) setPanelOpen(true);
-      else els['recommendation-toggle'].focus();
+      else els['preview-deck'].focus();
     });
     els['local-deployment'].addEventListener('click', toggleLocalDeployment);
 
