@@ -2054,7 +2054,7 @@ window.PAGES_CATALOG = {
     },
     {
       "id": "corp-end-thanks",
-      "title": "THANKS · 感谢聆听（企业版）",
+      "title": "THANKS · 期待与您合作（企业版）",
       "category": "end",
       "tags": [
         "封底",
@@ -2070,7 +2070,7 @@ window.PAGES_CATALOG = {
     },
     {
       "id": "push-end-thanks",
-      "title": "THANKS · 感谢聆听（通信版）",
+      "title": "THANKS · 期待与您合作（通信版）",
       "category": "end",
       "tags": [
         "封底",

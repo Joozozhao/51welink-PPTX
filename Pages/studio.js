@@ -38,7 +38,7 @@
     'deck-title', 'autosave-status', 'storage-warning', 'deck-empty', 'deck-list', 'deck-count', 'deck-hint',
     'deck-undo', 'insert-tools', 'deck-insert', 'deck-issue', 'deck-tools',
     'placement-guide', 'placement-label', 'placement-cancel',
-    'deck-fields',
+    'deck-fields', 'cover-live-preview', 'cover-live-frame',
     'export-menu', 'export-toggle', 'export-label', 'export-help',
     'export-pdf', 'export-pptx', 'print-fallback', 'export-mode', 'preview-deck',
     'export-json', 'import-json', 'import-json-input', 'clear-deck',
@@ -226,9 +226,14 @@
     renderDeck(focusSpec);
   }
 
+  function syncTitleAttr() {
+    els['deck-title'].title = state.deck.title.trim() || '点击编辑方案名称';
+  }
+
   function restoreDeck(deck) {
     state.deck = deck;
     els['deck-title'].value = deck.title;
+    syncTitleAttr();
     syncFields();
     finishDeckChange();
   }
@@ -488,15 +493,37 @@
     return deploymentIncluded() ? withLocalDeployment(template.pages) : template.pages;
   }
 
-  function deploymentAddError() {
+  function deploymentCapacityError() {
     if (!deploymentAvailable()) return 'GMP 产品页尚未加载';
     var missing = LOCAL_DEPLOYMENT_PAGES.filter(function (id) { return !state.deck.pages.includes(id); });
-    return missing.length ? addError({pages: missing}) : '已加入当前方案';
+    var remaining = MAX_PAGES - state.deck.pages.length;
+    if (missing.length && remaining < missing.length) {
+      return '本地化部署需要 ' + missing.length + ' 个空位，方案还剩 ' + remaining + ' 个';
+    }
+    return '';
   }
 
-  function addLocalDeployment() {
-    var error = deploymentAddError();
-    if (error) return;
+  function toggleLocalDeployment() {
+    if (!deploymentAvailable()) return;
+    if (deploymentIncluded()) {
+      rememberDeck();
+      state.replaceIndex = null;
+      var before = state.deck.pages.length;
+      state.deck.pages = state.deck.pages.filter(function (id) { return !LOCAL_DEPLOYMENT_PAGES.includes(id); });
+      var removed = before - state.deck.pages.length;
+      finishDeckChange();
+      var removeMsg = '已移除 ' + removed + ' 页本地化部署产品';
+      toast(removeMsg, { action: { label: '撤销', testid: 'toast-undo', fn: undoDeck } });
+      announce(removeMsg);
+      return;
+    }
+    var capError = deploymentCapacityError();
+    if (capError) {
+      toast(capError, { type: 'error' });
+      announce(capError);
+      return;
+    }
+    state.replaceIndex = null;
     var pages = withLocalDeployment(state.deck.pages);
     var count = pages.length - state.deck.pages.length;
     rememberDeck();
@@ -536,10 +563,50 @@
     return true;
   }
 
+  function coverFieldsHash(page) {
+    if (!page || !Array.isArray(page.fields) || !page.fields.length) return '';
+    var params = new URLSearchParams();
+    page.fields.forEach(function (key) {
+      var val = state.deck.fields && state.deck.fields[key];
+      if (typeof val === 'string' && val) params.set(key, val);
+    });
+    return params.toString();
+  }
+
+  function postCoverLiveFields() {
+    var frame = els['cover-live-frame'];
+    if (!frame || !frame.contentWindow) return;
+    try {
+      frame.contentWindow.postMessage({ type: 'welink-deck-fields', fields: state.deck.fields }, '*');
+    } catch (e) { /* noop */ }
+  }
+
+  function syncCoverLivePreview(cover) {
+    var frame = els['cover-live-frame'];
+    if (!frame) return;
+    if (!cover) {
+      delete frame.dataset.coverFile;
+      if (frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') {
+        frame.src = 'about:blank';
+      }
+      return;
+    }
+    var url = new URL(cover.file, baseUrl()).href;
+    var hash = coverFieldsHash(cover);
+    if (frame.dataset.coverFile !== cover.file) {
+      frame.dataset.coverFile = cover.file;
+      frame.src = url + (hash ? '#' + hash : '');
+    } else {
+      postCoverLiveFields();
+    }
+  }
+
   function syncFields() {
     els['deck-fields'].querySelectorAll('input[data-deck-field]').forEach(function (input) {
       input.value = state.deck.fields[input.dataset.deckField] || '';
     });
+    var cover = coverPageWithFields();
+    if (cover) syncCoverLivePreview(cover);
   }
 
   /* ---------------- 筛选控件 ---------------- */
@@ -936,12 +1003,15 @@
     els['save-scheme'].disabled = n === 0;
     els['deck-undo'].disabled = state.history.length === 0;
     var deployment = els['local-deployment'];
+    var available = deploymentAvailable();
     var included = deploymentIncluded();
     var deploymentChanged = deployment.classList.contains('is-included') !== included;
-    var deploymentError = deploymentAddError();
+    var capError = deploymentCapacityError();
     deployment.classList.toggle('is-included', included);
-    deployment.disabled = Boolean(deploymentError);
-    deployment.title = deploymentError || '自动补入业务介绍章节：GMP 产品介绍、功能和部署架构';
+    deployment.disabled = !available;
+    deployment.setAttribute('aria-pressed', String(included));
+    deployment.title = included ? '已加入当前方案，点击可移除本地化部署' :
+      (capError || '自动补入业务介绍章节：GMP 产品介绍、功能和部署架构');
     deployment.setAttribute('aria-label', included ? '本地化部署已加入当前方案' : '本地化部署');
     els['local-deployment-mark'].textContent = included ? '✓' : '+';
     if (deploymentChanged && templateById(state.filters.template)) renderGrid();
@@ -953,6 +1023,7 @@
         row.hidden = input ? cover.fields.indexOf(input.dataset.deckField) < 0 : false;
       });
     }
+    syncCoverLivePreview(cover);
     var issue = els['deck-issue'];
     issue.textContent = missing ? '有 ' + missing + ' 页缺失。替换或跳过后可导出演示。' : '';
     issue.hidden = !issue.textContent;
@@ -1186,9 +1257,17 @@
     var index = replacing ? state.replaceIndex : (state.insertIndex ?? state.deck.pages.length);
     rememberDeck();
     state.deck.pages.splice(index, replacing ? 1 : 0, ...(group ? group.pages : [id]));
-    if (!hadCover && coverPageWithFields() && !state.deck.fields.date) {
-      state.deck.fields.date = todayDateStr();
-      syncFields();
+    if (!hadCover && coverPageWithFields()) {
+      var changedFields = false;
+      if (!state.deck.fields.date) {
+        state.deck.fields.date = todayDateStr();
+        changedFields = true;
+      }
+      if (!state.deck.fields.project && state.deck.title.trim()) {
+        state.deck.fields.project = state.deck.title.trim().slice(0, 60);
+        changedFields = true;
+      }
+      if (changedFields) syncFields();
     }
     finishDeckChange();
     var msg = group ? '已加入「' + group.title + '」整组，共 ' + group.pages.length + ' 页' :
@@ -1483,7 +1562,9 @@
     var tags = Array.isArray(p.tags) && p.tags.length ? ' · 标签：' + p.tags.join(' / ') : '';
     var meta = [catLabel(p.category), sourceOf(p) + (p.source && p.source.slideId ? ' / ' + p.source.slideId : ''), p.industry, p.updatedAt];
     els['page-preview-meta'].textContent = meta.filter(Boolean).join(' · ') + tags;
-    els['page-preview-frame'].src = new URL(p.file, baseUrl()).href;
+    var previewUrl = new URL(p.file, baseUrl()).href;
+    var previewHash = Array.isArray(p.fields) && p.fields.length ? coverFieldsHash(p) : '';
+    els['page-preview-frame'].src = previewUrl + (previewHash ? '#' + previewHash : '');
     state.previewPageId = p.id;
     var idx = state.previewOrder.indexOf(p.id);
     var total = state.previewOrder.length;
@@ -1805,8 +1886,11 @@
     els['deck-panel'].inert = drawerMedia.matches && !open;
     els.main.inert = open;
     els['workspace-bottom'].inert = open;
-    if (open) els['panel-close'].focus();
-    else {
+    if (open) {
+      els['panel-close'].focus();
+      postCoverLiveFields();
+      requestAnimationFrame(postCoverLiveFields);
+    } else {
       els['deck-tools'].open = false;
       if (restoreFocus && drawerMedia.matches) els['deck-toggle'].focus();
     }
@@ -1873,7 +1957,7 @@
       if (drawerMedia.matches) setPanelOpen(true);
       else els['recommendation-toggle'].focus();
     });
-    els['local-deployment'].addEventListener('click', addLocalDeployment);
+    els['local-deployment'].addEventListener('click', toggleLocalDeployment);
 
     // 网格：加入方案
     els['page-grid'].addEventListener('click', function (e) {
@@ -1881,9 +1965,20 @@
       if (add) addPage(add.dataset.memberId);
     });
 
-    // 方案标题（自动保存）
+    // 方案标题（自动保存并联动封面默认项目名称）
     els['deck-title'].addEventListener('input', function () {
+      var prevTitle = state.deck.title;
       state.deck.title = els['deck-title'].value;
+      syncTitleAttr();
+      if (coverPageWithFields()) {
+        var prevProject = prevTitle.trim().slice(0, 60);
+        if (!state.deck.fields.project || state.deck.fields.project === prevProject) {
+          var nextProject = state.deck.title.trim().slice(0, 60);
+          if (nextProject) state.deck.fields.project = nextProject;
+          else delete state.deck.fields.project;
+          syncFields();
+        }
+      }
       saveDraft();
     });
     els['deck-fields'].addEventListener('input', function (e) {
@@ -1891,7 +1986,14 @@
       if (!field) return;
       if (e.target.value) state.deck.fields[field] = e.target.value;
       else delete state.deck.fields[field];
+      postCoverLiveFields();
       saveDraft();
+    });
+    els['cover-live-frame'].addEventListener('load', postCoverLiveFields);
+    els['cover-live-preview'].addEventListener('click', function () {
+      var cover = coverPageWithFields();
+      var idx = cover ? state.deck.pages.indexOf(cover.id) : 0;
+      openDeckPreview(idx >= 0 ? idx : 0);
     });
     els['deck-undo'].addEventListener('click', undoDeck);
     els['deck-insert'].addEventListener('change', function () {
@@ -2052,6 +2154,7 @@
     readQuery();
     loadDraft();
     els['deck-title'].value = state.deck.title;
+    syncTitleAttr();
     syncFields();
     loadSchemes();
     renderSchemes();

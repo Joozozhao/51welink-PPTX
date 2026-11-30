@@ -154,7 +154,7 @@ summary::-webkit-details-marker { display: none; }
   justify-content: flex-start;
   gap: 6px;
   min-width: 112px;
-  width: clamp(154px, 15vw, 224px);
+  width: clamp(154px, 16vw, 256px);
   flex: 1 1 auto;
   height: 38px;
   padding: 0 12px;
@@ -277,7 +277,17 @@ summary::-webkit-details-marker { display: none; }
   white-space: nowrap;
 }
 .deployment-option:hover:not(:disabled) { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); }
-.deployment-option.is-included { border-color: #8db5ff; background: #e8f0ff; color: var(--blue-dark); opacity: 1; }
+.deployment-option.is-included {
+  border-color: #6aa0ff;
+  background: #e6efff;
+  color: var(--blue-dark);
+  cursor: pointer;
+  opacity: 1;
+}
+.deployment-option.is-included:hover:not(:disabled) {
+  border-color: var(--blue);
+  background: #dce8ff;
+}
 .search-box {
   display: flex;
   flex: 1;
@@ -725,22 +735,73 @@ summary::-webkit-details-marker { display: none; }
 .panel-body > * { flex: none; }
 .deck-fields {
   min-width: 0;
-  padding: 10px 12px;
+  padding: 10px 11px;
   border: 1px solid var(--line-strong);
   border-radius: 11px;
   background: #fff;
+  container-type: inline-size;
 }
-.fields-body { display: grid; gap: 7px; }
-.deck-fields .field {
-  grid-template-columns: 56px minmax(0, 1fr);
+.deck-fields-layout {
+  display: grid;
+  grid-template-columns: clamp(134px, 37%, 168px) minmax(0, 1fr);
+  gap: 10px;
   align-items: center;
-  gap: 8px;
 }
-.deck-fields .field-label { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.cover-live-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0d2548;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+.cover-live-btn:hover {
+  border-color: var(--blue);
+  box-shadow: 0 4px 12px rgba(9, 88, 236, .16);
+}
+.cover-live-frame-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0d2548;
+}
+.cover-live-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  pointer-events: none;
+}
+.cover-live-badge {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(10, 26, 54, .78);
+  color: #eef4ff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  pointer-events: none;
+  transition: background-color 0.15s ease;
+}
+.cover-live-btn:hover .cover-live-badge { background: var(--blue); }
+.fields-body { display: grid; gap: 6px; min-width: 0; }
+.deck-fields .field {
+  grid-template-columns: 50px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+}
+.deck-fields .field-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
 .deck-fields .field input {
-  min-height: 34px;
-  padding: 5px 9px;
-  font-size: 13px;
+  min-height: 30px;
+  padding: 4px 8px;
+  font-size: 12.5px;
   background: #f8faff;
   transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -749,6 +810,17 @@ summary::-webkit-details-marker { display: none; }
   border-color: var(--blue);
   background: #fff;
   box-shadow: 0 0 0 3px var(--blue-soft);
+}
+@container (max-width: 344px) {
+  .deck-fields-layout {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 8px;
+  }
+  .deck-fields .field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .deck-fields .field-label { font-size: 11px; }
 }
 .field { display: grid; min-width: 0; gap: 4px; }
 .field-label, .insert-tools label { color: var(--muted); font-size: 12px; font-weight: 650; }
@@ -1150,7 +1222,7 @@ button.deck-thumb:hover { border-color: var(--blue); transform: scale(1.03); }
   .panel-body { padding: 12px 14px calc(20px + env(safe-area-inset-bottom)); }
   .deck-entry, .deck-member { gap: 7px; }
   .deck-fields { padding: 10px 11px; }
-  .deck-fields .field input { min-height: 38px; font-size: 16px; }
+  .deck-fields .field input { min-height: 36px; font-size: 16px; }
   .preview-stage { padding: 10px; }
   .preview-stage iframe { width: 100%; }
   .deck-preview-body { padding: 10px; gap: 12px; }

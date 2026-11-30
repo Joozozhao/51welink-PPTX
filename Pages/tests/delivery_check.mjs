@@ -217,14 +217,34 @@ try {
   await chooseRecommendation(page, 'sms-client-brief');
   await page.click('#apply-recommendation');
   await page.locator('#deck-fields').waitFor({state: 'visible'});
+  await page.locator('#cover-live-preview').waitFor({state: 'visible'});
+  const [livePreviewBox, fieldsBodyBox] = await Promise.all([
+    page.locator('#cover-live-preview').boundingBox(),
+    page.locator('#deck-fields .fields-body').boundingBox()
+  ]);
+  assert(livePreviewBox && fieldsBodyBox && livePreviewBox.x + livePreviewBox.width <= fieldsBodyBox.x + 2, 'Live cover preview must sit left of the fields');
   const expectedToday = await page.evaluate(() => {
     const d = new Date();
     return String(d.getFullYear()) + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   });
   assert.equal(await page.locator('[data-deck-field="date"]').inputValue(), expectedToday);
+  const liveCover = page.frameLocator('#cover-live-frame');
+  await liveCover.locator('[data-deck-field="date"]').filter({hasText: expectedToday}).waitFor();
+  await page.fill('#deck-title', '联动封面标题');
+  assert.equal(await page.locator('[data-deck-field="project"]').inputValue(), '联动封面标题');
+  await liveCover.locator('[data-deck-field="project"]').filter({hasText: '联动封面标题'}).waitFor();
+  await page.fill('#deck-title', '企业短信客户汇报');
+  assert.equal(await page.locator('[data-deck-field="project"]').inputValue(), '企业短信客户汇报');
   await page.fill('[data-deck-field="customer"]', '短信验收客户');
   await page.fill('[data-deck-field="project"]', '短信项目验收');
   await page.fill('[data-deck-field="date"]', '2026-11-26');
+  assert.equal(await page.locator('#deck-title').inputValue(), '企业短信客户汇报');
+  await liveCover.locator('[data-deck-field="customer"]').filter({hasText: '短信验收客户'}).waitFor();
+  await liveCover.locator('[data-deck-field="project"]').filter({hasText: '短信项目验收'}).waitFor();
+  await liveCover.locator('[data-deck-field="date"]').filter({hasText: '2026-11-26'}).waitFor();
+  await page.click('#cover-live-preview');
+  await page.waitForSelector('#deck-preview-dialog[open]');
+  await page.locator('#deck-preview-dialog button[data-close]').click();
   await openDisclosure(page, '#deck-tools');
   const [templateDownload] = await Promise.all([page.waitForEvent('download'), page.click('#export-json')]);
   const templatePath = path.join(output, 'sms-template.deck.json');
@@ -365,13 +385,20 @@ try {
   await importPages('局部 GMP 产品页', partialDeployment);
   await deployment.click();
   assert.deepEqual(await draftPages(), completeDeployment);
-  assert(await deployment.isDisabled());
+  assert(await deployment.isEnabled());
+  assert.equal(await deployment.getAttribute('aria-pressed'), 'true');
   assert.equal(await deployment.getAttribute('aria-label'), '本地化部署已加入当前方案');
+  await deployment.click();
+  assert.deepEqual(await draftPages(), original);
+  assert.equal(await deployment.getAttribute('aria-pressed'), 'false');
+  await page.click('#deck-undo');
+  assert.deepEqual(await draftPages(), completeDeployment);
   await page.click('#deck-undo');
   assert.deepEqual(await draftPages(), partialDeployment);
   await deployment.click();
   await page.reload({waitUntil: 'networkidle'});
-  assert(await deployment.isDisabled());
+  assert(await deployment.isEnabled());
+  assert.equal(await deployment.getAttribute('aria-pressed'), 'true');
   assert.deepEqual(await draftPages(), completeDeployment);
 
   for (const groupId of ['sms-property', 'sms-tourism']) {
@@ -422,12 +449,18 @@ try {
   console.log('Local deployment ignores manual insertion position, keeps deck fields and reuses partial GMP pages');
 
   await importPages('部署容量验收', almostFull);
-  assert(await deployment.isDisabled());
+  assert(await deployment.isEnabled());
   assert.match(await deployment.getAttribute('title'), /还剩 1 个/);
+  await deployment.click();
   assert.deepEqual(await draftPages(), almostFull);
+  await page.locator('.toast.toast-error').first().waitFor({state: 'visible'});
   await importPages('部署替换验收', ['retired-page-fixture']);
   await page.getByRole('button', {name: '替换缺失的第 1 页'}).click();
-  assert(await deployment.isDisabled());
+  assert(await deployment.isEnabled());
+  await deployment.click();
+  assert.equal(await page.locator('#placement-guide').isHidden(), true);
+  assert.deepEqual(await draftPages(), ['retired-page-fixture', ...deploymentPages]);
+  await page.getByRole('button', {name: '替换缺失的第 1 页'}).click();
   await page.getByRole('button', {name: '取消替换'}).click();
   assert(await deployment.isEnabled());
   assert.deepEqual(pageErrors, [], 'No runtime errors during local deployment assembly');
@@ -493,9 +526,12 @@ try {
     return rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight;
   }));
   await mobileDeployment.tap();
-  assert(await mobileDeployment.isDisabled());
+  assert(await mobileDeployment.isEnabled());
+  assert.equal(await mobileDeployment.getAttribute('aria-pressed'), 'true');
   const newDeploymentPages = deploymentPages.filter(id => !recommendation.pages.includes(id));
   assert.equal(await mobilePage.getByTestId('deck-count-toggle').innerText(), String(recommendation.pages.length + newDeploymentPages.length));
+  await mobileDeployment.tap();
+  assert.equal(await mobileDeployment.getAttribute('aria-pressed'), 'false');
 
   await mobileContext.close();
 

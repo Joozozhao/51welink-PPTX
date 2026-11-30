@@ -66,8 +66,8 @@ const CURATED = [
   { cat: 'case', id: 'corp-case-internet', deck: 'Corp', sid: 's30', title: '服务客户 · 互联网与智慧出行', tags: ['互联网客户', '新能源车企', '智慧出行'] },
   // end
   { cat: 'end', id: 'umc-end-service', deck: 'UMC', sid: 's25', title: '极致服务理念 · 7×24 全天候保障', tags: ['服务理念', '7x24', '客户价值'] },
-  { cat: 'end', id: 'corp-end-thanks', deck: 'Corp', sid: 's31', title: 'THANKS · 感谢聆听（企业版）', tags: ['封底', '联系我们', '深色'] },
-  { cat: 'end', id: 'push-end-thanks', deck: 'Push', sid: 's27', title: 'THANKS · 感谢聆听（通信版）', tags: ['封底', '联系我们', '深色'] }
+  { cat: 'end', id: 'corp-end-thanks', deck: 'Corp', sid: 's31', title: 'THANKS · 期待与您合作（企业版）', tags: ['封底', '联系我们', '深色'] },
+  { cat: 'end', id: 'push-end-thanks', deck: 'Push', sid: 's27', title: 'THANKS · 期待与您合作（通信版）', tags: ['封底', '联系我们', '深色'] }
 ];
 
 const categories = [

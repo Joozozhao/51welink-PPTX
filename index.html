@@ -7,189 +7,1006 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
-    --navy: #0A1F44;
-    --blue: #2E6FE8;
-    --red: #F02D4E;
+    --navy-950: #06162f;
+    --navy-900: #0a1f44;
+    --navy-800: #123a7a;
+    --blue: #2e6fe8;
+    --blue-light: #8fb4ff;
+    --red: #f02d4e;
+    --amber: #f3ad42;
+    --green: #55d69a;
+    --ink: #f7f9ff;
+    --muted: rgba(225, 234, 255, 0.64);
+    --faint: rgba(225, 234, 255, 0.42);
+    --line: rgba(255, 255, 255, 0.12);
+    --panel: rgba(255, 255, 255, 0.055);
     --font-body: "Archivo", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-    --font-num: "Archivo", "Helvetica Neue", "PingFang SC", "Noto Sans SC", sans-serif;
+    --pad-x: clamp(22px, 4vw, 72px);
+}
+html {
+    background: var(--navy-950);
+    scroll-behavior: smooth;
 }
 body {
-    font-family: var(--font-body);
-    background: var(--navy);
-    color: #fff;
     min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    overflow-x: hidden;
+    background: var(--navy-950);
+    color: var(--ink);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
 }
-.bg-glow {
-    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(46, 111, 232, 0.46); color: #fff; }
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background:
-        radial-gradient(60% 50% at 85% 15%, rgba(46,111,232,0.28) 0%, transparent 70%),
-        radial-gradient(50% 45% at 10% 90%, rgba(240,45,78,0.16) 0%, transparent 70%),
-        linear-gradient(150deg, #0A1F44 0%, #123A7A 65%, #1B4FA0 100%);
+        radial-gradient(54% 48% at 88% 4%, rgba(46,111,232,0.34) 0%, transparent 72%),
+        radial-gradient(44% 36% at 4% 54%, rgba(240,45,78,0.13) 0%, transparent 76%),
+        linear-gradient(145deg, #071730 0%, #0a1f44 42%, #103572 100%);
+}
+.bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.24;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.045) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
 }
 .wrap {
-    position: relative; z-index: 1;
-    width: min(1400px, 92vw);
-    margin: 0 auto;
-    padding: 56px 0 72px;
-    flex: 1;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0 var(--pad-x) 56px;
     display: flex;
     flex-direction: column;
 }
-.top { display: flex; justify-content: space-between; align-items: center; }
-.top img { height: 34px; }
-.top .en {
-    font-family: var(--font-num); font-size: 13px;
-    letter-spacing: 4px; color: rgba(255,255,255,0.5);
+.topbar {
+    width: 100%;
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
 }
-.hero { margin: 72px 0 56px; }
-.hero .bar { width: 64px; height: 5px; background: var(--red); border-radius: 3px; margin-bottom: 24px; }
-.hero h1 { font-size: 52px; font-weight: 700; letter-spacing: 2px; }
-.hero p { margin-top: 14px; font-size: 17px; color: rgba(255,255,255,0.6); letter-spacing: 1px; }
-.cards {
+.brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+.brand img {
+    display: block;
+    width: auto;
+    height: 34px;
+}
+.top-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.4px;
+}
+.top-meta .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 16px rgba(240, 45, 78, 0.8);
+}
+.hero {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 40px;
+    padding: clamp(48px, 7vw, 94px) 0 clamp(34px, 4.6vw, 58px);
 }
-.card {
-    display: flex; flex-direction: column; gap: 12px;
-    padding: 30px 28px 26px;
-    background: rgba(255,255,255,0.06);
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+.eyebrow::before {
+    content: "";
+    width: 34px;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--red);
+}
+.hero h1 {
+    max-width: 980px;
+    font-size: clamp(46px, 6.4vw, 94px);
+    font-weight: 760;
+    line-height: 0.98;
+    letter-spacing: -3px;
+}
+.hero h1 span { color: rgba(247, 249, 255, 0.42); }
+.hero-copy {
+    max-width: 690px;
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: clamp(15px, 1.3vw, 18px);
+    line-height: 1.8;
+}
+.hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    gap: clamp(22px, 3vw, 44px);
+    padding-bottom: 7px;
+}
+.hero-fact {
+    min-width: 84px;
+    padding-top: 11px;
+    border-top: 1px solid var(--line);
+}
+.hero-fact strong {
+    display: block;
+    color: #fff;
+    font-size: 24px;
+    line-height: 1;
+}
+.hero-fact span {
+    display: block;
+    margin-top: 8px;
+    color: var(--faint);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+.studio-feature {
+    position: relative;
+    width: 100%;
+    min-height: 458px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(380px, 0.98fr);
+    align-items: center;
+    gap: clamp(42px, 6vw, 96px);
+    overflow: hidden;
+    padding: clamp(34px, 5vw, 72px);
+    border: 1px solid rgba(143, 180, 255, 0.2);
+    border-radius: 28px;
+    background:
+        linear-gradient(116deg, rgba(14, 42, 91, 0.98) 0%, rgba(8, 26, 58, 0.98) 60%, rgba(13, 45, 100, 0.94) 100%);
+    box-shadow:
+        0 36px 90px rgba(0, 8, 25, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: #fff;
+    text-decoration: none;
+    isolation: isolate;
+    transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+.studio-feature::before {
+    content: "";
+    position: absolute;
+    width: 540px;
+    height: 540px;
+    right: -190px;
+    top: -260px;
+    z-index: -1;
+    border: 1px solid rgba(143, 180, 255, 0.16);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 82px rgba(46, 111, 232, 0.055),
+        0 0 0 164px rgba(46, 111, 232, 0.035);
+}
+.studio-feature::after {
+    content: "";
+    position: absolute;
+    left: clamp(34px, 5vw, 72px);
+    bottom: 0;
+    width: 86px;
+    height: 4px;
+    border-radius: 4px 4px 0 0;
+    background: var(--red);
+}
+.studio-feature:hover {
+    transform: translateY(-3px);
+    border-color: rgba(143, 180, 255, 0.42);
+    box-shadow:
+        0 44px 100px rgba(0, 8, 25, 0.44),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.studio-feature:focus-visible,
+.product-card:focus-visible,
+.resource-card:focus-visible {
+    outline: 3px solid rgba(143, 180, 255, 0.9);
+    outline-offset: 4px;
+}
+.feature-copy { position: relative; z-index: 2; }
+.feature-kicker {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.6px;
+}
+.feature-kicker .tool-badge {
+    padding: 6px 10px;
+    border: 1px solid rgba(143, 180, 255, 0.24);
+    border-radius: 99px;
+    background: rgba(46, 111, 232, 0.12);
+}
+.feature-copy h2 {
+    margin-top: 20px;
+    font-size: clamp(39px, 4.5vw, 68px);
+    line-height: 1.08;
+    letter-spacing: -1.8px;
+}
+.feature-copy > p {
+    max-width: 670px;
+    margin-top: 19px;
+    color: var(--muted);
+    font-size: clamp(14px, 1.18vw, 17px);
+    line-height: 1.8;
+}
+.studio-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(22px, 3vw, 42px);
+    margin-top: 28px;
+}
+.studio-meta span {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    color: var(--faint);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+.studio-meta strong {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 700;
+}
+.feature-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 31px;
+    padding: 13px 19px;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--navy-900);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+}
+.feature-action::after {
+    content: "→";
+    font-size: 17px;
+    transition: transform 0.22s ease;
+}
+.studio-feature:hover .feature-action::after { transform: translateX(4px); }
+.studio-ui {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    padding: 8px;
     border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 19px;
+    background: rgba(3, 13, 32, 0.56);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.34);
+    transform: perspective(1400px) rotateY(-3deg) rotateX(1deg);
+    transition: transform 0.36s ease;
+}
+.studio-feature:hover .studio-ui {
+    transform: perspective(1400px) rotateY(0deg) rotateX(0deg) translateY(-2px);
+}
+.mock-window {
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 13px;
+    background: #f4f7fc;
+}
+.mock-bar {
+    height: 37px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    background: var(--navy-900);
+}
+.mock-bar i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+}
+.mock-bar b {
+    margin-left: 7px;
+    color: rgba(255,255,255,0.86);
+    font-size: 8px;
+    letter-spacing: 0.8px;
+}
+.mock-bar span {
+    margin-left: auto;
+    color: rgba(255,255,255,0.4);
+    font-size: 7px;
+    letter-spacing: 0.6px;
+}
+.mock-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 98px;
+    gap: 11px;
+    padding: 12px;
+    background: #f4f7fc;
+}
+.mock-main { min-width: 0; }
+.mock-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.mock-tabs span {
+    padding: 4px 7px;
+    border-radius: 4px;
+    color: #6e7f96;
+    background: #e9eef6;
+    font-size: 6px;
+}
+.mock-tabs .active {
+    color: #fff;
+    background: var(--blue);
+}
+.mock-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+}
+.mock-page {
+    position: relative;
+    min-height: 70px;
+    overflow: hidden;
+    padding: 9px;
+    border: 1px solid #dce5f1;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 5px 12px rgba(10, 31, 68, 0.05);
+}
+.mock-page::after {
+    content: "";
+    position: absolute;
+    right: -13px;
+    bottom: -16px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(46,111,232,0.09);
+}
+.mock-page strong {
+    display: block;
+    color: var(--navy-900);
+    font-size: 8px;
+    line-height: 1.35;
+}
+.mock-page p {
+    margin-top: 5px;
+    color: #8593a5;
+    font-size: 5.5px;
+    line-height: 1.5;
+}
+.mock-page .mock-line {
+    display: block;
+    width: 30px;
+    height: 2px;
+    margin-top: 8px;
+    border-radius: 2px;
+    background: var(--red);
+}
+.mock-page.dark {
+    border-color: var(--navy-800);
+    background: linear-gradient(145deg, var(--navy-900), #174a98);
+}
+.mock-page.dark strong { color: #fff; }
+.mock-page.dark p { color: rgba(255,255,255,0.52); }
+.mock-scheme {
+    padding: 9px;
+    border: 1px solid #dce5f1;
+    border-radius: 6px;
+    background: #fff;
+}
+.mock-scheme small {
+    display: block;
+    margin-bottom: 8px;
+    color: #8a98aa;
+    font-size: 6px;
+}
+.mock-scheme-item {
+    display: grid;
+    grid-template-columns: 16px minmax(0, 1fr);
+    gap: 5px;
+    align-items: center;
+    margin-bottom: 6px;
+}
+.mock-scheme-item b {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 12px;
+    border-radius: 2px;
+    background: #eaf0fa;
+    color: var(--blue);
+    font-size: 5px;
+}
+.mock-scheme-item span {
+    overflow: hidden;
+    color: #526276;
+    font-size: 5.5px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.profile-dot {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 12px;
+    color: #8897aa;
+    font-size: 5.5px;
+}
+.profile-dot::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--green);
+}
+.section {
+    padding-top: clamp(58px, 7vw, 92px);
+}
+.section-head {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 34px;
+    margin-bottom: 27px;
+}
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.section-index {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+.section-heading h2 {
+    font-size: clamp(25px, 2.4vw, 34px);
+    font-weight: 680;
+    letter-spacing: -0.5px;
+}
+.section-note {
+    max-width: 460px;
+    color: var(--faint);
+    font-size: 13px;
+    line-height: 1.65;
+    text-align: right;
+}
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+.product-card {
+    --accent: var(--blue);
+    position: relative;
+    min-height: 276px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 27px;
+    border: 1px solid var(--line);
     border-radius: 18px;
-    text-decoration: none; color: #fff;
-    backdrop-filter: blur(8px);
-    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    background: var(--panel);
+    color: #fff;
+    text-decoration: none;
+    transition:
+        transform 0.25s ease,
+        background 0.25s ease,
+        border-color 0.25s ease;
 }
-.card:hover {
+.product-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 27px;
+    width: 44px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: var(--accent);
+}
+.product-card::after {
+    content: "";
+    position: absolute;
+    right: -66px;
+    bottom: -90px;
+    width: 210px;
+    height: 210px;
+    border: 1px solid rgba(255,255,255,0.075);
+    border-radius: 50%;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+.product-card:hover {
     transform: translateY(-5px);
-    background: rgba(255,255,255,0.10);
-    border-color: rgba(255,255,255,0.28);
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.085);
 }
-.card .tag {
+.product-card:hover::after {
+    transform: scale(1.12);
+    border-color: rgba(255,255,255,0.14);
+}
+.product-card.wide { grid-column: span 2; }
+.product-card.amber { --accent: var(--amber); }
+.product-card.green { --accent: var(--green); }
+.product-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.product-code {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.1px;
+}
+.product-format {
+    color: var(--faint);
+    font-size: 10px;
+    letter-spacing: 0.7px;
+}
+.product-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    margin: 23px 0 17px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 11px;
+    background: rgba(255,255,255,0.055);
+    color: var(--accent);
+}
+.product-icon svg {
+    width: 22px;
+    height: 22px;
+}
+.product-card h3 {
+    position: relative;
+    z-index: 1;
+    max-width: 590px;
+    font-size: clamp(19px, 1.7vw, 24px);
+    line-height: 1.35;
+    letter-spacing: -0.25px;
+}
+.product-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    margin-top: 11px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.72;
+}
+.product-note {
     align-self: flex-start;
-    font-family: var(--font-num); font-size: 12px; font-weight: 700;
-    letter-spacing: 2px; padding: 5px 12px; border-radius: 12px;
+    margin-top: 14px;
+    padding: 5px 9px;
+    border: 1px solid rgba(243,173,66,0.2);
+    border-radius: 5px;
+    background: rgba(243,173,66,0.08);
+    color: #ffd18a;
+    font-size: 10px;
 }
-.card h2 { font-size: 23px; font-weight: 700; }
-.card p { font-size: 14.5px; line-height: 1.7; color: rgba(255,255,255,0.62); flex: 1; }
-.card .note {
-    flex: none;
-    font-size: 12.5px;
-    color: #FFC96B;
-    background: rgba(245,158,11,0.12);
-    border-radius: 8px;
-    padding: 6px 12px;
+.product-open {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 24px;
+    color: rgba(255,255,255,0.78);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.5px;
 }
-.card .go {
-    font-family: var(--font-num); font-size: 13px; letter-spacing: 1px;
-    color: rgba(255,255,255,0.85); display: inline-flex; align-items: center; gap: 8px;
+.product-open::after {
+    content: "↗";
+    color: var(--accent);
+    font-size: 15px;
+    transition: transform 0.22s ease;
 }
-.card .go::after { content: "→"; transition: transform 0.25s ease; }
-.card:hover .go::after { transform: translateX(4px); }
-.tag-blue  { background: rgba(46,111,232,0.22); color: #8FB4FF; }
-.tag-green { background: rgba(22,163,74,0.25);  color: #7FE0A8; }
-.tag-amber { background: rgba(245,158,11,0.22); color: #FFC96B; }
-.tag-red   { background: rgba(240,45,78,0.22);  color: #FF9DB0; }
+.product-card:hover .product-open::after { transform: translate(3px, -3px); }
+.resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+.resource-card {
+    min-height: 142px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+    align-items: center;
+    padding: 25px 27px;
+    border: 1px solid var(--line);
+    border-radius: 17px;
+    background: rgba(255,255,255,0.035);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.resource-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255,255,255,0.23);
+    background: rgba(255,255,255,0.065);
+}
+.resource-kicker {
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.resource-card h3 {
+    margin-top: 8px;
+    font-size: 20px;
+}
+.resource-card p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+.resource-arrow {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 50%;
+    color: rgba(255,255,255,0.82);
+    font-size: 17px;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+.resource-card:hover .resource-arrow {
+    transform: rotate(-8deg);
+    border-color: rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.08);
+}
 .foot {
-    margin-top: auto; padding-top: 56px;
-    font-size: 13px; color: rgba(255,255,255,0.38); letter-spacing: 1px;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: clamp(64px, 8vw, 104px);
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    color: var(--faint);
+    font-size: 11px;
+    letter-spacing: 0.65px;
 }
-.foot a { color: rgba(255,255,255,0.55); text-decoration: none; }
+.foot a {
+    color: rgba(255,255,255,0.62);
+    text-decoration: none;
+}
 .foot a:hover { color: #fff; }
-@media (max-width: 1100px) {
-    .cards { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1180px) {
+    .hero {
+        grid-template-columns: 1fr;
+        align-items: start;
+    }
+    .hero-facts { padding-top: 8px; }
+    .studio-feature {
+        grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+        gap: 38px;
+    }
+    .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .product-card.wide { grid-column: span 2; }
 }
-@media (max-width: 640px) {
-    .hero h1 { font-size: 34px; }
-    .wrap { padding-top: 36px; }
-    .cards { grid-template-columns: 1fr; }
+@media (max-width: 880px) {
+    .studio-feature {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+    .studio-ui {
+        width: min(620px, 100%);
+        transform: none;
+    }
+    .studio-feature:hover .studio-ui { transform: translateY(-2px); }
+    .section-head {
+        align-items: start;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .section-note { text-align: left; }
+}
+@media (max-width: 660px) {
+    .wrap { padding-bottom: 34px; }
+    .topbar { min-height: 70px; }
+    .brand img { height: 28px; }
+    .top-meta span:first-child { display: none; }
+    .top-meta { gap: 10px; letter-spacing: 1.5px; }
+    .hero { padding-top: 44px; }
+    .hero h1 { letter-spacing: -2px; }
+    .hero-facts {
+        width: 100%;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+    }
+    .studio-feature {
+        padding: 28px 22px 31px;
+        border-radius: 21px;
+    }
+    .studio-feature::after { left: 22px; }
+    .feature-copy h2 { letter-spacing: -1px; }
+    .feature-kicker {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .mock-body { grid-template-columns: 1fr; }
+    .mock-scheme { display: none; }
+    .product-grid,
+    .resource-grid { grid-template-columns: 1fr; }
+    .product-card.wide { grid-column: auto; }
+    .product-card { min-height: 250px; }
+    .foot {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
 </style>
 </head>
 <body>
-<div class="bg-glow"></div>
+<div class="bg" aria-hidden="true"></div>
 <div class="wrap">
-    <div class="top">
-        <img src="Push/assets/logo_white.png" alt="微网通联">
-        <div class="en">51WELINK.COM</div>
-    </div>
-    <div class="hero">
-        <div class="bar"></div>
-        <h1>产品资料中心</h1>
-        <p>微网通联 · 云通信平台产品资料与品牌资源</p>
-    </div>
-    <div class="cards">
-        <a class="card" href="Pages/index.html">
-            <span class="tag tag-blue">PAGES</span>
-            <h2>公共页面组装站</h2>
-            <p>从统一设计的公共页面库选页，调整顺序、保存演示方案，预览并导出 PDF。</p>
-            <span class="go">选择页面 · 组装演示</span>
+    <header class="topbar">
+        <a class="brand" href="index.html" aria-label="微网通联产品资料中心">
+            <img src="UMC/assets/logo_white.png" alt="微网通联">
         </a>
-        <a class="card" href="Corp/index.html">
-            <span class="tag tag-blue">CORP</span>
-            <h2>微网通联企业与业务介绍</h2>
-            <p>国内领先的新媒体及智慧车场运营商：公司概况、全业务矩阵（云通信/GMP/快停付/泊聚量/聚微能源）、标杆客户与发展历程。</p>
-            <span class="go">查看演示 · PDF / PPTX 下载</span>
+        <div class="top-meta">
+            <span>PRODUCT MATERIAL LIBRARY</span>
+            <span class="dot" aria-hidden="true"></span>
+            <span>2026</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="page-title">
+            <div>
+                <div class="eyebrow">BRAND &amp; PRODUCT MATERIALS</div>
+                <h1 id="page-title">产品资料中心<span>.</span></h1>
+                <p class="hero-copy">从现成演示方案到可自由组合的公共页面，一站找到产品故事、行业方案与品牌资产。</p>
+            </div>
+            <div class="hero-facts" aria-label="资料概览">
+                <div class="hero-fact">
+                    <strong>05</strong>
+                    <span>产品演示</span>
+                </div>
+                <div class="hero-fact">
+                    <strong>102</strong>
+                    <span>公共页面</span>
+                </div>
+                <div class="hero-fact">
+                    <strong>PDF</strong>
+                    <span>PDF / PPTX</span>
+                </div>
+            </div>
+        </section>
+
+        <a class="studio-feature" href="Pages/index.html" aria-labelledby="studio-title">
+            <div class="feature-copy">
+                <div class="feature-kicker">
+                    <span class="tool-badge">TOOL 01</span>
+                    <span>DOCUMENT ASSEMBLY</span>
+                </div>
+                <h2 id="studio-title">公众页面组装站</h2>
+                <p>不是下载一份固定材料，而是从统一设计页面库中按需选页、调整顺序、保存方案，再导出可直接汇报的 PDF 或继续编辑的 PPTX。</p>
+                <div class="studio-meta" aria-label="组装站能力">
+                    <span><strong>102</strong>页公共素材</span>
+                    <span><strong>7</strong>类页面结构</span>
+                    <span><strong>16</strong>套方案模板</span>
+                </div>
+                <span class="feature-action">进入组装站</span>
+            </div>
+
+            <div class="studio-ui" aria-hidden="true">
+                <div class="mock-window">
+                    <div class="mock-bar">
+                        <i></i><i></i><i></i>
+                        <b>组装站</b>
+                        <span>4 PAGES · READY</span>
+                    </div>
+                    <div class="mock-body">
+                        <div class="mock-main">
+                            <div class="mock-tabs">
+                                <span>全部</span>
+                                <span class="active">封面</span>
+                                <span>章节</span>
+                                <span>行业</span>
+                            </div>
+                            <div class="mock-grid">
+                                <div class="mock-page dark">
+                                    <strong>客户汇报</strong>
+                                    <p>CLIENT PRESENTATION</p>
+                                    <span class="mock-line"></span>
+                                </div>
+                                <div class="mock-page">
+                                    <strong>行业需求分析</strong>
+                                    <p>场景、客群与通信价值</p>
+                                    <span class="mock-line"></span>
+                                </div>
+                                <div class="mock-page">
+                                    <strong>平台接入方案</strong>
+                                    <p>通道、接口与部署方式</p>
+                                    <span class="mock-line"></span>
+                                </div>
+                                <div class="mock-page dark">
+                                    <strong>试点验收</strong>
+                                    <p>上线路径与验收标准</p>
+                                    <span class="mock-line"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <aside class="mock-scheme">
+                            <small>当前方案 · 4 页</small>
+                            <div class="mock-scheme-item"><b>01</b><span>客户汇报</span></div>
+                            <div class="mock-scheme-item"><b>02</b><span>需求分析</span></div>
+                            <div class="mock-scheme-item"><b>03</b><span>解决方案</span></div>
+                            <div class="mock-scheme-item"><b>04</b><span>实施验收</span></div>
+                            <div class="profile-dot">可继续编辑</div>
+                        </aside>
+                    </div>
+                </div>
+            </div>
         </a>
-        <a class="card" href="UMC/index.html">
-            <span class="tag tag-blue">UMC</span>
-            <h2>微网通联业务介绍</h2>
-            <p>云通信产品服务矩阵：GMP 平台、企业短信、语音验证、语音线路、5G 消息、一键认证。</p>
-            <p class="note">※ 不包含「消息推送」产品</p>
-            <span class="go">查看演示 · PDF / PPTX 下载</span>
-        </a>
-        <a class="card" href="Push/index.html">
-            <span class="tag tag-blue">PUSH</span>
-            <h2>微网通联业务介绍</h2>
-            <p>云通信产品服务矩阵：GMP 平台、企业短信、语音验证、语音线路、5G 消息、消息推送、一键认证。</p>
-            <span class="go">查看演示 · PDF / PPTX 下载</span>
-        </a>
-        <a class="card" href="Voice/index.html">
-            <span class="tag tag-green">VOICE</span>
-            <h2>语音通信服务解决方案</h2>
-            <p>全场景语音线路一站式方案：呼出 / 呼入 / 人工 / 国际线路，TTS 播报、智能录音、VOS3000 对接。</p>
-            <span class="go">查看演示 · PDF / PPTX 下载</span>
-        </a>
-        <a class="card" href="One/index.html">
-            <span class="tag tag-blue">ONE</span>
-            <h2>一键登录产品介绍</h2>
-            <p>运营商网关认证与本机号码校验：产品介绍、应用场景、客户案例、接入流程与公司概况。</p>
-            <span class="go">查看演示 · PDF / PPTX 下载</span>
-        </a>
-        <a class="card" href="GMP/index.html">
-            <span class="tag tag-amber">GMP</span>
-            <h2>GMP 本地化部署消息平台</h2>
-            <p>基于跨平台 Java 技术的企业级消息发送与管理平台：产品介绍、产品优势、功能详解与行业案例。</p>
-            <span class="go">查看演示 · PDF / PPTX 下载</span>
-        </a>
-        <a class="card" href="GMP_Hospital/index.html">
-            <span class="tag tag-amber">医疗行业</span>
-            <h2>GMP 医院数字化通信解决方案</h2>
-            <p>医疗行业本地化部署消息管理平台方案，构建安全、高效、智能的医疗通信新引擎。</p>
-            <span class="go">查看演示</span>
-        </a>
-        <a class="card" href="GMP_Quote/index.html">
-            <span class="tag tag-amber">报价</span>
-            <h2>GMP 平台报价文件</h2>
-            <p>GMP 本地化部署消息平台报价文件 V2021.09：版本分类、功能模块与价格明细，可直接在线查看。</p>
-            <span class="go">查看报价</span>
-        </a>
-        <a class="card" href="Yangzijiang_SMS/index.html">
-            <span class="tag tag-green">YANGZIJIANG</span>
-            <h2>扬子江药业短信服务采购项目</h2>
-            <p>扬子江药业集团短信服务采购项目讲标方案：需求理解、技术架构、服务保障与实施计划。</p>
-            <span class="go">查看演示</span>
-        </a>
-        <a class="card" href="Logo/index.html">
-            <span class="tag tag-red">BRAND</span>
-            <h2>品牌 Logo 资源</h2>
-            <p>微网通联品牌标识各版本源文件与导出图，支持在线预览与下载。</p>
-            <span class="go">查看与下载</span>
-        </a>
-    </div>
-    <div class="foot">北京微网通联股份有限公司 · <a href="https://www.51welink.com">www.51welink.com</a></div>
+
+        <section class="section" aria-labelledby="products-title">
+            <div class="section-head">
+                <div class="section-heading">
+                    <span class="section-index">02</span>
+                    <h2 id="products-title">产品与解决方案</h2>
+                </div>
+                <p class="section-note">完整演示方案，适合产品介绍、客户沟通与方案汇报。</p>
+            </div>
+            <div class="product-grid">
+                <a class="product-card wide" href="UMC/index.html">
+                    <div class="product-top">
+                        <span class="product-code">UMC · CLOUD COMMUNICATION</span>
+                        <span class="product-format">PDF + PPTX</span>
+                    </div>
+                    <span class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 15.5 7.5 8.5 12 17l4.5-8.5L20 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <h3>微网通联业务介绍</h3>
+                    <p>云通信产品服务矩阵：GMP 平台、企业短信、语音验证、语音线路、5G 消息与一键认证。</p>
+                    <span class="product-note">本版本不包含「消息推送」产品</span>
+                    <span class="product-open">打开产品演示</span>
+                </a>
+
+                <a class="product-card green" href="Voice/index.html">
+                    <div class="product-top">
+                        <span class="product-code">VOICE</span>
+                        <span class="product-format">PDF + PPTX</span>
+                    </div>
+                    <span class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 10v4M8 7v10M11 4v16M14 7v10M17 9v6M20 11v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <h3>语音通信服务解决方案</h3>
+                    <p>覆盖呼出、呼入、人工与国际线路，支持 TTS 播报、智能录音和 VOS3000 对接。</p>
+                    <span class="product-open">查看语音方案</span>
+                </a>
+
+                <a class="product-card" href="Corp/index.html">
+                    <div class="product-top">
+                        <span class="product-code">CORP</span>
+                        <span class="product-format">PDF + PPTX</span>
+                    </div>
+                    <span class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 20h16M6 20V8l6-4 6 4v12M9 11h1M14 11h1M9 14h1M14 14h1M9 17h1M14 17h1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </span>
+                    <h3>企业与全业务介绍</h3>
+                    <p>公司概况、业务矩阵、标杆客户与发展历程，适合企业级综合介绍。</p>
+                    <span class="product-open">查看企业演示</span>
+                </a>
+
+                <a class="product-card amber" href="GMP/index.html">
+                    <div class="product-top">
+                        <span class="product-code">GMP</span>
+                        <span class="product-format">PDF + PPTX</span>
+                    </div>
+                    <span class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="4" y="4" width="16" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                            <rect x="4" y="15" width="16" height="5" rx="1.5" stroke="currentColor" stroke-width="1.7"/>
+                            <path d="M8 9v6M16 9v6M10 6.5h4M10 17.5h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <h3>GMP 本地化部署消息平台</h3>
+                    <p>企业级消息发送与管理平台，包含产品优势、功能详解和行业应用案例。</p>
+                    <span class="product-open">查看 GMP 产品</span>
+                </a>
+
+                <a class="product-card amber" href="GMP_Hospital/index.html">
+                    <div class="product-top">
+                        <span class="product-code">GMP · HEALTHCARE</span>
+                        <span class="product-format">INDUSTRY</span>
+                    </div>
+                    <span class="product-icon">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.5"/>
+                        </svg>
+                    </span>
+                    <h3>医院数字化通信解决方案</h3>
+                    <p>面向医疗行业的本地化部署消息管理方案，构建安全、高效的患者沟通链路。</p>
+                    <span class="product-open">查看医疗行业方案</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="resources-title">
+            <div class="section-head">
+                <div class="section-heading">
+                    <span class="section-index">03</span>
+                    <h2 id="resources-title">专项与品牌资产</h2>
+                </div>
+                <p class="section-note">报价信息与品牌源文件，供售前沟通和设计制作使用。</p>
+            </div>
+            <div class="resource-grid">
+                <a class="resource-card" href="GMP_Quote/index.html">
+                    <div>
+                        <div class="resource-kicker">QUOTATION · V2021.09</div>
+                        <h3>GMP 平台报价文件</h3>
+                        <p>版本分类、功能模块与价格明细，可直接在线查看。</p>
+                    </div>
+                    <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="resource-card" href="Logo/index.html">
+                    <div>
+                        <div class="resource-kicker">BRAND ASSETS · SOURCE FILES</div>
+                        <h3>品牌 Logo 资源</h3>
+                        <p>品牌标识的源文件与导出版本，支持在线预览和下载。</p>
+                    </div>
+                    <span class="resource-arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="foot">
+        <span>北京微网通联股份有限公司 · PRODUCT MATERIAL LIBRARY</span>
+        <a href="https://www.51welink.com">www.51welink.com</a>
+    </footer>
 </div>
 <script src="https://sdk.51.la/js-sdk-pro.min.js" charset="UTF-8" id="LA_COLLECT"></script>
 <script>LA.init({id:"3RRThptLKJ4Pr8f4",ck:"3RRThptLKJ4Pr8f4"})</script>

@@ -101,7 +101,7 @@
           </ul>
         </nav>
         <button type="button" class="btn deployment-option" id="local-deployment"
-                data-testid="local-deployment" disabled>
+                data-testid="local-deployment" aria-pressed="false" disabled>
           <span id="local-deployment-mark" aria-hidden="true">+</span>本地化部署
         </button>
       </div>
@@ -217,19 +217,27 @@
         浏览器阻止了本地存储。请下载方案 JSON 备份。
       </div>
       <section class="deck-fields" id="deck-fields" aria-label="封面信息" hidden>
-        <div class="fields-body">
-          <label class="field">
-            <span class="field-label">客户名称</span>
-            <input type="text" data-deck-field="customer" placeholder="如：中国工商银行" maxlength="60" autocomplete="off">
-          </label>
-          <label class="field">
-            <span class="field-label">项目名称</span>
-            <input type="text" data-deck-field="project" placeholder="如：企业云通信解决方案" maxlength="60" autocomplete="off">
-          </label>
-          <label class="field">
-            <span class="field-label">汇报日期</span>
-            <input type="date" data-deck-field="date">
-          </label>
+        <div class="deck-fields-layout">
+          <button type="button" class="cover-live-btn" id="cover-live-preview" data-testid="cover-live-preview" aria-label="放大预览封面" title="点击放大预览当前封面">
+            <span class="cover-live-frame-wrap">
+              <iframe id="cover-live-frame" data-testid="cover-live-frame" title="封面实时预览" tabindex="-1"></iframe>
+              <span class="cover-live-badge" aria-hidden="true">实时预览</span>
+            </span>
+          </button>
+          <div class="fields-body">
+            <label class="field">
+              <span class="field-label">客户名称</span>
+              <input type="text" data-deck-field="customer" placeholder="如：中国工商银行" maxlength="60" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field-label">项目名称</span>
+              <input type="text" data-deck-field="project" placeholder="如：企业云通信解决方案" maxlength="60" autocomplete="off">
+            </label>
+            <label class="field">
+              <span class="field-label">汇报日期</span>
+              <input type="date" data-deck-field="date">
+            </label>
+          </div>
         </div>
       </section>
       <div class="deck-empty" id="deck-empty" data-testid="deck-empty">

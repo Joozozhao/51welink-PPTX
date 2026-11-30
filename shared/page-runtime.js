@@ -19,20 +19,43 @@
       label.textContent = label.dataset.deckChapter === 'number' ? chapterNumber : 'PART ' + chapterNumber;
     });
   }
-  var fields = new URLSearchParams(location.hash.slice(1));
-  document.querySelectorAll('[data-deck-field]').forEach(function (label) {
-    var value = fields.get(label.dataset.deckField);
-    if (value && value.length <= 60) {
-      label.textContent = value;
-      label.hidden = false;
-    }
+  var fieldEls = Array.prototype.slice.call(document.querySelectorAll('[data-deck-field]'));
+  fieldEls.forEach(function (label) {
+    label.dataset.deckDefaultText = label.textContent;
+    label.dataset.deckDefaultHidden = label.hidden ? '1' : '0';
   });
+  function applyDeckFields(getter) {
+    fieldEls.forEach(function (label) {
+      var value = getter(label.dataset.deckField);
+      if (typeof value === 'string' && value.length > 0 && value.length <= 60) {
+        label.textContent = value;
+        label.hidden = false;
+      } else {
+        label.textContent = label.dataset.deckDefaultText || '';
+        label.hidden = label.dataset.deckDefaultHidden === '1';
+      }
+    });
+  }
+  function applyHashFields() {
+    var fields = new URLSearchParams(location.hash.slice(1));
+    applyDeckFields(function (key) { return fields.get(key); });
+  }
+  applyHashFields();
+  window.addEventListener('hashchange', applyHashFields);
   var result;
   function notify() {
     if (parent !== window && result) parent.postMessage(result, '*');
   }
   window.addEventListener('message', function (event) {
-    if (event.source === parent && event.data && event.data.type === 'welink-page-check') notify();
+    if (event.source !== parent || !event.data) return;
+    if (event.data.type === 'welink-page-check') notify();
+    else if (event.data.type === 'welink-deck-fields') {
+      var payload = event.data.fields;
+      applyDeckFields(function (key) {
+        return payload && typeof payload === 'object' && typeof payload[key] === 'string' ? payload[key] : '';
+      });
+      fit();
+    }
   });
   window.__pageReady = Promise.all([document.fonts.ready].concat(Array.from(document.images, function (img) {
     img.loading = 'eager';
