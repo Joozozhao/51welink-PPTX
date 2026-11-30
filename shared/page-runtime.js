@@ -57,6 +57,7 @@
       fit();
     }
   });
+  if (parent !== window) parent.postMessage({ type: 'welink-field-listener-ready' }, '*');
   window.__pageReady = Promise.all([document.fonts.ready].concat(Array.from(document.images, function (img) {
     img.loading = 'eager';
     if (img.complete) return img.naturalWidth ? Promise.resolve() : Promise.reject(new Error('图片无法加载：' + img.getAttribute('src')));

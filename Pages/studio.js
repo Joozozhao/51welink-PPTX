@@ -1990,6 +1990,11 @@
       saveDraft();
     });
     els['cover-live-frame'].addEventListener('load', postCoverLiveFields);
+    window.addEventListener('message', function (e) {
+      if (e.source === els['cover-live-frame'].contentWindow && e.data && e.data.type === 'welink-field-listener-ready') {
+        postCoverLiveFields();
+      }
+    });
     els['cover-live-preview'].addEventListener('click', function () {
       var cover = coverPageWithFields();
       var idx = cover ? state.deck.pages.indexOf(cover.id) : 0;
