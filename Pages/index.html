@@ -219,9 +219,24 @@
       <section class="deck-fields" id="deck-fields" aria-label="封面信息" hidden>
         <div class="deck-fields-layout">
           <button type="button" class="cover-live-btn" id="cover-live-preview" data-testid="cover-live-preview" aria-label="放大预览封面" title="点击放大预览当前封面">
-            <span class="cover-live-frame-wrap">
-              <iframe id="cover-live-frame" data-testid="cover-live-frame" title="封面实时预览" tabindex="-1"></iframe>
-              <span class="cover-live-badge" aria-hidden="true">实时预览</span>
+            <span class="cover-live-stage" id="cover-live-stage" data-testid="cover-live-stage">
+              <img class="cover-live-bg" id="cover-live-bg" src="../UMC/assets/cover_hero.png" alt="" fetchpriority="high">
+              <span class="cover-live-shade" aria-hidden="true"></span>
+              <span class="cover-live-content">
+                <span class="cover-live-head">
+                  <span class="cover-live-brand">微网通联</span>
+                  <span class="cover-live-badge" aria-hidden="true">实时预览</span>
+                </span>
+                <span class="cover-live-main">
+                  <span class="cover-live-bar" aria-hidden="true"></span>
+                  <strong class="cover-live-project" data-live-field="project">客户汇报</strong>
+                  <span class="cover-live-customer" data-live-field="customer" hidden></span>
+                </span>
+                <span class="cover-live-foot">
+                  <span class="cover-live-company">北京微网通联股份有限公司</span>
+                  <span class="cover-live-date" data-live-field="date" hidden></span>
+                </span>
+              </span>
             </span>
           </button>
           <div class="fields-body">

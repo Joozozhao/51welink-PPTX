@@ -38,7 +38,7 @@
     'deck-title', 'autosave-status', 'storage-warning', 'deck-empty', 'deck-list', 'deck-count', 'deck-hint',
     'deck-undo', 'insert-tools', 'deck-insert', 'deck-issue', 'deck-tools',
     'placement-guide', 'placement-label', 'placement-cancel',
-    'deck-fields', 'cover-live-preview', 'cover-live-frame',
+    'deck-fields', 'cover-live-preview', 'cover-live-stage',
     'export-menu', 'export-toggle', 'export-label', 'export-help',
     'export-pdf', 'export-pptx', 'print-fallback', 'export-mode', 'preview-deck',
     'export-json', 'import-json', 'import-json-input', 'clear-deck',
@@ -573,32 +573,20 @@
     return params.toString();
   }
 
-  function postCoverLiveFields() {
-    var frame = els['cover-live-frame'];
-    if (!frame || !frame.contentWindow) return;
-    try {
-      frame.contentWindow.postMessage({ type: 'welink-deck-fields', fields: state.deck.fields }, '*');
-    } catch (e) { /* noop */ }
-  }
-
   function syncCoverLivePreview(cover) {
-    var frame = els['cover-live-frame'];
-    if (!frame) return;
-    if (!cover) {
-      delete frame.dataset.coverFile;
-      if (frame.getAttribute('src') && frame.getAttribute('src') !== 'about:blank') {
-        frame.src = 'about:blank';
+    var stage = els['cover-live-stage'];
+    if (!stage || !cover) return;
+    Array.prototype.forEach.call(stage.querySelectorAll('[data-live-field]'), function (el) {
+      var key = el.dataset.liveField;
+      var val = (state.deck.fields && typeof state.deck.fields[key] === 'string') ? state.deck.fields[key] : '';
+      if (key === 'project') {
+        el.textContent = val || '客户汇报';
+        el.hidden = false;
+      } else {
+        el.textContent = val;
+        el.hidden = !val;
       }
-      return;
-    }
-    var url = new URL(cover.file, baseUrl()).href;
-    var hash = coverFieldsHash(cover);
-    if (frame.dataset.coverFile !== cover.file) {
-      frame.dataset.coverFile = cover.file;
-      frame.src = url + (hash ? '#' + hash : '');
-    } else {
-      postCoverLiveFields();
-    }
+    });
   }
 
   function syncFields() {
@@ -758,6 +746,7 @@
     if (thumbUrl) {
       var img = new Image();
       img.loading = 'lazy';
+      img.decoding = 'async';
       img.alt = '';
       img.draggable = false;
       img.src = thumbUrl;
@@ -1146,6 +1135,7 @@
         var img = new Image();
         img.alt = '';
         img.loading = 'lazy';
+        img.decoding = 'async';
         img.draggable = false;
         img.src = url;
         img.addEventListener('error', function () { img.remove(); }, {once: true});
@@ -1886,11 +1876,8 @@
     els['deck-panel'].inert = drawerMedia.matches && !open;
     els.main.inert = open;
     els['workspace-bottom'].inert = open;
-    if (open) {
-      els['panel-close'].focus();
-      postCoverLiveFields();
-      requestAnimationFrame(postCoverLiveFields);
-    } else {
+    if (open) els['panel-close'].focus();
+    else {
       els['deck-tools'].open = false;
       if (restoreFocus && drawerMedia.matches) els['deck-toggle'].focus();
     }
@@ -1986,14 +1973,8 @@
       if (!field) return;
       if (e.target.value) state.deck.fields[field] = e.target.value;
       else delete state.deck.fields[field];
-      postCoverLiveFields();
+      syncCoverLivePreview(coverPageWithFields());
       saveDraft();
-    });
-    els['cover-live-frame'].addEventListener('load', postCoverLiveFields);
-    window.addEventListener('message', function (e) {
-      if (e.source === els['cover-live-frame'].contentWindow && e.data && e.data.type === 'welink-field-listener-ready') {
-        postCoverLiveFields();
-      }
     });
     els['cover-live-preview'].addEventListener('click', function () {
       var cover = coverPageWithFields();
